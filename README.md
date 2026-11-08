@@ -299,6 +299,16 @@ Demo roles:
 - **Admin** - moderates incidents, users, comments, and contact messages
 - **Super Admin** - manages administrators and reviews change requests
 
+### Role-wise Login Credentials
+
+| Role | Email | Password |
+| ---- | ----- | -------- |
+| **User** | `user@safepath.local` | `User@12345` |
+| **Admin** | `admin@safepath.local` | `Admin@12345` |
+| **Super Admin** | `superadmin@safepath.local` | `SuperAdmin@12345` |
+
+These credentials match the `SEED_*` values used by the quick-login buttons on the login page. Update them in `.env.local` if your seeded accounts use different values.
+
 ---
 
 ## Links
