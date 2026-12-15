@@ -32,7 +32,7 @@ export default function FeaturesSection() {
           <span className="text-sm font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
             Core Capabilities
           </span>
-          <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
             Engineered for civic accountability and rapid response
           </h2>
         </div>
@@ -48,14 +48,14 @@ export default function FeaturesSection() {
                   <div className="flex size-12 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 ring-1 ring-emerald-500/20 group-hover:scale-110 transition-transform duration-300">
                     <feature.icon className="size-6" />
                   </div>
-                  <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-3 py-1 font-semibold">
+                  <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-3 py-1 font-semibold dark:text-slate-300">
                     {feature.badge}
                   </span>
                 </div>
                 <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
                   {feature.title}
                 </h3>
-                <p className="text-base md:text-lg leading-relaxed">
+                <p className="text-base md:text-lg leading-relaxed dark:text-slate-300">
                   {feature.description}
                 </p>
               </div>

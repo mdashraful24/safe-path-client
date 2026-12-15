@@ -21,10 +21,10 @@ export default function HowItWorksSection() {
     <section className="py-20 sm:py-28 bg-white dark:bg-slate-950 border-t border-slate-100 dark:border-slate-800/80">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+          <span className="text-sm font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
             Simple & Transparent
           </span>
-          <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
             How SafePath works
           </h2>
         </div>
@@ -41,7 +41,7 @@ export default function HowItWorksSection() {
               <h4 className="text-2xl font-bold dark:text-white mb-2">
                 {item.title}
               </h4>
-              <p className="text-base md:text-lg leading-relaxed">
+              <p className="text-base md:text-lg leading-relaxed dark:text-slate-300">
                 {item.desc}
               </p>
             </div>

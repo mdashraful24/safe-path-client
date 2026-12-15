@@ -8,7 +8,7 @@ export default function CtaSection() {
         <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">
           Ready to create a safer environment?
         </h2>
-        <p className="mt-4 text-base md:text-xl">
+        <p className="mt-4 text-base md:text-xl dark:text-slate-300">
           Join thousands of neighbors actively reporting and keeping their areas
           secure.
         </p>

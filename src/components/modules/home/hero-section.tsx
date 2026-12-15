@@ -32,7 +32,7 @@ export default function HeroSection() {
             </span>
           </h1>
 
-          <p className="mt-6 max-w-2xl text-balance text-lg md:text-xl leading-relaxed">
+          <p className="mt-6 max-w-2xl text-balance text-lg md:text-xl leading-relaxed dark:text-slate-300">
             Empowering citizens and neighborhoods with verified, crowd-sourced
             safety intelligence. Report hazards, track local alerts, and
             safeguard your streets together.
@@ -60,7 +60,7 @@ export default function HeroSection() {
               <span className="text-2xl font-extrabold text-slate-900 sm:text-3xl dark:text-white">
                 100%
               </span>
-              <span className="mt-1 text-sm font-medium uppercase tracking-wider dark:text-slate-400">
+              <span className="mt-1 text-sm font-medium uppercase tracking-wider dark:text-slate-300">
                 Moderator Verified
               </span>
             </div>
@@ -68,7 +68,7 @@ export default function HeroSection() {
               <span className="text-2xl font-extrabold text-slate-900 sm:text-3xl dark:text-white">
                 &lt; 1 min
               </span>
-              <span className="mt-1 text-sm font-medium uppercase tracking-wider dark:text-slate-400">
+              <span className="mt-1 text-sm font-medium uppercase tracking-wider dark:text-slate-300">
                 Quick Report Flow
               </span>
             </div>
@@ -76,7 +76,7 @@ export default function HeroSection() {
               <span className="text-2xl font-extrabold text-emerald-600 sm:text-3xl dark:text-emerald-400">
                 24 / 7
               </span>
-              <span className="mt-1 text-sm font-medium uppercase tracking-wider dark:text-slate-400">
+              <span className="mt-1 text-sm font-medium uppercase tracking-wider dark:text-slate-300">
                 Continuous Monitoring
               </span>
             </div>

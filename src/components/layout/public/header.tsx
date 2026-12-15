@@ -133,7 +133,9 @@ export default function Header() {
                 />
               </div>
 
-              <ThemeToggle />
+              <div className="pl-2">
+                <ThemeToggle />
+              </div>
 
               <Button
                 variant="ghost"
@@ -166,6 +168,10 @@ export default function Header() {
                 <ShieldAlert className="size-4" />
                 <span>Join SafePath</span>
               </Link>
+
+                <div className="pl-2">
+                  <ThemeToggle />
+                </div>
             </div>
           )}
 
