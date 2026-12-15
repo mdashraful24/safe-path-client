@@ -8,14 +8,14 @@ export default function CtaSection() {
         <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">
           Ready to create a safer environment?
         </h2>
-        <p className="mt-4 max-w-xl text-slate-300 text-lg">
+        <p className="mt-4 text-base md:text-xl">
           Join thousands of neighbors actively reporting and keeping their areas
           secure.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           <Link
             href="/register"
-            className="inline-flex items-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-500 px-8 py-3.5 text-md font-semibold text-white shadow-lg shadow-emerald-500/25 transition-all hover:shadow-xl hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-500 px-8 py-3 font-semibold text-white shadow-lg shadow-emerald-500/25 transition-all hover:shadow-xl hover:-translate-y-0.5"
           >
             <span>Create an account</span>
             <ArrowRight className="size-4" />

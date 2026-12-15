@@ -35,13 +35,13 @@ export default function HowItWorksSection() {
               key={item.step}
               className="flex flex-col rounded-3xl border border-slate-200/60 p-8 bg-slate-50/50 dark:border-slate-800 dark:bg-slate-900/20 shadow-sm hover:shadow-xl hover:shadow-slate-200/50 dark:hover:shadow-none hover:-translate-y-1 transition-all duration-300"
             >
-              <span className="text-4xl font-black text-emerald-600/50 mb-4">
+              <span className="text-4xl font-black text-emerald-600/60 mb-4">
                 {item.step}
               </span>
               <h4 className="text-2xl font-bold dark:text-white mb-2">
                 {item.title}
               </h4>
-              <p className="text-md dark:text-slate-400 leading-relaxed">
+              <p className="text-base md:text-lg leading-relaxed">
                 {item.desc}
               </p>
             </div>
