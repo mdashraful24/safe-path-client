@@ -37,7 +37,7 @@ export default function FeaturesSection() {
           </h2>
         </div>
 
-        <div className="grid gap-8 sm:grid-cols-3">
+        <div className="grid gap-8 lg:grid-cols-3">
           {features.map((feature) => (
             <div
               key={feature.title}
