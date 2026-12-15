@@ -3,7 +3,7 @@
 import { Compass, Menu } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import ThemeToggle from "@/components/theme-toggle";
+import ThemeToggle from "@/components/theme/theme-toggle";
 import UserAvatar from "@/components/ui/user-avatar";
 import { useGetMe } from "@/hooks";
 
