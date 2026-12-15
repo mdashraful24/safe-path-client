@@ -25,11 +25,11 @@ const stats = [
 
 export default function ImpactSection() {
   return (
-    <section className="bg-emerald-600 py-20 text-white dark:bg-emerald-950/60 sm:py-24">
+    <section className="bg-slate-900 py-20 text-white dark:bg-slate-950 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
           <div>
-            <span className="text-sm font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+            <span className="text-sm font-bold uppercase tracking-widest text-emerald-400">
               Community Impact
             </span>
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
@@ -46,7 +46,7 @@ export default function ImpactSection() {
             {stats.map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-sm dark:border-emerald-500/15 dark:bg-slate-950/30"
+                className="rounded-2xl border border-slate-700/80 bg-slate-800/60 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/30 hover:shadow-lg hover:shadow-emerald-500/5"
               >
                 <div className="mb-3 flex size-10 items-center justify-center rounded-lg bg-white/15 text-white dark:bg-emerald-500/15 dark:text-emerald-300">
                   <stat.icon className="size-5" />

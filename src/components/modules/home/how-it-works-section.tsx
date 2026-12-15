@@ -33,7 +33,7 @@ export default function HowItWorksSection() {
           {steps.map((item) => (
             <div
               key={item.step}
-              className="flex flex-col rounded-3xl border border-slate-200/60 p-8 bg-slate-50/50 dark:border-slate-800 dark:bg-slate-900/20 shadow-sm hover:shadow-xl hover:shadow-slate-200/50 dark:hover:shadow-none hover:-translate-y-1 transition-all duration-300"
+              className="flex flex-col rounded-2xl border dark:border-slate-700/80 bg-slate-50/50 dark:bg-slate-800/60 p-6 transition-all duration-300 shadow-lg hover:-translate-y-1 hover:border-emerald-500/30 hover:shadow-xl dark:hover:shadow-emerald-500/5"
             >
               <span className="text-4xl font-black text-emerald-600/60 mb-4">
                 {item.step}
