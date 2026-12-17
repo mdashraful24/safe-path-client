@@ -1,15 +1,10 @@
 "use client";
 
-import { REGEXP_ONLY_DIGITS } from "input-otp";
+import { Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import {
-  InputOTP,
-  InputOTPGroup,
-  InputOTPSlot,
-} from "@/components/ui/input-otp";
 import { Spinner } from "@/components/ui/spinner";
 import { toast } from "@/components/ui/toast";
 import {
@@ -25,9 +20,15 @@ export default function ForgotPasswordForm() {
 
   const [step, setStep] = useState<"email" | "reset">("email");
   const [email, setEmail] = useState("");
-  const [otp, setOtp] = useState("");
+  const [otpDigits, setOtpDigits] = useState(() =>
+    Array.from({ length: 6 }, () => ""),
+  );
+  const otp = otpDigits.join("");
+  const otpInputRefs = useRef<Array<HTMLInputElement | null>>([]);
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [error, setError] = useState("");
   const [expiresAt, setExpiresAt] = useState("");
   const [remaining, setRemaining] = useState(0);
@@ -36,6 +37,61 @@ export default function ForgotPasswordForm() {
   const { mutate: resendOtp, isPending: resendPending } =
     useResendForgotPasswordOtp();
   const { mutate: resetPassword, isPending: resetPending } = useResetPassword();
+
+  const updateOtpAt = (index: number, value: string) => {
+    const digits = value.replace(/\D/g, "").slice(0, 6 - index);
+
+    if (!digits) {
+      setOtpDigits((current) =>
+        current.map((digit, slot) => (slot >= index ? "" : digit)),
+      );
+      setError("");
+      return;
+    }
+
+    setOtpDigits((current) => {
+      const next = [...current];
+      for (let offset = 0; offset < digits.length; offset++) {
+        next[index + offset] = digits[offset] ?? "";
+      }
+      return next;
+    });
+    setError("");
+    const nextIndex = Math.min(index + digits.length, 5);
+    window.requestAnimationFrame(() => {
+      const nextInput = otpInputRefs.current[nextIndex];
+      if (nextInput && !nextInput.disabled) {
+        nextInput.focus();
+      }
+    });
+  };
+
+  const handleOtpKeyDown = (
+    index: number,
+    event: React.KeyboardEvent<HTMLInputElement>,
+  ) => {
+    if (event.key === "ArrowLeft" && index > 0) {
+      event.preventDefault();
+      otpInputRefs.current[index - 1]?.focus();
+    } else if (event.key === "ArrowRight" && index < 5 && otpDigits[index]) {
+      event.preventDefault();
+      otpInputRefs.current[index + 1]?.focus();
+    } else if (event.key === "Backspace" && !otpDigits[index] && index > 0) {
+      event.preventDefault();
+      setOtpDigits((current) =>
+        current.map((digit, slot) => (slot >= index - 1 ? "" : digit)),
+      );
+      otpInputRefs.current[index - 1]?.focus();
+    }
+  };
+
+  const handleOtpPaste = (
+    index: number,
+    event: React.ClipboardEvent<HTMLInputElement>,
+  ) => {
+    event.preventDefault();
+    updateOtpAt(index, event.clipboardData.getData("text"));
+  };
 
   useEffect(() => {
     if (!expiresAt) return;
@@ -100,7 +156,7 @@ export default function ForgotPasswordForm() {
 
     resendOtp(result.data, {
       onSuccess: (response) => {
-        setOtp("");
+        setOtpDigits(Array.from({ length: 6 }, () => ""));
         setExpiresAt(response.data?.expiresAt ?? "");
         toast.add({
           title: "Code sent",
@@ -180,7 +236,7 @@ export default function ForgotPasswordForm() {
 
         <form
           id="forgot-password-form"
-          className="flex flex-col gap-4"
+          className="flex flex-col gap-8"
           onSubmit={(event) => {
             event.preventDefault();
             handleSendOtp();
@@ -190,7 +246,7 @@ export default function ForgotPasswordForm() {
             <div className="relative group">
               <label
                 htmlFor="email"
-                className="absolute left-4 top-2 text-sm font-medium text-slate-600 dark:text-slate-400"
+                className="absolute left-4 top-2 font-semibold text-slate-700 dark:text-slate-400"
               >
                 Email address
               </label>
@@ -206,7 +262,7 @@ export default function ForgotPasswordForm() {
                 }}
                 autoComplete="off"
                 aria-invalid={Boolean(error)}
-                className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border-0 border-b-2 border-slate-200 dark:border-slate-700 focus:border-emerald-500 px-4 pt-7 pb-3 text-sm text-slate-900 dark:text-white placeholder-transparent focus:outline-none focus:bg-emerald-50/30 dark:focus:bg-emerald-950/30 transition-all duration-200"
+                className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border-0 border-b-2 border-slate-200 dark:border-slate-700 focus:border-emerald-500 px-4 pt-9 pb-3 dark:text-white placeholder-transparent focus:outline-none focus:bg-emerald-50/30 dark:focus:bg-emerald-950/30 transition-all duration-200"
               />
             </div>
             {error && (
@@ -254,77 +310,60 @@ export default function ForgotPasswordForm() {
         <span className="h-2 w-6 rounded-full bg-emerald-500" />
       </div>
 
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col gap-3">
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
           Reset password
         </h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400">
+        <p className="text-lg dark:text-slate-300">
           Enter the code sent to{" "}
-          <span className="font-medium text-slate-700 dark:text-slate-300">
-            {email}
-          </span>{" "}
-          and choose a new password.
+          <span className="font-bold dark:text-emerald-300">{email}</span> and
+          choose a new password.
         </p>
       </div>
 
       <form
         id="reset-password-form"
-        className="flex flex-col gap-4"
+        className="flex flex-col gap-8"
         onSubmit={(event) => {
           event.preventDefault();
           handleResetPassword();
         }}
       >
         {/* OTP slots */}
-        <div className="flex flex-col gap-2">
-          <label
-            htmlFor="otp"
-            className="text-xs font-medium text-slate-500 dark:text-slate-400 ml-1"
-          >
+        <fieldset className="flex flex-col gap-2">
+          <legend className="font-medium dark:text-slate-300 ml-1 mb-3">
             Verification code
-          </label>
-          <InputOTP
-            id="otp"
-            name="otp"
-            maxLength={6}
-            value={otp}
-            onChange={(value) => {
-              setOtp(value);
-              setError("");
-            }}
-            autoComplete="off"
-            pattern={REGEXP_ONLY_DIGITS}
-          >
-            <InputOTPGroup className="gap-2">
-              <InputOTPSlot
-                index={0}
-                className="size-11 rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-base font-semibold focus:border-emerald-500"
+          </legend>
+          <div className="flex items-center justify-between gap-2 sm:justify-start sm:gap-5">
+            {otpDigits.map((digit, index) => (
+              <input
+                key={`otp-digit-${index + 1}`}
+                ref={(element) => {
+                  otpInputRefs.current[index] = element;
+                }}
+                type="text"
+                inputMode="numeric"
+                autoComplete={index === 0 ? "one-time-code" : "off"}
+                maxLength={index === 0 ? 6 : 1}
+                disabled={
+                  index > 0 && otpDigits.slice(0, index).some((value) => !value)
+                }
+                value={digit}
+                aria-label={`Verification digit ${index + 1} of 6`}
+                onChange={(event) => updateOtpAt(index, event.target.value)}
+                onKeyDown={(event) => handleOtpKeyDown(index, event)}
+                onPaste={(event) => handleOtpPaste(index, event)}
+                onFocus={(event) => event.currentTarget.select()}
+                className={`h-12.5 w-12.5 rounded-xl border-2 text-center text-lg font-semibold shadow-sm outline-none transition-all duration-200 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/15 disabled:cursor-not-allowed disabled:opacity-40 ${
+                  digit
+                    ? "border-emerald-500/60 bg-emerald-50/70 text-slate-900 dark:bg-emerald-950/30 dark:text-white"
+                    : "border-slate-200 bg-white text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                }`}
               />
-              <InputOTPSlot
-                index={1}
-                className="size-11 rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-base font-semibold focus:border-emerald-500"
-              />
-              <InputOTPSlot
-                index={2}
-                className="size-11 rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-base font-semibold focus:border-emerald-500"
-              />
-              <InputOTPSlot
-                index={3}
-                className="size-11 rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-base font-semibold focus:border-emerald-500"
-              />
-              <InputOTPSlot
-                index={4}
-                className="size-11 rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-base font-semibold focus:border-emerald-500"
-              />
-              <InputOTPSlot
-                index={5}
-                className="size-11 rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-base font-semibold focus:border-emerald-500"
-              />
-            </InputOTPGroup>
-          </InputOTP>
-
+            ))}
+          </div>
           {expiresAt && !isOtpExpired && (
-            <p className="text-xs text-slate-500 dark:text-slate-400 ml-1">
+            <p className="dark:text-slate-300 ml-1 mt-1.5">
               Code expires in{" "}
               <span className="font-semibold text-emerald-600 dark:text-emerald-400">
                 {formatRemainingTime()}
@@ -332,24 +371,24 @@ export default function ForgotPasswordForm() {
             </p>
           )}
           {isOtpExpired && (
-            <p className="text-xs text-amber-600 dark:text-amber-400 ml-1">
+            <p className="text-amber-600 dark:text-amber-400 ml-1 mt-1.5">
               This code has expired. Please resend a new one.
             </p>
           )}
-        </div>
+        </fieldset>
 
         {/* New password */}
         <div className="relative group">
           <label
             htmlFor="newPassword"
-            className="absolute left-4 top-2 text-xs font-medium text-slate-500 dark:text-slate-400"
+            className="absolute left-4 top-2 font-semibold text-slate-700 dark:text-slate-400"
           >
             New password
           </label>
           <input
             id="newPassword"
             name="newPassword"
-            type="password"
+            type={showNewPassword ? "text" : "password"}
             placeholder=" "
             value={newPassword}
             onChange={(event) => {
@@ -357,22 +396,33 @@ export default function ForgotPasswordForm() {
               setError("");
             }}
             autoComplete="off"
-            className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border-0 border-b-2 border-slate-200 dark:border-slate-700 focus:border-emerald-500 px-4 pt-7 pb-3 text-sm text-slate-900 dark:text-white placeholder-transparent focus:outline-none focus:bg-emerald-50/30 dark:focus:bg-emerald-950/30 transition-all duration-200"
+            className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border-0 border-b-2 border-slate-200 dark:border-slate-700 focus:border-emerald-500 px-4 pt-9 pb-3 pr-12 dark:text-white placeholder-transparent focus:outline-none focus:bg-emerald-50/30 dark:focus:bg-emerald-950/30 transition-all duration-200"
           />
+          <button
+            type="button"
+            onClick={() => setShowNewPassword((visible) => !visible)}
+            disabled={resetPending}
+            aria-label={
+              showNewPassword ? "Hide new password" : "Show new password"
+            }
+            className="absolute right-3 bottom-3 text-slate-600 transition-colors hover:text-slate-900 disabled:opacity-50 dark:text-slate-400 dark:hover:text-slate-200"
+          >
+            {showNewPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+          </button>
         </div>
 
         {/* Confirm password */}
         <div className="relative group">
           <label
             htmlFor="confirmPassword"
-            className="absolute left-4 top-2 text-xs font-medium text-slate-500 dark:text-slate-400"
+            className="absolute left-4 top-2 font-semibold text-slate-700 dark:text-slate-400"
           >
             Confirm new password
           </label>
           <input
             id="confirmPassword"
             name="confirmPassword"
-            type="password"
+            type={showConfirmPassword ? "text" : "password"}
             placeholder=" "
             value={confirmPassword}
             onChange={(event) => {
@@ -380,8 +430,21 @@ export default function ForgotPasswordForm() {
               setError("");
             }}
             autoComplete="off"
-            className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border-0 border-b-2 border-slate-200 dark:border-slate-700 focus:border-emerald-500 px-4 pt-7 pb-3 text-sm text-slate-900 dark:text-white placeholder-transparent focus:outline-none focus:bg-emerald-50/30 dark:focus:bg-emerald-950/30 transition-all duration-200"
+            className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border-0 border-b-2 border-slate-200 dark:border-slate-700 focus:border-emerald-500 px-4 pt-9 pb-3 pr-12 dark:text-white placeholder-transparent focus:outline-none focus:bg-emerald-50/30 dark:focus:bg-emerald-950/30 transition-all duration-200"
           />
+          <button
+            type="button"
+            onClick={() => setShowConfirmPassword((visible) => !visible)}
+            disabled={resetPending}
+            aria-label={
+              showConfirmPassword
+                ? "Hide confirm password"
+                : "Show confirm password"
+            }
+            className="absolute right-3 bottom-3 text-slate-600 transition-colors hover:text-slate-900 disabled:opacity-50 dark:text-slate-400 dark:hover:text-slate-200"
+          >
+            {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+          </button>
         </div>
 
         {error && <p className="text-red-500 text-xs ml-1">{error}</p>}

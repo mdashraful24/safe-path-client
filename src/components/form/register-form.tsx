@@ -77,7 +77,7 @@ export default function RegisterForm() {
 
       {/* Form */}
       <form
-        className="flex flex-col gap-4"
+        className="flex flex-col gap-8"
         onSubmit={(event) => {
           event.preventDefault();
           form.handleSubmit();
@@ -94,7 +94,7 @@ export default function RegisterForm() {
                 <div className="relative group">
                   <label
                     htmlFor={field.name}
-                    className="absolute left-4 top-2 text-sm font-medium text-slate-600 dark:text-slate-400 transition-all"
+                    className="absolute left-4 top-2 font-semibold text-slate-700 dark:text-slate-400 transition-all"
                   >
                     Full name
                   </label>
@@ -108,7 +108,7 @@ export default function RegisterForm() {
                     onBlur={field.handleBlur}
                     autoComplete="off"
                     aria-invalid={isInvalid}
-                    className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border-0 border-b-2 border-slate-200 dark:border-slate-700 focus:border-emerald-500 px-4 pt-7 pb-3 text-sm text-slate-900 dark:text-white placeholder-transparent focus:outline-none focus:bg-emerald-50/30 dark:focus:bg-emerald-950/30 transition-all duration-200"
+                    className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border-0 border-b-2 border-slate-200 dark:border-slate-700 focus:border-emerald-500 px-4 pt-9 pb-3 text-sm text-slate-900 dark:text-white placeholder-transparent focus:outline-none focus:bg-emerald-50/30 dark:focus:bg-emerald-950/30 transition-all duration-200"
                   />
                 </div>
                 {isInvalid && field.state.meta.errors.length > 0 && (
@@ -135,7 +135,7 @@ export default function RegisterForm() {
                 <div className="relative group">
                   <label
                     htmlFor={field.name}
-                    className="absolute left-4 top-2 text-sm font-medium text-slate-600 dark:text-slate-400 transition-all"
+                    className="absolute left-4 top-2 font-semibold text-slate-700 dark:text-slate-400 transition-all"
                   >
                     Email address
                   </label>
@@ -149,7 +149,7 @@ export default function RegisterForm() {
                     onBlur={field.handleBlur}
                     autoComplete="off"
                     aria-invalid={isInvalid}
-                    className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border-0 border-b-2 border-slate-200 dark:border-slate-700 focus:border-emerald-500 px-4 pt-7 pb-3 text-sm text-slate-900 dark:text-white placeholder-transparent focus:outline-none focus:bg-emerald-50/30 dark:focus:bg-emerald-950/30 transition-all duration-200"
+                    className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border-0 border-b-2 border-slate-200 dark:border-slate-700 focus:border-emerald-500 px-4 pt-9 pb-3 text-sm text-slate-900 dark:text-white placeholder-transparent focus:outline-none focus:bg-emerald-50/30 dark:focus:bg-emerald-950/30 transition-all duration-200"
                   />
                 </div>
                 {isInvalid && field.state.meta.errors.length > 0 && (
@@ -176,7 +176,7 @@ export default function RegisterForm() {
                 <div className="relative group">
                   <label
                     htmlFor={field.name}
-                    className="absolute left-4 top-2 text-sm font-medium text-slate-600 dark:text-slate-400 transition-all"
+                    className="absolute left-4 top-2 font-semibold text-slate-700 dark:text-slate-400 transition-all"
                   >
                     Password
                   </label>
@@ -190,7 +190,7 @@ export default function RegisterForm() {
                     onBlur={field.handleBlur}
                     autoComplete="off"
                     aria-invalid={isInvalid}
-                    className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border-0 border-b-2 border-slate-200 dark:border-slate-700 focus:border-emerald-500 px-4 pt-7 pb-3 pr-12 text-sm text-slate-900 dark:text-white placeholder-transparent focus:outline-none focus:bg-emerald-50/30 dark:focus:bg-emerald-950/30 transition-all duration-200"
+                    className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border-0 border-b-2 border-slate-200 dark:border-slate-700 focus:border-emerald-500 px-4 pt-9 pb-3 pr-12 text-sm text-slate-900 dark:text-white placeholder-transparent focus:outline-none focus:bg-emerald-50/30 dark:focus:bg-emerald-950/30 transition-all duration-200"
                   />
                   <button
                     type="button"
@@ -225,7 +225,7 @@ export default function RegisterForm() {
                 <div className="relative group">
                   <label
                     htmlFor={field.name}
-                    className="absolute left-4 top-2 text-sm font-medium text-slate-600 dark:text-slate-400 transition-all"
+                    className="absolute left-4 top-2 font-semibold text-slate-700 dark:text-slate-400 transition-all"
                   >
                     Confirm password
                   </label>
@@ -239,7 +239,7 @@ export default function RegisterForm() {
                     onBlur={field.handleBlur}
                     autoComplete="off"
                     aria-invalid={isInvalid}
-                    className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border-0 border-b-2 border-slate-200 dark:border-slate-700 focus:border-emerald-500 px-4 pt-7 pb-3 pr-12 text-sm text-slate-900 dark:text-white placeholder-transparent focus:outline-none focus:bg-emerald-50/30 dark:focus:bg-emerald-950/30 transition-all duration-200"
+                    className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border-0 border-b-2 border-slate-200 dark:border-slate-700 focus:border-emerald-500 px-4 pt-9 pb-3 pr-12 text-sm text-slate-900 dark:text-white placeholder-transparent focus:outline-none focus:bg-emerald-50/30 dark:focus:bg-emerald-950/30 transition-all duration-200"
                   />
                   <button
                     type="button"

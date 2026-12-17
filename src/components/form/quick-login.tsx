@@ -72,7 +72,7 @@ export default function QuickLogin({
       <p className="text-center text-xs font-medium tracking-wide text-foreground uppercase">
         Quick login (demo)
       </p>
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-3 gap-4">
         {accounts.map((account) => {
           const isCurrent = pendingEmail === account.email;
 

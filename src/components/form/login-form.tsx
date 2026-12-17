@@ -2,7 +2,7 @@
 
 import { useForm } from "@tanstack/react-form";
 import { useQueryClient } from "@tanstack/react-query";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -61,15 +61,21 @@ export default function LoginForm({
   });
 
   return (
-    <div className="flex flex-col gap-7">
+    <div className="relative flex flex-col gap-6 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.35)] sm:p-7 dark:border-slate-800 dark:bg-slate-950">
       {/* Heading */}
-      <div className="flex flex-col gap-1 mt-5 lg:mt-0">
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-          Welcome back
-        </h1>
-        <p className="text-md md:text-lg">
-          Enter your credentials to access your account
-        </p>
+      <div className="flex flex-col gap-4">
+        <div className="flex items-center gap-2 self-start rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+          <ShieldCheck className="size-4" />
+          Secure sign in
+        </div>
+        <div className="flex flex-col gap-1">
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Welcome back
+          </h1>
+          <p className="text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
+            Enter your credentials to access your account
+          </p>
+        </div>
       </div>
 
       {/* Form */}
@@ -91,7 +97,7 @@ export default function LoginForm({
                 <div className="relative group">
                   <label
                     htmlFor={field.name}
-                    className="absolute left-4 top-2 text-sm font-medium text-slate-600 dark:text-slate-400 transition-all"
+                    className="absolute left-4 top-2 font-semibold text-slate-700 dark:text-slate-400 transition-all"
                   >
                     Email address
                   </label>
@@ -105,7 +111,7 @@ export default function LoginForm({
                     onBlur={field.handleBlur}
                     autoComplete="off"
                     aria-invalid={isInvalid}
-                    className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border-0 border-b-2 border-slate-200 dark:border-slate-700 focus:border-emerald-500 px-4 pt-7 pb-3 text-sm text-slate-900 dark:text-white placeholder-transparent focus:outline-none focus:bg-emerald-50/30 dark:focus:bg-emerald-950/30 transition-all duration-200"
+                    className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border-0 border-b-2 border-slate-200 dark:border-slate-700 focus:border-emerald-500 px-4 pt-9 pb-3 text-sm text-slate-900 dark:text-white placeholder-transparent focus:outline-none focus:bg-emerald-50/30 dark:focus:bg-emerald-950/30 transition-all duration-200"
                   />
                 </div>
                 {isInvalid && field.state.meta.errors.length > 0 && (
@@ -133,7 +139,7 @@ export default function LoginForm({
                   <div className="flex items-center justify-between absolute left-4 right-4 top-2">
                     <label
                       htmlFor={field.name}
-                      className="text-sm font-medium text-slate-600 dark:text-slate-400"
+                      className="font-semibold text-slate-700 dark:text-slate-400"
                     >
                       Password
                     </label>
@@ -148,7 +154,7 @@ export default function LoginForm({
                     onBlur={field.handleBlur}
                     autoComplete="off"
                     aria-invalid={isInvalid}
-                    className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border-0 border-b-2 border-slate-200 dark:border-slate-700 focus:border-emerald-500 px-4 pt-7 pb-3 pr-12 text-sm text-slate-900 dark:text-white placeholder-transparent focus:outline-none focus:bg-emerald-50/30 dark:focus:bg-emerald-950/30 transition-all duration-200"
+                    className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border-0 border-b-2 border-slate-200 dark:border-slate-700 focus:border-emerald-500 px-4 pt-9 pb-3 pr-12 text-sm text-slate-900 dark:text-white placeholder-transparent focus:outline-none focus:bg-emerald-50/30 dark:focus:bg-emerald-950/30 transition-all duration-200"
                   />
                   <button
                     type="button"
@@ -171,7 +177,7 @@ export default function LoginForm({
 
                 <Link
                   href="/forgot-password"
-                  className="text-sm text-end font-medium text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors"
+                  className="pt-2 text-sm text-end font-medium text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors"
                   tabIndex={-1}
                 >
                   Forgot password?
@@ -185,7 +191,7 @@ export default function LoginForm({
         <Button
           type="submit"
           disabled={loginPending || isLoginProcessing}
-          className="w-full h-12 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold rounded-full text-md tracking-wide transition-all duration-200 shadow-lg shadow-emerald-500/25 mt-1"
+          className="w-full h-12 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold rounded-full text-md tracking-wide transition-all duration-200 shadow-lg shadow-emerald-500/25 mt-3"
         >
           {loginPending ? (
             <>
