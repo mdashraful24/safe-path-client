@@ -103,7 +103,7 @@ export default function ContactForm() {
         <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
           Send us a message
         </h2>
-        <p className="mt-1.5 text-md text-slate-600 dark:text-slate-400">
+        <p className="mt-1.5 text-[1rem] text-slate-600 dark:text-slate-400">
           Share as much detail as you can so we can help quickly. Fields marked
           with <span className="text-destructive">*</span> are required.
         </p>
@@ -277,7 +277,7 @@ export default function ContactForm() {
                   onBlur={field.handleBlur}
                   placeholder="Tell us what happened, what you need help with, or what you would like to report."
                   aria-invalid={isInvalid}
-                  className="min-h-40 rounded-xl border-slate-200 bg-slate-50 text-sm shadow-none focus-visible:border-emerald-500 focus-visible:ring-emerald-500/20 dark:border-slate-700 dark:bg-slate-950"
+                  className="min-h-36 rounded-xl border-slate-200 bg-slate-50 text-sm shadow-none focus-visible:border-emerald-500 focus-visible:ring-emerald-500/20 dark:border-slate-700 dark:bg-slate-950"
                 />
                 {isInvalid && field.state.meta.errors.length > 0 && (
                   <p className="text-xs text-destructive" role="alert">
@@ -294,7 +294,7 @@ export default function ContactForm() {
           }}
         </form.Field>
 
-        <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+        <p className="text-[1rem] leading-relaxed text-slate-500 dark:text-slate-400">
           By submitting this form, you agree to our{" "}
           <Link
             href="/privacy-policy"
