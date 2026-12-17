@@ -1,5 +1,6 @@
 "use client";
 
+import { Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 const faqs = [
@@ -67,7 +68,7 @@ export default function FaqSection() {
           {faqs.map((faq, index) => (
             <div
               key={faq.question}
-              className="rounded-2xl border border-slate-200/80 bg-white p-6 transition-shadow duration-300 data-[open=true]:shadow-sm dark:border-slate-800 dark:bg-slate-950/60"
+              className="rounded-2xl border border-slate-200/80 bg-white p-6 transition-shadow duration-300 data-[open=true]:shadow-sm dark:border-slate-800 dark:bg-slate-950/60 hover:shadow-sm"
               data-open={openIndex === index}
             >
               <button
@@ -80,10 +81,10 @@ export default function FaqSection() {
                 className="flex w-full cursor-pointer items-center justify-between gap-4 text-left"
               >
                 <span className="flex items-center gap-3">
-                  <span className="mt-0.5 text-lg font-bold text-emerald-600 dark:text-emerald-400">
+                  <span className="text-xl font-bold text-emerald-600 dark:text-emerald-400">
                     0{index + 1}
                   </span>
-                  <span className="text-lg font-semibold text-slate-900 dark:text-white">
+                  <span className="text-xl font-semibold text-slate-900 dark:text-white">
                     {faq.question}
                   </span>
                 </span>
@@ -93,7 +94,7 @@ export default function FaqSection() {
                     openIndex === index ? "rotate-45" : ""
                   }`}
                 >
-                  +
+                  <Plus />
                 </span>
               </button>
               <div
@@ -106,7 +107,7 @@ export default function FaqSection() {
                 }`}
               >
                 <div className="overflow-hidden">
-                  <p className="pt-4 pl-9 leading-relaxed dark:text-slate-300">
+                  <p className="pt-2 text-lg leading-relaxed dark:text-slate-300">
                     {faq.answer}
                   </p>
                 </div>
