@@ -97,13 +97,13 @@ export default function Header() {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "flex items-center gap-2 rounded-full px-4 py-2 transition-all duration-200",
+                    "flex items-center gap-2 lg:text-lg rounded-full px-4 py-2 transition-all duration-200",
                     isActive
                       ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 font-semibold"
                       : "hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-slate-200",
                   )}
                 >
-                  <Icon className="size-4" />
+                  {/* <Icon className="size-4" /> */}
                   <span>{link.label}</span>
                 </Link>
               );
@@ -115,7 +115,7 @@ export default function Header() {
               <Link
                 href="/dashboard"
                 className={cn(
-                  "flex items-center gap-2 rounded-full px-4 py-2 transition-all duration-200",
+                  "flex items-center gap-2 lg:text-lg rounded-full px-4 py-2 transition-all duration-200",
                   pathname.startsWith("/dashboard")
                     ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm"
                     : "hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700",
@@ -149,7 +149,7 @@ export default function Header() {
               </Button>
             </div>
           ) : (
-            <div className="hidden md:flex items-center gap-2">
+              <div className="hidden md:flex items-center gap-2 lg:text-lg">
               <Link
                 href="/login"
                 className={cn(
@@ -163,9 +163,9 @@ export default function Header() {
               </Link>
               <Link
                 href="/register"
-                className="inline-flex items-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-500 px-5 py-2 text-sm font-semibold text-white shadow-sm shadow-emerald-500/20 transition-all duration-200 hover:shadow-md hover:shadow-emerald-500/30"
+                  className="inline-flex items-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-500 px-5 py-2 text-sm lg:text-[1rem] font-semibold text-white shadow-sm shadow-emerald-500/20 transition-all duration-200 hover:shadow-md hover:shadow-emerald-500/30"
               >
-                <ShieldAlert className="size-4" />
+                {/* <ShieldAlert className="size-4" /> */}
                 <span>Join SafePath</span>
               </Link>
 
