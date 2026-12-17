@@ -1,6 +1,14 @@
 "use client";
 
-import { Compass, MapPin, PlusCircle, Search, ShieldAlert } from "lucide-react";
+import {
+  ChevronDown,
+  Compass,
+  MapPin,
+  PlusCircle,
+  Search,
+  ShieldAlert,
+  Tag,
+} from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import IncidentCard from "@/components/modules/incidents/incident-card";
@@ -10,7 +18,7 @@ import TablePagination from "@/components/ui/table-pagination";
 import { usePublicIncidents } from "@/hooks";
 import type { IncidentCategory } from "@/types";
 
-const PAGE_SIZE = 9;
+const PAGE_SIZE = 7;
 
 const categoryOptions: Array<{ value: "" | IncidentCategory; label: string }> =
   [
@@ -44,10 +52,10 @@ export default function IncidentsPage() {
   return (
     <div className="flex flex-col gap-8 pb-4">
       {/* Page Title & Hero Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200/80 dark:border-slate-800 pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-3">
         <div>
-          <div className="flex items-center gap-2 mb-2">
-            <span className="flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
               <Compass className="size-3.5" />
               <span>Public Safety Directory</span>
             </span>
@@ -55,7 +63,7 @@ export default function IncidentsPage() {
           <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
             Community Incidents
           </h1>
-          <p className="mt-1 text-md dark:text-slate-400 max-w-xl">
+          <p className="mt-2 text-lg dark:text-slate-400 max-w-xl">
             Browse verified safety reports, track trends in your neighborhood,
             and stay aware of ongoing concerns.
           </p>
@@ -84,7 +92,7 @@ export default function IncidentsPage() {
               setSearch(event.target.value);
               setPage(1);
             }}
-            className="w-full rounded-xl bg-slate-50 dark:bg-slate-800/60 border-0 pl-10 pr-4 py-2 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all"
+            className="w-full rounded-xl bg-slate-50 dark:bg-slate-800/60 border-0 pl-10 pr-4 py-3 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/60 transition-all"
           />
         </div>
 
@@ -100,12 +108,13 @@ export default function IncidentsPage() {
               setArea(event.target.value);
               setPage(1);
             }}
-            className="w-full rounded-xl bg-slate-50 dark:bg-slate-800/60 border-0 pl-10 pr-4 py-2 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all"
+            className="w-full rounded-xl bg-slate-50 dark:bg-slate-800/60 border-0 pl-10 pr-4 py-3 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/60 transition-all"
           />
         </div>
 
         {/* Category Select */}
-        <div className="sm:w-52">
+        <div className="relative sm:w-52">
+          <Tag className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
           <NativeSelect
             aria-label="Filter by category"
             value={category}
@@ -113,7 +122,7 @@ export default function IncidentsPage() {
               setCategory(event.target.value as "" | IncidentCategory);
               setPage(1);
             }}
-            className="w-full rounded-xl bg-slate-50 dark:bg-slate-800/60 border-0 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all"
+            className="h-11 w-full appearance-none rounded-xl border-0 bg-slate-50 py-0 pl-10 pr-10 text-sm text-slate-900 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500/60 focus-visible:border-emerald-500/60 focus-visible:ring-2 focus-visible:ring-emerald-500/60 dark:bg-slate-800/60 dark:text-white"
           >
             {categoryOptions.map((option) => (
               <option key={option.value || "all"} value={option.value}>
@@ -121,6 +130,7 @@ export default function IncidentsPage() {
               </option>
             ))}
           </NativeSelect>
+          <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
         </div>
       </div>
 
@@ -153,12 +163,7 @@ export default function IncidentsPage() {
       )}
 
       {/* Pagination Footer */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200/80 dark:border-slate-800 pt-6 text-xs font-medium">
-        <span>
-          {meta
-            ? `Showing page ${meta.page} of ${meta.totalPages} (${meta.total} verified reports)`
-            : ""}
-        </span>
+      <div className="pt-2">
         {meta && (
           <TablePagination
             page={page}

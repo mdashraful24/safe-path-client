@@ -1,4 +1,5 @@
 import {
+  keepPreviousData,
   skipToken,
   useMutation,
   useQuery,
@@ -23,6 +24,7 @@ export function usePublicIncidents(query: IncidentListQuery) {
   return useQuery({
     queryKey: ["PUBLIC_INCIDENTS", query],
     queryFn: () => listPublicIncidents(query),
+    placeholderData: keepPreviousData,
   });
 }
 
