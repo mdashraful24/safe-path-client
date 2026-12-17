@@ -287,7 +287,7 @@ export default function ProfilePage() {
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 pb-12">
-      <section className="relative overflow-hidden rounded-[28px] border border-slate-800/20 bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 px-6 py-8 text-white shadow-2xl shadow-slate-950/20 sm:px-10 sm:py-10">
+      <section className="relative overflow-hidden rounded-[28px] border border-slate-800/20 bg-linear-to-br from-slate-950 via-slate-900 to-emerald-950 px-6 py-8 text-white shadow-2xl shadow-slate-950/20 sm:px-10 sm:py-10">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-emerald-500/25 blur-3xl"
@@ -339,7 +339,7 @@ export default function ProfilePage() {
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
         <aside className="flex flex-col gap-6 lg:sticky lg:top-24">
           <div className={`${cardClassName} overflow-hidden`}>
-            <div className="h-24 bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500" />
+            <div className="h-24 bg-linear-to-r from-emerald-500 via-teal-500 to-sky-500" />
             <div className="px-6 pb-6">
               <div className="-mt-10 flex items-end justify-between gap-3">
                 <div className="relative">
@@ -352,7 +352,7 @@ export default function ProfilePage() {
                       className="size-22 rounded-2xl object-cover ring-4 ring-white dark:ring-slate-900"
                     />
                   ) : (
-                    <div className="flex size-22 items-center justify-center rounded-2xl bg-gradient-to-br from-slate-800 to-slate-950 text-3xl font-bold text-white ring-4 ring-white dark:ring-slate-900">
+                    <div className="flex size-22 items-center justify-center rounded-2xl bg-linear-to-br from-slate-800 to-slate-950 text-3xl font-bold text-white ring-4 ring-white dark:ring-slate-900">
                       {user.name.charAt(0).toUpperCase()}
                     </div>
                   )}
