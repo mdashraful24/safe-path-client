@@ -68,7 +68,7 @@ export default function FaqSection() {
           {faqs.map((faq, index) => (
             <div
               key={faq.question}
-              className="rounded-2xl border border-slate-200/80 bg-white p-6 transition-shadow duration-300 data-[open=true]:shadow-sm dark:border-slate-800 dark:bg-slate-950/60 hover:shadow-sm"
+              className="rounded-2xl border border-slate-200/80 bg-white p-5 transition-shadow duration-300 data-[open=true]:shadow-sm dark:border-slate-800 dark:bg-slate-950/60 hover:shadow-sm"
               data-open={openIndex === index}
             >
               <button
@@ -81,7 +81,7 @@ export default function FaqSection() {
                 className="flex w-full cursor-pointer items-center justify-between gap-4 text-left"
               >
                 <span className="flex items-center gap-3">
-                  <span className="text-xl font-bold text-emerald-600 dark:text-emerald-400">
+                  <span className="hidden md:block text-xl font-bold text-emerald-600 dark:text-emerald-400">
                     0{index + 1}
                   </span>
                   <span className="text-xl font-semibold text-slate-900 dark:text-white">
