@@ -68,10 +68,16 @@ export default function QuickLogin({
   };
 
   return (
-    <div className="flex flex-col gap-3 border-t pt-6">
-      <p className="text-center text-xs font-medium tracking-wide text-foreground uppercase">
-        Quick login (demo)
-      </p>
+    <div className="flex flex-col gap-5 pt-2">
+      {/* Divider */}
+      <div className="flex items-center gap-3">
+        <div className="h-px flex-1 bg-slate-400 dark:bg-slate-700" />
+        <span className="text-center text-xs font-medium tracking-wide text-foreground uppercase">
+          Quick login (demo)
+        </span>
+        <div className="h-px flex-1 bg-slate-400 dark:bg-slate-700" />
+      </div>
+
       <div className="grid grid-cols-3 gap-4">
         {accounts.map((account) => {
           const isCurrent = pendingEmail === account.email;
@@ -84,7 +90,7 @@ export default function QuickLogin({
               size="lg"
               disabled={disabled || isPending}
               onClick={() => handleQuickLogin(account)}
-              className="font-semibold hover:bg-emerald-50 hover:text-emerald-600 focus:bg-emerald-100 focus:text-emerald-700 dark:hover:bg-emerald-950 dark:hover:text-emerald-400 dark:focus:bg-emerald-900 dark:focus:text-emerald-300 hover:border-emerald-600 border-gray-300 dark:border-gray-600 shadow"
+              className="font-semibold hover:bg-emerald-50 hover:text-emerald-600 focus:bg-emerald-100 focus:text-emerald-700 dark:hover:bg-emerald-950 dark:hover:text-emerald-400 dark:focus:bg-emerald-900 dark:focus:text-emerald-300 hover:border-emerald-400 border-gray-300 dark:border-gray-600 shadow"
             >
               {isCurrent ? (
                 <span className="flex items-center justify-center gap-2">

@@ -191,7 +191,7 @@ export default function LoginForm({
         <Button
           type="submit"
           disabled={loginPending || isLoginProcessing}
-          className="w-full h-12 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-full text-lg tracking-wide transition-all duration-200 shadow-lg shadow-emerald-500/25 mt-3"
+          className="w-full h-12 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-full text-lg tracking-wide transition-all duration-200 shadow-lg shadow-emerald-500/25 mt-1"
         >
           {loginPending ? (
             <>
@@ -203,15 +203,6 @@ export default function LoginForm({
           )}
         </Button>
       </form>
-
-      {/* Divider */}
-      <div className="flex items-center gap-3">
-        <div className="h-px flex-1 bg-slate-300 dark:bg-slate-700" />
-        <span className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-widest">
-          or continue with
-        </span>
-        <div className="h-px flex-1 bg-slate-300 dark:bg-slate-700" />
-      </div>
 
       {/* Google login */}
       <GoogleLoginComponent
@@ -227,7 +218,7 @@ export default function LoginForm({
       />
 
       {/* Footer link */}
-      <p className="text-center text-md text-slate-600 dark:text-slate-400">
+      <p className="text-center text-md text-slate-600 dark:text-slate-400 pt-3">
         Don&apos;t have an account?{" "}
         <Link
           href="/register"
