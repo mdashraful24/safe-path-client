@@ -1,15 +1,9 @@
 "use client";
 
 import { useQueryClient } from "@tanstack/react-query";
-import { REGEXP_ONLY_DIGITS } from "input-otp";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import {
-  InputOTP,
-  InputOTPGroup,
-  InputOTPSlot,
-} from "@/components/ui/input-otp";
 import { Spinner } from "@/components/ui/spinner";
 import { toast } from "@/components/ui/toast";
 import { useResendRegistrationOtp, useVerifyAccount } from "@/hooks";
@@ -20,7 +14,11 @@ export default function VerifyAccountForm() {
   const router = useRouter();
   const queryClient = useQueryClient();
 
-  const [otp, setOtp] = useState("");
+  const [otpDigits, setOtpDigits] = useState(() =>
+    Array.from({ length: 6 }, () => ""),
+  );
+  const otp = otpDigits.join("");
+  const otpInputRefs = useRef<Array<HTMLInputElement | null>>([]);
   const [isInvalid, setIsInvalid] = useState(false);
   const [expiresAt, setExpiresAt] = useState(
     searchParams.get("expiresAt") ?? "",
@@ -32,6 +30,62 @@ export default function VerifyAccountForm() {
   const { mutate: verify, isPending: verifyPending } = useVerifyAccount();
 
   const email = searchParams.get("email") ?? "";
+
+  const updateOtpAt = (index: number, value: string) => {
+    const digits = value.replace(/\D/g, "").slice(0, 6 - index);
+
+    if (!digits) {
+      setOtpDigits((current) =>
+        current.map((digit, slot) => (slot >= index ? "" : digit)),
+      );
+      setIsInvalid(false);
+      return;
+    }
+
+    setOtpDigits((current) => {
+      const next = [...current];
+      for (let offset = 0; offset < digits.length; offset++) {
+        next[index + offset] = digits[offset] ?? "";
+      }
+      return next;
+    });
+    setIsInvalid(false);
+    const nextIndex = Math.min(index + digits.length, 5);
+    window.requestAnimationFrame(() => {
+      const nextInput = otpInputRefs.current[nextIndex];
+      if (nextInput && !nextInput.disabled) {
+        nextInput.focus();
+      }
+    });
+  };
+
+  const handleOtpKeyDown = (
+    index: number,
+    event: React.KeyboardEvent<HTMLInputElement>,
+  ) => {
+    if (event.key === "ArrowLeft" && index > 0) {
+      event.preventDefault();
+      otpInputRefs.current[index - 1]?.focus();
+    } else if (event.key === "ArrowRight" && index < 5 && otpDigits[index]) {
+      event.preventDefault();
+      otpInputRefs.current[index + 1]?.focus();
+    } else if (event.key === "Backspace" && !otpDigits[index] && index > 0) {
+      event.preventDefault();
+      setOtpDigits((current) =>
+        current.map((digit, slot) => (slot >= index - 1 ? "" : digit)),
+      );
+      setIsInvalid(false);
+      otpInputRefs.current[index - 1]?.focus();
+    }
+  };
+
+  const handleOtpPaste = (
+    index: number,
+    event: React.ClipboardEvent<HTMLInputElement>,
+  ) => {
+    event.preventDefault();
+    updateOtpAt(index, event.clipboardData.getData("text"));
+  };
 
   useEffect(() => {
     if (!email) {
@@ -102,7 +156,7 @@ export default function VerifyAccountForm() {
             description: "A new verification code has been sent to your email.",
             type: "success",
           });
-          setOtp("");
+          setOtpDigits(Array.from({ length: 6 }, () => ""));
           setIsInvalid(false);
 
           if (response.data?.expiresAt) {
@@ -125,7 +179,7 @@ export default function VerifyAccountForm() {
   }
 
   return (
-    <div className="flex flex-col gap-7">
+    <div className="flex flex-col gap-5 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.35)] sm:p-7 dark:border-slate-800 dark:bg-slate-950">
       {/* Icon badge */}
       <div className="flex size-14 items-center justify-center rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 ring-1 ring-emerald-200 dark:ring-emerald-500/30">
         <svg
@@ -149,7 +203,7 @@ export default function VerifyAccountForm() {
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
           Verify your email
         </h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400">
+        <p className="text-md md:text-lg leading-relaxed text-slate-700 sm:text-base dark:text-slate-300">
           Enter the 6-digit code sent to{" "}
           <span className="font-medium text-slate-700 dark:text-slate-300">
             {email}
@@ -169,49 +223,45 @@ export default function VerifyAccountForm() {
         <div className="flex flex-col gap-2">
           <label
             htmlFor="otp"
-            className="text-sm font-medium text-slate-500 dark:text-slate-400 ml-1"
+            className="text-md md:text-lg leading-relaxed text-slate-700 sm:text-base dark:text-slate-300 ml-1"
           >
             Verification code
           </label>
-          <InputOTP
-            id="otp"
-            name="otp"
-            maxLength={6}
-            value={otp}
-            onChange={(value) => {
-              setOtp(value);
-              setIsInvalid(false);
-            }}
-            autoComplete="off"
-            pattern={REGEXP_ONLY_DIGITS}
+          <div
+            role="group"
+            aria-label="Verification code"
+            className="flex items-center justify-between gap-1 md:gap-3 sm:justify-start"
           >
-            <InputOTPGroup className="gap-2">
-              <InputOTPSlot
-                index={0}
-                className="size-11 rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-base font-semibold focus:border-emerald-500"
+            {otpDigits.map((digit, index) => (
+              <input
+                key={`otp-digit-${index + 1}`}
+                ref={(element) => {
+                  otpInputRefs.current[index] = element;
+                }}
+                id={index === 0 ? "otp" : undefined}
+                name={index === 0 ? "otp" : undefined}
+                type="text"
+                inputMode="numeric"
+                autoComplete={index === 0 ? "one-time-code" : "off"}
+                maxLength={index === 0 ? 6 : 1}
+                disabled={
+                  index > 0 && otpDigits.slice(0, index).some((value) => !value)
+                }
+                value={digit}
+                aria-label={`Verification digit ${index + 1} of 6`}
+                aria-invalid={isInvalid}
+                onChange={(event) => updateOtpAt(index, event.target.value)}
+                onKeyDown={(event) => handleOtpKeyDown(index, event)}
+                onPaste={(event) => handleOtpPaste(index, event)}
+                onFocus={(event) => event.currentTarget.select()}
+                className={`h-11 w-11 md:h-12 md:w-12 rounded-xl border-2 text-center text-lg font-semibold shadow-sm outline-none transition-all duration-200 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/15 disabled:cursor-not-allowed disabled:opacity-40 ${
+                  digit
+                    ? "border-emerald-500/60 bg-emerald-50/70 text-slate-900 dark:bg-emerald-950/30 dark:text-white"
+                    : "border-slate-200 bg-white text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                }`}
               />
-              <InputOTPSlot
-                index={1}
-                className="size-11 rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-base font-semibold focus:border-emerald-500"
-              />
-              <InputOTPSlot
-                index={2}
-                className="size-11 rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-base font-semibold focus:border-emerald-500"
-              />
-              <InputOTPSlot
-                index={3}
-                className="size-11 rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-base font-semibold focus:border-emerald-500"
-              />
-              <InputOTPSlot
-                index={4}
-                className="size-11 rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-base font-semibold focus:border-emerald-500"
-              />
-              <InputOTPSlot
-                index={5}
-                className="size-11 rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-base font-semibold focus:border-emerald-500"
-              />
-            </InputOTPGroup>
-          </InputOTP>
+            ))}
+          </div>
 
           {isInvalid && (
             <p className="text-red-500 text-xs ml-1">
@@ -219,12 +269,12 @@ export default function VerifyAccountForm() {
             </p>
           )}
           {isOtpExpired ? (
-            <p className="text-xs text-amber-600 dark:text-amber-400 ml-1">
+            <p className="text-amber-600 dark:text-amber-400 text-md sm:text-base ml-1 mt-1.5">
               This code has expired. Please request a new one.
             </p>
           ) : (
             expiresAt && (
-              <p className="text-xs text-slate-500 dark:text-slate-400 ml-1">
+                <p className="text-md md:text-lg leading-relaxed text-slate-700 sm:text-base dark:text-slate-300 ml-1 mb-1.5">
                 Code expires in{" "}
                 <span className="font-semibold text-emerald-600 dark:text-emerald-400">
                   {formatRemainingTime()}

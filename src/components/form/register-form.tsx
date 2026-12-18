@@ -64,20 +64,20 @@ export default function RegisterForm() {
   });
 
   return (
-    <div className="flex flex-col gap-7">
+    <div className="flex flex-col gap-7 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.35)] sm:p-7 dark:border-slate-800 dark:bg-slate-950">
       {/* Heading */}
-      <div className="flex flex-col gap-1 mt-5 lg:mt-0">
+      <div className="flex flex-col items-center justify-center gap-1">
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
           Create an account
         </h1>
-        <p className="text-md md:text-lg">
+        <p className="text-md md:text-lg leading-relaxed text-slate-700 sm:text-base dark:text-slate-300 text-center">
           Join SafePath to report and follow safety incidents.
         </p>
       </div>
 
       {/* Form */}
       <form
-        className="flex flex-col gap-8"
+        className="flex flex-col gap-6"
         onSubmit={(event) => {
           event.preventDefault();
           form.handleSubmit();
@@ -271,7 +271,7 @@ export default function RegisterForm() {
         <Button
           type="submit"
           disabled={isPending}
-          className="w-full h-12 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold rounded-full text-md tracking-wide transition-all duration-200 shadow-lg shadow-emerald-500/25 mt-1"
+          className="w-full h-12 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold rounded-full text-md tracking-wide transition-all duration-200 shadow-lg shadow-emerald-500/25 mt-3"
         >
           {isPending ? (
             <>

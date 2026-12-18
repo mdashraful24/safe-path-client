@@ -64,7 +64,7 @@ export default function LoginForm({
     <div className="relative flex flex-col gap-6 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.35)] sm:p-7 dark:border-slate-800 dark:bg-slate-950">
       {/* Heading */}
       <div className="flex flex-col gap-4">
-        <div className="flex items-center gap-2 self-start rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+        <div className="flex items-center gap-2 self-start rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
           <ShieldCheck className="size-4" />
           Secure sign in
         </div>
@@ -72,7 +72,7 @@ export default function LoginForm({
           <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
             Welcome back
           </h1>
-          <p className="text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
+          <p className="text-md md:text-lg leading-relaxed text-slate-700 sm:text-base dark:text-slate-300">
             Enter your credentials to access your account
           </p>
         </div>
@@ -177,7 +177,7 @@ export default function LoginForm({
 
                 <Link
                   href="/forgot-password"
-                  className="pt-2 text-sm text-end font-medium text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors"
+                  className="pt-2 text-end text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors"
                   tabIndex={-1}
                 >
                   Forgot password?

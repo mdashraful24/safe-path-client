@@ -218,18 +218,18 @@ export default function ForgotPasswordForm() {
   /* ── Step 1: Email ── */
   if (step === "email") {
     return (
-      <div className="flex flex-col gap-7">
+      <div className="flex flex-col gap-10 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.35)] sm:p-7 dark:border-slate-800 dark:bg-slate-950">
         {/* Step dots */}
         <div className="flex items-center gap-2">
           <span className="h-2 w-6 rounded-full bg-emerald-500" />
           <span className="h-2 w-2 rounded-full bg-slate-200 dark:bg-slate-700" />
         </div>
 
-        <div className="flex flex-col gap-1.5">
+        <div className="flex flex-col items-center justify-center gap-1.5">
           <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
             Forgot password?
           </h1>
-          <p className="text-md md:text-lg">
+          <p className="text-md md:text-lg leading-relaxed text-slate-700 sm:text-base dark:text-slate-300 text-center">
             Enter your email and we&apos;ll send you a verification code.
           </p>
         </div>
@@ -303,7 +303,7 @@ export default function ForgotPasswordForm() {
   const isOtpExpired = Boolean(expiresAt) && remaining <= 0;
 
   return (
-    <div className="flex flex-col gap-7">
+    <div className="flex flex-col gap-5 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.35)] sm:p-7 dark:border-slate-800 dark:bg-slate-950">
       {/* Step dots */}
       <div className="flex items-center gap-2">
         <span className="h-2 w-2 rounded-full bg-emerald-200" />
@@ -314,7 +314,7 @@ export default function ForgotPasswordForm() {
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
           Reset password
         </h1>
-        <p className="text-lg dark:text-slate-300">
+        <p className="text-md md:text-lg leading-relaxed text-slate-700 sm:text-base dark:text-slate-300">
           Enter the code sent to{" "}
           <span className="font-bold dark:text-emerald-300">{email}</span> and
           choose a new password.
@@ -323,7 +323,7 @@ export default function ForgotPasswordForm() {
 
       <form
         id="reset-password-form"
-        className="flex flex-col gap-8"
+        className="flex flex-col gap-6"
         onSubmit={(event) => {
           event.preventDefault();
           handleResetPassword();
@@ -331,10 +331,10 @@ export default function ForgotPasswordForm() {
       >
         {/* OTP slots */}
         <fieldset className="flex flex-col gap-2">
-          <legend className="font-medium dark:text-slate-300 ml-1 mb-3">
+          <legend className="text-md md:text-lg leading-relaxed text-slate-700 sm:text-base dark:text-slate-300 ml-1">
             Verification code
           </legend>
-          <div className="flex items-center justify-between gap-2 sm:justify-start sm:gap-5">
+          <div className="flex items-center justify-between gap-1 md:gap-3 sm:justify-start">
             {otpDigits.map((digit, index) => (
               <input
                 key={`otp-digit-${index + 1}`}
@@ -354,7 +354,7 @@ export default function ForgotPasswordForm() {
                 onKeyDown={(event) => handleOtpKeyDown(index, event)}
                 onPaste={(event) => handleOtpPaste(index, event)}
                 onFocus={(event) => event.currentTarget.select()}
-                className={`h-12.5 w-12.5 rounded-xl border-2 text-center text-lg font-semibold shadow-sm outline-none transition-all duration-200 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/15 disabled:cursor-not-allowed disabled:opacity-40 ${
+                className={`h-11 w-11 md:h-12 md:w-12 rounded-xl border-2 text-center text-lg font-semibold shadow-sm outline-none transition-all duration-200 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/15 disabled:cursor-not-allowed disabled:opacity-40 ${
                   digit
                     ? "border-emerald-500/60 bg-emerald-50/70 text-slate-900 dark:bg-emerald-950/30 dark:text-white"
                     : "border-slate-200 bg-white text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
@@ -363,7 +363,7 @@ export default function ForgotPasswordForm() {
             ))}
           </div>
           {expiresAt && !isOtpExpired && (
-            <p className="dark:text-slate-300 ml-1 mt-1.5">
+            <p className="text-md md:text-lg leading-relaxed text-slate-700 sm:text-base dark:text-slate-300 ml-1 mt-1.5">
               Code expires in{" "}
               <span className="font-semibold text-emerald-600 dark:text-emerald-400">
                 {formatRemainingTime()}
@@ -371,7 +371,7 @@ export default function ForgotPasswordForm() {
             </p>
           )}
           {isOtpExpired && (
-            <p className="text-amber-600 dark:text-amber-400 ml-1 mt-1.5">
+            <p className="text-amber-600 dark:text-amber-400 text-md sm:text-base ml-1 mt-1.5">
               This code has expired. Please resend a new one.
             </p>
           )}
@@ -455,7 +455,7 @@ export default function ForgotPasswordForm() {
             type="button"
             onClick={handleResend}
             disabled={resendPending}
-            className="flex-1 h-12 rounded-full border-2 border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:border-emerald-300 dark:hover:border-emerald-600 hover:text-emerald-700 dark:hover:text-emerald-300 transition-all duration-200 disabled:opacity-50"
+            className="flex-1 h-12 rounded-full border-2 border-slate-200 dark:border-slate-700 font-semibold text-slate-600 dark:text-slate-400 hover:border-emerald-300 dark:hover:border-emerald-600 hover:text-emerald-700 dark:hover:text-emerald-300 transition-all duration-200 disabled:opacity-50"
           >
             {resendPending ? (
               <span className="flex items-center justify-center gap-2">
@@ -471,7 +471,7 @@ export default function ForgotPasswordForm() {
             type="submit"
             form="reset-password-form"
             disabled={resetPending || isOtpExpired}
-            className="flex-1 h-12 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold rounded-full text-sm tracking-wide transition-all duration-200 shadow-lg shadow-emerald-500/25"
+            className="flex-1 h-12 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold rounded-full tracking-wide transition-all duration-200 shadow-lg shadow-emerald-500/25"
           >
             {resetPending ? (
               <>
