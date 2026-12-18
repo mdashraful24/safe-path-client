@@ -19,7 +19,7 @@ export interface LoginPayload {
 }
 
 export interface GoogleLoginPayload {
-  idToken: string;
+  accessToken: string;
 }
 
 export interface ForgotPasswordPayload {
