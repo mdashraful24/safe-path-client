@@ -97,10 +97,10 @@ export default function Header() {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "flex items-center gap-2 lg:text-lg rounded-full px-4 py-2 transition-all duration-200",
+                    "flex items-center gap-2 lg:text-lg font-serif rounded-full px-3 py-1.5 transition-all duration-200",
                     isActive
-                      ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 font-semibold"
-                      : "hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-slate-200",
+                      ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400"
+                      : "hover:bg-emerald-100/40 hover:text-emerald-600 dark:text-slate-300 dark:hover:bg-emerald-950 dark:hover:text-emerald-300",
                   )}
                 >
                   {/* <Icon className="size-4" /> */}
@@ -115,63 +115,62 @@ export default function Header() {
               <Link
                 href="/dashboard"
                 className={cn(
-                  "flex items-center gap-2 lg:text-lg rounded-full px-4 py-2 transition-all duration-200",
+                  "flex items-center gap-2 lg:text-lg font-serif rounded-full px-3 py-1.5 transition-all duration-200",
                   pathname.startsWith("/dashboard")
-                    ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm"
-                    : "hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700",
+                    ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400"
+                    : "hover:bg-emerald-100/40 hover:text-emerald-600 dark:text-slate-300 dark:hover:bg-emerald-950 dark:hover:text-emerald-300",
                 )}
               >
-                <LayoutDashboard className="size-4 text-emerald-500" />
+                {/* <LayoutDashboard className="size-4 text-emerald-500" /> */}
                 <span>Dashboard</span>
               </Link>
 
-              <div className="hidden lg:flex items-center gap-2 pl-3 border-l border-slate-200 dark:border-slate-800">
+              <div className="flex items-center gap-4">
+                <span className="h-8 border-l border-slate-400 dark:border-slate-600 pl-1.5"></span>
                 <UserAvatar
                   name={user.name}
                   imageUrl={user.imageUrl}
-                  className="size-9 rounded-full bg-linear-to-br from-slate-800 to-slate-950 text-white"
+                  className="size-9 text-xl font-semibold rounded-full bg-linear-to-br from-slate-800 to-slate-950 dark:from-slate-100 dark:to-slate-400 text-white dark:text-black"
                 />
-              </div>
 
-              <div className="pl-2">
                 <ThemeToggle />
-              </div>
 
-              <Button
-                variant="ghost"
-                size="lg"
-                onClick={handleLogout}
-                disabled={isPending}
-                className="hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-red-950/30 rounded-full"
-                title="Log out"
-              >
-                <LogOut className="size-4" />
-              </Button>
+                <Button
+                  variant="ghost"
+                  size="lg"
+                  onClick={handleLogout}
+                  disabled={isPending}
+                  className="hover:text-rose-600 hover:bg-rose-100 dark:hover:bg-red-950/70 rounded-full"
+                  title="Log out"
+                >
+                  <LogOut className="size-5" />
+                </Button>
+              </div>
             </div>
           ) : (
-              <div className="hidden md:flex items-center gap-2 lg:text-lg">
+            <div className="hidden md:flex items-center gap-2 lg:text-lg">
               <Link
                 href="/login"
                 className={cn(
-                  "flex items-center gap-2 rounded-full px-4 py-2 transition-all duration-200",
+                  "flex items-center gap-2 font-serif rounded-full px-3 py-1.5 transition-all duration-200",
                   isLoginActive
-                    ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 font-semibold"
-                    : "hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-slate-200",
+                    ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400"
+                    : "hover:bg-emerald-100/40 hover:text-emerald-600 dark:text-slate-300 dark:hover:bg-emerald-950 dark:hover:text-emerald-300",
                 )}
               >
                 Sign in
               </Link>
               <Link
                 href="/register"
-                  className="inline-flex items-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-500 px-5 py-2 text-sm lg:text-[1rem] font-semibold text-white shadow-sm shadow-emerald-500/20 transition-all duration-200 hover:shadow-md hover:shadow-emerald-500/30"
+                className="inline-flex items-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-500 px-5 py-2 text-sm lg:text-[1rem] font-semibold text-white shadow-sm shadow-emerald-500/20 transition-all duration-200 hover:shadow-md hover:shadow-emerald-500/30"
               >
                 {/* <ShieldAlert className="size-4" /> */}
                 <span>Join SafePath</span>
               </Link>
 
-                <div className="pl-2">
-                  <ThemeToggle />
-                </div>
+              <div className="pl-2">
+                <ThemeToggle />
+              </div>
             </div>
           )}
 

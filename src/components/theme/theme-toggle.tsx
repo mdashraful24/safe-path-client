@@ -146,9 +146,9 @@ export default function ThemeToggle({ className }: { className?: string }) {
         aria-expanded={open}
         aria-controls={open ? menuId : undefined}
         title="Change theme"
-        className="inline-flex size-9 items-center justify-center rounded-xl border border-slate-200/80 bg-white text-slate-600 transition-colors hover:border-emerald-300 hover:bg-emerald-50/60 hover:text-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-emerald-700 dark:hover:bg-emerald-500/10 dark:hover:text-emerald-400"
+        className="inline-flex size-9 items-center justify-center rounded-xl border-2 border-slate-500 bg-white transition-colors hover:border-emerald-500 hover:bg-emerald-50/60 hover:text-emerald-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-emerald-500/10 dark:hover:text-emerald-300"
       >
-        <CurrentIcon className="size-4" />
+        <CurrentIcon className="size-5" />
       </button>
 
       {open ? (
