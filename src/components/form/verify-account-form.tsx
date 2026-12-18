@@ -31,6 +31,16 @@ export default function VerifyAccountForm() {
 
   const email = searchParams.get("email") ?? "";
 
+  useEffect(() => {
+    if (!email) return;
+
+    const frameId = window.requestAnimationFrame(() => {
+      otpInputRefs.current[0]?.focus();
+    });
+
+    return () => window.cancelAnimationFrame(frameId);
+  }, [email]);
+
   const updateOtpAt = (index: number, value: string) => {
     const digits = value.replace(/\D/g, "").slice(0, 6 - index);
 

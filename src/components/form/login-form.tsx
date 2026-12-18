@@ -115,11 +115,11 @@ export default function LoginForm({
                   />
                 </div>
                 {isInvalid && field.state.meta.errors.length > 0 && (
-                  <p className="text-red-500 text-xs mt-0.5 ml-1">
+                  <p className="text-red-500 text-sm mt-0.5 ml-1">
                     {field.state.meta.errors
                       .map((e) => (typeof e === "string" ? e : e?.message))
                       .filter(Boolean)
-                      .join(", ")}
+                      .join(" ")}
                   </p>
                 )}
               </div>
@@ -167,7 +167,7 @@ export default function LoginForm({
                   </button>
                 </div>
                 {isInvalid && field.state.meta.errors.length > 0 && (
-                  <p className="text-red-500 text-xs mt-0.5 ml-1">
+                  <p className="text-red-500 text-sm mt-0.5 ml-1">
                     {field.state.meta.errors
                       .map((e) => (typeof e === "string" ? e : e?.message))
                       .filter(Boolean)
@@ -177,7 +177,7 @@ export default function LoginForm({
 
                 <Link
                   href="/forgot-password"
-                  className="pt-2 text-end text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors"
+                  className="pt-2 text-end text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 dark:hover:text-emerald-300 transition-colors"
                   tabIndex={-1}
                 >
                   Forgot password?
@@ -191,7 +191,7 @@ export default function LoginForm({
         <Button
           type="submit"
           disabled={loginPending || isLoginProcessing}
-          className="w-full h-12 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold rounded-full text-md tracking-wide transition-all duration-200 shadow-lg shadow-emerald-500/25 mt-3"
+          className="w-full h-12 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-full text-lg tracking-wide transition-all duration-200 shadow-lg shadow-emerald-500/25 mt-3"
         >
           {loginPending ? (
             <>
@@ -231,7 +231,7 @@ export default function LoginForm({
         Don&apos;t have an account?{" "}
         <Link
           href="/register"
-          className="font-semibold text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors"
+          className="font-semibold text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 dark:hover:text-emerald-300 transition-colors"
         >
           Create one
         </Link>

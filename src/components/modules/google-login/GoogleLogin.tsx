@@ -100,13 +100,13 @@ export default function GoogleLoginComponent({
         onPendingChange?.(true);
         login();
       }}
-      className="flex h-12 w-full items-center justify-center gap-3 rounded-full border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+      className="flex h-12 w-full items-center justify-center gap-3 rounded-full border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-emerald-50 hover:border-emerald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-emerald-950"
     >
       {isPending ? (
-        <>
+        <span className="flex items-center justify-center gap-2">
           <Spinner />
           <span>Connecting...</span>
-        </>
+        </span>
       ) : (
         <>
           <svg aria-hidden="true" viewBox="0 0 48 48" className="size-5">

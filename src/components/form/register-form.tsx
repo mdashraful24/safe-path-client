@@ -1,7 +1,7 @@
 "use client";
 
 import { useForm } from "@tanstack/react-form";
-import { Eye, EyeOff } from "lucide-react";
+import { Check, Circle, Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -11,6 +11,30 @@ import { toast } from "@/components/ui/toast";
 import { useRegistration } from "@/hooks";
 import { getErrorMessage } from "@/lib/utils";
 import { registrationSchema } from "@/validation";
+
+const passwordRequirements = [
+  {
+    label: "At least 8 characters",
+    isMet: (value: string) => value.length >= 8,
+  },
+  {
+    label: "One lowercase letter",
+    isMet: (value: string) => /[a-z]/.test(value),
+  },
+  {
+    label: "One uppercase letter",
+    isMet: (value: string) => /[A-Z]/.test(value),
+  },
+  { label: "One number", isMet: (value: string) => /[0-9]/.test(value) },
+  {
+    label: "One special character",
+    isMet: (value: string) => /[^A-Za-z0-9]/.test(value),
+  },
+  {
+    label: "Up to 72 characters",
+    isMet: (value: string) => value.length <= 72,
+  },
+];
 
 export default function RegisterForm() {
   const router = useRouter();
@@ -77,7 +101,7 @@ export default function RegisterForm() {
 
       {/* Form */}
       <form
-        className="flex flex-col gap-6"
+        className="flex flex-col gap-5"
         onSubmit={(event) => {
           event.preventDefault();
           form.handleSubmit();
@@ -112,7 +136,7 @@ export default function RegisterForm() {
                   />
                 </div>
                 {isInvalid && field.state.meta.errors.length > 0 && (
-                  <p className="text-red-500 text-xs mt-0.5 ml-1">
+                  <p className="text-red-500 text-sm mt-0.5 ml-1">
                     {field.state.meta.errors
                       .map((e) => (typeof e === "string" ? e : e?.message))
                       .filter(Boolean)
@@ -153,11 +177,11 @@ export default function RegisterForm() {
                   />
                 </div>
                 {isInvalid && field.state.meta.errors.length > 0 && (
-                  <p className="text-red-500 text-xs mt-0.5 ml-1">
+                  <p className="text-red-500 text-sm mt-0.5 ml-1">
                     {field.state.meta.errors
                       .map((e) => (typeof e === "string" ? e : e?.message))
                       .filter(Boolean)
-                      .join(", ")}
+                      .join(" ")}
                   </p>
                 )}
               </div>
@@ -184,6 +208,7 @@ export default function RegisterForm() {
                     id={field.name}
                     name={field.name}
                     type={showPassword ? "text" : "password"}
+                    aria-describedby={`${field.name}-requirements`}
                     placeholder=" "
                     value={field.state.value}
                     onChange={(event) => field.handleChange(event.target.value)}
@@ -201,14 +226,44 @@ export default function RegisterForm() {
                     {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
                 </div>
-                {isInvalid && field.state.meta.errors.length > 0 && (
-                  <p className="text-red-500 text-xs mt-0.5 ml-1">
-                    {field.state.meta.errors
-                      .map((e) => (typeof e === "string" ? e : e?.message))
-                      .filter(Boolean)
-                      .join(", ")}
-                  </p>
-                )}
+                <div
+                  id={`${field.name}-requirements`}
+                  className="mt-2 rounded-xl border border-slate-200 bg-slate-50/80 p-3 dark:border-slate-800 dark:bg-slate-900/60 shadow"
+                >
+                  {/* <p className="mb-2 text-xs font-medium text-slate-600 dark:text-slate-400">
+                    Password requirements
+                  </p> */}
+                  <ul className="grid grid-cols-2 gap-x-3 gap-y-2">
+                    {passwordRequirements.map(({ label, isMet }) => {
+                      const met = isMet(field.state.value);
+                      const statusClass = met
+                        ? "text-emerald-600 dark:text-emerald-400"
+                        : isInvalid
+                          ? "text-rose-600 dark:text-rose-400"
+                          : "dark:text-slate-400";
+
+                      return (
+                        <li
+                          key={label}
+                          className={`flex items-center gap-1.5 text-sm font-semibold ${statusClass}`}
+                        >
+                          {met ? (
+                            <Check
+                              aria-hidden="true"
+                              className="size-4 shrink-0"
+                            />
+                          ) : (
+                            <Circle
+                              aria-hidden="true"
+                              className="size-3 shrink-0"
+                            />
+                          )}
+                          <span>{label}</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
               </div>
             );
           }}
@@ -255,7 +310,7 @@ export default function RegisterForm() {
                   </button>
                 </div>
                 {isInvalid && field.state.meta.errors.length > 0 && (
-                  <p className="text-red-500 text-xs mt-0.5 ml-1">
+                  <p className="text-red-500 text-sm mt-0.5 ml-1">
                     {field.state.meta.errors
                       .map((e) => (typeof e === "string" ? e : e?.message))
                       .filter(Boolean)
@@ -271,7 +326,7 @@ export default function RegisterForm() {
         <Button
           type="submit"
           disabled={isPending}
-          className="w-full h-12 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold rounded-full text-md tracking-wide transition-all duration-200 shadow-lg shadow-emerald-500/25 mt-3"
+          className="w-full h-12 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-full text-lg tracking-wide transition-all duration-200 shadow-lg shadow-emerald-500/25 mt-3"
         >
           {isPending ? (
             <>
@@ -301,7 +356,7 @@ export default function RegisterForm() {
         Already have an account?{" "}
         <Link
           href="/login"
-          className="font-semibold text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors"
+          className="font-semibold text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 dark:hover:text-emerald-300 transition-colors"
         >
           Sign in
         </Link>

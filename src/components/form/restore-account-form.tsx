@@ -31,6 +31,16 @@ export default function RestoreAccountForm() {
   const { mutate: verifyRestore, isPending: verifyPending } =
     useVerifyAccountRestore();
 
+  useEffect(() => {
+    if (step !== "verify") return;
+
+    const frameId = window.requestAnimationFrame(() => {
+      otpInputRefs.current[0]?.focus();
+    });
+
+    return () => window.cancelAnimationFrame(frameId);
+  }, [step]);
+
   const updateOtpAt = (index: number, value: string) => {
     const digits = value.replace(/\D/g, "").slice(0, 6 - index);
 

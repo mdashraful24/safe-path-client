@@ -84,13 +84,13 @@ export default function QuickLogin({
               size="lg"
               disabled={disabled || isPending}
               onClick={() => handleQuickLogin(account)}
-              className="font-semibold"
+              className="font-semibold hover:bg-emerald-50 hover:text-emerald-600 focus:bg-emerald-100 focus:text-emerald-700 dark:hover:bg-emerald-950 dark:hover:text-emerald-400 dark:focus:bg-emerald-900 dark:focus:text-emerald-300 hover:border-emerald-600 border-gray-300 dark:border-gray-600 shadow"
             >
               {isCurrent ? (
-                <>
+                <span className="flex items-center justify-center gap-2">
                   <Spinner />
                   Logging...
-                </>
+                </span>
               ) : (
                 account.label
               )}

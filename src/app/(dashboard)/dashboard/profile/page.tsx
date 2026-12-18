@@ -656,6 +656,7 @@ export default function ProfilePage() {
                         value={otp}
                         onChange={setOtp}
                         pattern={REGEXP_ONLY_DIGITS}
+                        autoFocus
                       >
                         <InputOTPGroup>
                           <InputOTPSlot index={0} />
