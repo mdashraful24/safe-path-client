@@ -246,7 +246,7 @@ export default function ForgotPasswordForm() {
 
         <form
           id="forgot-password-form"
-          className="flex flex-col gap-8"
+          className="flex flex-col gap-6"
           onSubmit={(event) => {
             event.preventDefault();
             handleSendOtp();
@@ -284,7 +284,7 @@ export default function ForgotPasswordForm() {
             type="submit"
             form="forgot-password-form"
             disabled={sendPending}
-            className="w-full h-12 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-full text-md tracking-wide transition-all duration-200 shadow-lg shadow-emerald-500/25 mt-1"
+            className="w-full h-12 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-full text-md tracking-wide transition-all duration-200 shadow-lg shadow-emerald-500/25"
           >
             {sendPending ? (
               <>
