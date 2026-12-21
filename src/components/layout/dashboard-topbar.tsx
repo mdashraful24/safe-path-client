@@ -40,30 +40,30 @@ export default function DashboardTopbar({
         <button
           type="button"
           onClick={onMobileMenuOpen}
-          className="flex size-9 items-center justify-center rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:border-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 md:hidden"
+          className="flex size-9 items-center justify-center rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:border-slate-500 dark:text-slate-300 dark:hover:bg-slate-800 md:hidden"
           aria-label="Open navigation menu"
         >
           <Menu className="size-5" />
         </button>
 
         <div className="flex items-center gap-2.5">
-          <h1 className="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
             {getPageTitle()}
           </h1>
-          <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 ring-1 ring-emerald-500/20">
-            <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-sm font-semibold text-emerald-700 dark:text-emerald-400 ring-1 ring-emerald-500/20">
+            <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
             Live Network
           </span>
         </div>
       </div>
 
       {/* Right Actions */}
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-5">
         <Link
           href="/incidents"
-          className="flex items-center gap-1.5 rounded-full bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm shadow-emerald-500/20 transition-all hover:shadow-md hover:shadow-emerald-500/30"
+          className="flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 text-[0.9rem] font-semibold text-white shadow-emerald-500/25 transition-all hover:bg-emerald-500 hover:shadow-md hover:shadow-emerald-500/40"
         >
-          <Compass className="size-3.5" />
+          <Compass className="size-4.5" />
           <span>Public feed</span>
         </Link>
 

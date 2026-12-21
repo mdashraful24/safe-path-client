@@ -115,7 +115,7 @@ export default function DashboardSidebar({
             <button
               type="button"
               onClick={onMobileClose}
-              className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 md:hidden"
+              className="flex size-9 items-center justify-center rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:border-slate-500 dark:text-slate-300 dark:hover:bg-slate-800 md:hidden"
               aria-label="Close sidebar"
             >
               <X className="size-5" />
@@ -124,22 +124,22 @@ export default function DashboardSidebar({
         </div>
 
         {/* Quick Report Action */}
-        <div className="px-1">
+        {/* <div className="px-1">
           <Link
             href="/dashboard/incidents/new"
             onClick={onMobileClose}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-emerald-500/20 transition-all duration-200 hover:shadow-md hover:shadow-emerald-500/30"
+            className="flex w-full items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white shadow-sm duration-200 rounded-full bg-emerald-600 shadow-emerald-500/25 transition-all hover:-translate-y-0.5 hover:bg-emerald-500 hover:shadow-xl hover:shadow-emerald-500/40"
           >
             <PlusCircle className="size-4" />
             <span>Report Incident</span>
           </Link>
-        </div>
+        </div> */}
 
         {/* Navigation Sections */}
         <nav className="flex flex-col gap-5 px-1 overflow-y-auto max-h-[calc(100vh-240px)] scrollbar-none [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
           {/* Main menu */}
-          <div className="flex flex-col gap-1">
-            <span className="px-3 text-xs font-semibold uppercase tracking-wider dark:text-slate-500">
+          <div className="flex flex-col gap-0.5 pt-1">
+            <span className="px-3 text-sm font-bold uppercase tracking-wider dark:text-slate-300 pb-1">
               Menu
             </span>
             {mainLinks.map((link) => {
@@ -151,10 +151,10 @@ export default function DashboardSidebar({
                   href={link.href}
                   onClick={onMobileClose}
                   className={cn(
-                    "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200",
+                    "flex items-center gap-3 rounded-xl px-3 py-2.5 transition-all duration-200",
                     active
                       ? "bg-slate-900 text-white dark:bg-emerald-500/15 dark:text-emerald-400 font-semibold shadow-sm"
-                      : "hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100",
+                      : "hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-emerald-500/15 dark:hover:text-slate-100",
                   )}
                 >
                   <Icon
@@ -173,8 +173,8 @@ export default function DashboardSidebar({
 
           {/* Admin menu (if applicable) */}
           {(role === "ADMIN" || role === "SUPER_ADMIN") && (
-            <div className="flex flex-col gap-1 border-t border-slate-100 dark:border-slate-800/80 pt-4">
-              <span className="px-3 text-xs font-semibold uppercase tracking-wider dark:text-slate-500">
+            <div className="flex flex-col gap-0.5 pt-1">
+              <span className="px-3 text-sm font-bold uppercase tracking-wider dark:text-slate-300 pb-1">
                 Administration
               </span>
               {adminLinks.map((link) => {
@@ -186,10 +186,10 @@ export default function DashboardSidebar({
                     href={link.href}
                     onClick={onMobileClose}
                     className={cn(
-                      "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200",
+                      "flex items-center gap-3 rounded-xl px-3 py-2.5 transition-all duration-200",
                       active
                         ? "bg-slate-900 text-white dark:bg-emerald-500/15 dark:text-emerald-400 font-semibold shadow-sm"
-                        : "hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100",
+                        : "hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-emerald-500/15 dark:hover:text-slate-100",
                     )}
                   >
                     <Icon
@@ -214,10 +214,10 @@ export default function DashboardSidebar({
                       href={link.href}
                       onClick={onMobileClose}
                       className={cn(
-                        "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200",
+                        "flex items-center gap-3 rounded-xl px-3 py-2.5 transition-all duration-200",
                         active
                           ? "bg-slate-900 text-white dark:bg-emerald-500/15 dark:text-emerald-400 font-semibold shadow-sm"
-                          : "hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100",
+                          : "hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-emerald-500/15 dark:hover:text-slate-100",
                       )}
                     >
                       <Icon
@@ -237,8 +237,8 @@ export default function DashboardSidebar({
 
           {/* Super admin section */}
           {role === "SUPER_ADMIN" && (
-            <div className="flex flex-col gap-1 border-t border-slate-100 dark:border-slate-800/80 pt-4">
-              <span className="px-3 text-xs font-semibold uppercase tracking-wider dark:text-slate-500">
+            <div className="flex flex-col gap-0.5 pt-1">
+              <span className="px-3 text-sm font-bold uppercase tracking-wider dark:text-slate-300 pb-1">
                 Super Admin
               </span>
               {superAdminLinks.map((link) => {
@@ -250,10 +250,10 @@ export default function DashboardSidebar({
                     href={link.href}
                     onClick={onMobileClose}
                     className={cn(
-                      "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200",
+                      "flex items-center gap-3 rounded-xl px-3 py-2.5 transition-all duration-200",
                       active
                         ? "bg-slate-900 text-white dark:bg-emerald-500/15 dark:text-emerald-400 font-semibold shadow-sm"
-                        : "hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100",
+                        : "hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-emerald-500/15 dark:hover:text-slate-100",
                     )}
                   >
                     <Icon
@@ -272,14 +272,19 @@ export default function DashboardSidebar({
           )}
 
           {/* Public shortcut */}
-          <div className="flex flex-col gap-1 border-t border-slate-100 dark:border-slate-800/80 pt-4">
-            <span className="px-3 text-xs font-semibold uppercase tracking-wider dark:text-slate-500">
+          <div className="flex flex-col gap-0.5 pt-1">
+            <span className="px-3 text-sm font-bold uppercase tracking-wider dark:text-slate-300 pb-1">
               Community
             </span>
             <Link
               href="/incidents"
               onClick={onMobileClose}
-              className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800"
+              className={cn(
+                "flex items-center gap-3 rounded-xl px-3 py-2.5 transition-all duration-200",
+                isLinkActive("/incidents")
+                  ? "bg-slate-900 text-white dark:bg-emerald-500/15 dark:text-emerald-400 font-semibold shadow-sm"
+                  : "hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-emerald-500/15 dark:hover:text-slate-100",
+              )}
             >
               <Compass className="size-4 shrink-0" />
               <span>Browse Public Feed</span>
@@ -291,9 +296,9 @@ export default function DashboardSidebar({
       {/* User Card & Logout at bottom */}
       <div className="border-t border-slate-200/80 dark:border-slate-800 pt-4 px-1">
         <div className="flex items-center justify-between gap-3 rounded-2xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
-          <Link
-            href="/dashboard/profile"
-            onClick={onMobileClose}
+          <div
+            // href="/dashboard/profile"
+            // onClick={onMobileClose}
             className="flex items-center gap-2 overflow-hidden flex-1 group"
           >
             <UserAvatar
@@ -301,15 +306,15 @@ export default function DashboardSidebar({
               imageUrl={user?.imageUrl}
               variant="sidebar"
             />
-            <div className="flex flex-col truncate">
-              <span className="text-sm font-semibold dark:text-white truncate group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+            <div className="flex min-w-0 flex-1 flex-col">
+              <span className="truncate text-[0.9rem] font-semibold dark:text-white">
                 {user?.name ?? "User"}
               </span>
-              <span className="text-sm dark:text-slate-400 truncate">
+              <span className="w-fit max-w-full truncate rounded-full border border-slate-200/50 bg-emerald-100 px-2 font-serif text-sm capitalize text-slate-600 dark:border-slate-700/50 dark:bg-emerald-700 dark:text-white">
                 {role ? role.replace("_", " ").toLowerCase() : "account"}
               </span>
             </div>
-          </Link>
+          </div>
 
           <button
             type="button"
