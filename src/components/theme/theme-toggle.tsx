@@ -146,7 +146,7 @@ export default function ThemeToggle({ className }: { className?: string }) {
         aria-expanded={open}
         aria-controls={open ? menuId : undefined}
         title="Change theme"
-        className="inline-flex size-9 items-center justify-center rounded-xl border-2 border-slate-500 bg-white transition-colors hover:border-emerald-500 hover:bg-emerald-50/60 hover:text-emerald-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-emerald-500/10 dark:hover:text-emerald-300"
+        className="inline-flex size-9 items-center justify-center rounded-xl border border-slate-400 bg-white transition-colors hover:border-emerald-500 hover:bg-emerald-50/60 hover:text-emerald-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-emerald-500/10 dark:hover:text-emerald-300"
       >
         <CurrentIcon className="size-5" />
       </button>
@@ -177,15 +177,15 @@ export default function ThemeToggle({ className }: { className?: string }) {
                   triggerRef.current?.focus();
                 }}
                 className={cn(
-                  "flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40",
+                  "flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-serif transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40",
                   active
                     ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200",
+                    : "text-slate-600 hover:bg-emerald-50 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-emerald-500/15 dark:hover:text-slate-200",
                 )}
               >
-                <Icon className="size-4" />
+                <Icon className="size-4.5" />
                 <span className="flex-1">{option.label}</span>
-                {active ? <Check className="size-3.5" /> : null}
+                {active ? <Check className="size-4" /> : null}
               </button>
             );
           })}
