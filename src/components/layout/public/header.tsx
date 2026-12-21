@@ -91,7 +91,6 @@ export default function Header() {
           <nav className="hidden md:flex items-center">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
-              const Icon = link.icon;
               return (
                 <Link
                   key={link.href}
@@ -130,7 +129,7 @@ export default function Header() {
                 <UserAvatar
                   name={user.name}
                   imageUrl={user.imageUrl}
-                  className="size-9 text-xl font-semibold rounded-full bg-linear-to-br from-slate-800 to-slate-950 dark:from-slate-100 dark:to-slate-400 text-white dark:text-black"
+                  variant="header"
                 />
 
                 <ThemeToggle />
@@ -226,7 +225,7 @@ export default function Header() {
                   <UserAvatar
                     name={user.name}
                     imageUrl={user.imageUrl}
-                    className="size-9 rounded-full bg-linear-to-br from-slate-800 to-slate-950 text-white"
+                    variant="mobile-menu"
                   />
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">

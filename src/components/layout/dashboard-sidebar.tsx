@@ -299,7 +299,7 @@ export default function DashboardSidebar({
             <UserAvatar
               name={user?.name ?? "User"}
               imageUrl={user?.imageUrl}
-              className="size-9 rounded-lg bg-linear-to-br from-slate-800 to-slate-950 text-white"
+              variant="sidebar"
             />
             <div className="flex flex-col truncate">
               <span className="text-sm font-semibold dark:text-white truncate group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">

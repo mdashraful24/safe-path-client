@@ -71,7 +71,7 @@ export default function DashboardTopbar({
           <UserAvatar
             name={user.name}
             imageUrl={user.imageUrl}
-            className="size-8 rounded-full bg-slate-900 text-white dark:bg-emerald-500 text-xs ring-2 ring-slate-100 dark:ring-slate-800"
+            variant="header"
           />
         )}
         <ThemeToggle />

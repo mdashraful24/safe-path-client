@@ -12,7 +12,6 @@ import {
   Trash2,
   User,
 } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -36,6 +35,7 @@ import {
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/toast";
+import UserAvatar from "@/components/ui/user-avatar";
 import {
   useGetMe,
   useRemoveProfileImage,
@@ -343,19 +343,11 @@ export default function ProfilePage() {
             <div className="px-6 pb-6">
               <div className="-mt-10 flex items-end justify-between gap-3">
                 <div className="relative">
-                  {user.imageUrl ? (
-                    <Image
-                      src={user.imageUrl}
-                      alt={user.name}
-                      width={88}
-                      height={88}
-                      className="size-22 rounded-2xl object-cover ring-4 ring-white dark:ring-slate-900"
-                    />
-                  ) : (
-                    <div className="flex size-22 items-center justify-center rounded-2xl bg-linear-to-br from-slate-800 to-slate-950 text-3xl font-bold text-white ring-4 ring-white dark:ring-slate-900">
-                      {user.name.charAt(0).toUpperCase()}
-                    </div>
-                  )}
+                  <UserAvatar
+                    name={user.name}
+                    imageUrl={user.imageUrl}
+                    variant="profile"
+                  />
                   <label
                     htmlFor="profile-image"
                     aria-label="Change profile picture"
