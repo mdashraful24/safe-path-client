@@ -310,7 +310,7 @@ export default function DashboardSidebar({
               <span className="truncate text-[0.9rem] font-semibold dark:text-white">
                 {user?.name ?? "User"}
               </span>
-              <span className="w-fit max-w-full truncate rounded-full border border-slate-200/50 bg-emerald-100 px-2 font-serif text-sm capitalize text-slate-600 dark:border-slate-700/50 dark:bg-emerald-700 dark:text-white">
+              <span className="w-fit max-w-full truncate rounded-full border border-slate-200/50 bg-emerald-100 px-2 font-serif text-xs capitalize text-slate-600 dark:border-slate-700/50 dark:bg-emerald-700 dark:text-white">
                 {role ? role.replace("_", " ").toLowerCase() : "account"}
               </span>
             </div>

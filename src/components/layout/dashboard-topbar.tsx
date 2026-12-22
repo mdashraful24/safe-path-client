@@ -67,13 +67,13 @@ export default function DashboardTopbar({
           <span>Public feed</span>
         </Link>
 
-        {user && (
+        {/* {user && (
           <UserAvatar
             name={user.name}
             imageUrl={user.imageUrl}
             variant="header"
           />
-        )}
+        )} */}
         <ThemeToggle />
       </div>
     </header>
