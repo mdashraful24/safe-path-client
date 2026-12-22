@@ -1,6 +1,6 @@
 "use client";
 
-import { useForm } from "@tanstack/react-form";
+import { useForm, useStore } from "@tanstack/react-form";
 import { Check, Circle, Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -32,7 +32,8 @@ const passwordRequirements = [
   },
   {
     label: "Up to 72 characters",
-    isMet: (value: string) => value.length <= 72,
+    isMet: (value: string) => value.length > 0 && value.length <= 72,
+    showWhenTouched: true,
   },
 ];
 
@@ -86,6 +87,7 @@ export default function RegisterForm() {
       );
     },
   });
+  const passwordValue = useStore(form.store, (state) => state.values.password);
 
   return (
     <div className="flex flex-col gap-7 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.35)] sm:p-7 dark:border-slate-800 dark:bg-slate-950">
@@ -234,34 +236,39 @@ export default function RegisterForm() {
                     Password requirements
                   </p> */}
                   <ul className="grid grid-cols-2 gap-x-3 gap-y-2">
-                    {passwordRequirements.map(({ label, isMet }) => {
-                      const met = isMet(field.state.value);
-                      const statusClass = met
-                        ? "text-emerald-600 dark:text-emerald-400"
-                        : isInvalid
-                          ? "text-rose-600 dark:text-rose-400"
-                          : "dark:text-slate-400";
+                    {passwordRequirements.map(
+                      ({ label, isMet, showWhenTouched }) => {
+                        const met = isMet(field.state.value);
+                        const showMet =
+                          met &&
+                          (!showWhenTouched || field.state.meta.isTouched);
+                        const statusClass = showMet
+                          ? "text-emerald-600 dark:text-emerald-400"
+                          : isInvalid
+                            ? "text-rose-600 dark:text-rose-400"
+                            : "text-slate-500 dark:text-slate-400";
 
-                      return (
-                        <li
-                          key={label}
-                          className={`flex items-center gap-1.5 text-sm font-semibold ${statusClass}`}
-                        >
-                          {met ? (
-                            <Check
-                              aria-hidden="true"
-                              className="size-4 shrink-0"
-                            />
-                          ) : (
-                            <Circle
-                              aria-hidden="true"
-                              className="size-3 shrink-0"
-                            />
-                          )}
-                          <span>{label}</span>
-                        </li>
-                      );
-                    })}
+                        return (
+                          <li
+                            key={label}
+                            className={`flex items-center gap-1.5 text-xs font-semibold ${statusClass}`}
+                          >
+                            {showMet ? (
+                              <Check
+                                aria-hidden="true"
+                                className="size-4 shrink-0"
+                              />
+                            ) : (
+                              <Circle
+                                aria-hidden="true"
+                                className="size-3 shrink-0"
+                              />
+                            )}
+                            <span>{label}</span>
+                          </li>
+                        );
+                      },
+                    )}
                   </ul>
                 </div>
               </div>
@@ -274,6 +281,9 @@ export default function RegisterForm() {
           {(field) => {
             const isInvalid =
               field.state.meta.isTouched && !field.state.meta.isValid;
+            const showMatchState =
+              field.state.meta.isTouched && field.state.value.length > 0;
+            const passwordsMatch = field.state.value === passwordValue;
 
             return (
               <div className="flex flex-col gap-1">
@@ -315,6 +325,19 @@ export default function RegisterForm() {
                       .map((e) => (typeof e === "string" ? e : e?.message))
                       .filter(Boolean)
                       .join(", ")}
+                  </p>
+                )}
+                {!isInvalid && showMatchState && (
+                  <p
+                    className={`text-sm mt-0.5 ml-1 ${
+                      passwordsMatch
+                        ? "text-emerald-600 dark:text-emerald-400"
+                        : "text-red-500"
+                    }`}
+                  >
+                    {passwordsMatch
+                      ? "Passwords match."
+                      : "Passwords do not match."}
                   </p>
                 )}
               </div>

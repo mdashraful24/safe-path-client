@@ -19,7 +19,7 @@ export default function HeroSection() {
           aria-hidden="true"
         />
 
-        <div className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-4 py-16 text-center sm:px-6 lg:px-8">
+        <div className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-600/20 bg-emerald-500/10 px-4 py-1.5 font-semibold text-emerald-700 backdrop-blur-md dark:border-emerald-500/30 dark:text-emerald-400">
             <span className="size-2 animate-pulse rounded-full bg-emerald-500 dark:bg-emerald-400" />
             <span>SafePath Live Community Network</span>
@@ -32,7 +32,7 @@ export default function HeroSection() {
             </span>
           </h1>
 
-          <p className="mt-6 max-w-2xl text-balance text-lg md:text-xl leading-relaxed dark:text-slate-300">
+          <p className="mt-6 max-w-4xl text-balance text-xl md:text-2xl leading-relaxed dark:text-slate-300">
             Empowering citizens and neighborhoods with verified, crowd-sourced
             safety intelligence. Report hazards, track local alerts, and
             safeguard your streets together.
@@ -48,14 +48,14 @@ export default function HeroSection() {
             </Link>
             <Link
               href="/incidents"
-              className="inline-flex items-center gap-2.5 rounded-full border border-slate-300 bg-white/80 px-7 py-3 text-lg font-semibold text-slate-700 shadow-sm backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:bg-white hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white"
+              className="inline-flex items-center gap-2.5 rounded-full border-2 border-slate-300 bg-white/80 px-7 py-3 text-lg font-semibold text-slate-700 shadow-sm backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:bg-white hover:text-emerald-600 dark:border-slate-600 hover:border-emerald-600 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:text-emerald-400 dark:hover:bg-slate-800"
             >
               <Compass className="size-4 text-emerald-600 dark:text-emerald-400" />
               <span>Browse live incidents</span>
             </Link>
           </div>
 
-          <div className="mt-16 grid grid-cols-2 gap-6 sm:grid-cols-3 sm:gap-12">
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 sm:gap-12 mt-12 md:mt-16">
             <div className="flex flex-col items-center">
               <span className="text-2xl font-extrabold text-slate-900 sm:text-3xl dark:text-white">
                 100%
