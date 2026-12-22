@@ -160,7 +160,7 @@ export default function IncidentComments({
   };
 
   return (
-    <section className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-7">
+    <section className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200/80 pb-5 dark:border-slate-800">
         <div className="flex items-start gap-3">
           <div className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-600 ring-1 ring-emerald-500/20 dark:text-emerald-400">
@@ -201,7 +201,7 @@ export default function IncidentComments({
                   className="min-h-20 resize-y border-slate-200 bg-white text-sm dark:border-slate-700 dark:bg-slate-900 placeholder:text-slate-500 dark:placeholder:text-slate-400 focus-visible:border-slate-200 focus-visible:ring-2 focus-visible:ring-emerald-500/80 dark:focus-visible:border-slate-700"
                 />
                 <div className="mt-3 flex items-center justify-between gap-3">
-                  <p className="text-xs text-slate-600 dark:text-slate-300">
+                  <p className="text-sm text-slate-600 dark:text-slate-300">
                     Be respectful and share only verified information.
                   </p>
                   <Button
@@ -283,7 +283,7 @@ export default function IncidentComments({
                               </span>
                             )}
                           </div>
-                          <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300/80">
+                          <p className="text-[0.8rem] text-slate-700 dark:text-slate-300/80">
                             {formatDateTime(comment.createdAt)}
                             {comment.editedAt ? " · edited" : ""}
                           </p>
@@ -351,7 +351,7 @@ export default function IncidentComments({
                           </div>
                         </div>
                       ) : (
-                        <p className="mt-3 whitespace-pre-wrap font-serif leading-6 text-slate-700 dark:text-slate-300">
+                        <p className="mt-2 whitespace-pre-wrap font-serif leading-6 text-slate-700 dark:text-slate-300">
                           {comment.content}
                         </p>
                       )}

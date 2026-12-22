@@ -7,7 +7,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import NativeSelect from "@/components/ui/native-select";
+import SelectField from "@/components/ui/select-field";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/toast";
@@ -197,22 +197,15 @@ export default function ContactForm() {
                 What can we help with?{" "}
                 <span className="text-destructive">*</span>
               </Label>
-              <NativeSelect
+              <SelectField
                 id={field.name}
                 name={field.name}
+                options={topics}
                 value={field.state.value}
-                onChange={(event) =>
-                  field.handleChange(event.target.value as ContactTopic)
-                }
+                onValueChange={(value) => field.handleChange(value)}
                 onBlur={field.handleBlur}
                 className={fieldClassName}
-              >
-                {topics.map((topic) => (
-                  <option key={topic.value} value={topic.value}>
-                    {topic.label}
-                  </option>
-                ))}
-              </NativeSelect>
+              />
             </div>
           )}
         </form.Field>

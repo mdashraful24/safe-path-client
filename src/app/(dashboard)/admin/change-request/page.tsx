@@ -10,7 +10,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import NativeSelect from "@/components/ui/native-select";
+import SelectField from "@/components/ui/select-field";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/toast";
@@ -18,6 +18,14 @@ import { useCreateAdminChangeRequest } from "@/hooks";
 import { getErrorMessage } from "@/lib/utils";
 import type { AdminChangeRequestPayload } from "@/types";
 import { adminChangeRequestSchema } from "@/validation";
+
+const changeTypeOptions: Array<{
+  value: AdminChangeRequestPayload["type"];
+  label: string;
+}> = [
+  { value: "EMAIL", label: "Email" },
+  { value: "PASSWORD", label: "Password" },
+];
 
 export default function ChangeRequestBodyPage() {
   const [type, setType] = useState<AdminChangeRequestPayload["type"]>("EMAIL");
@@ -87,16 +95,12 @@ export default function ChangeRequestBodyPage() {
             <label className="text-sm font-medium" htmlFor="change-type">
               Change type
             </label>
-            <NativeSelect
+            <SelectField
               id="change-type"
+              options={changeTypeOptions}
               value={type}
-              onChange={(event) =>
-                setType(event.target.value as AdminChangeRequestPayload["type"])
-              }
-            >
-              <option value="EMAIL">Email</option>
-              <option value="PASSWORD">Password</option>
-            </NativeSelect>
+              onValueChange={(value) => setType(value)}
+            />
           </div>
 
           {type === "EMAIL" ? (

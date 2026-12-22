@@ -17,7 +17,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import NativeSelect from "@/components/ui/native-select";
+import SelectField from "@/components/ui/select-field";
 import { Spinner } from "@/components/ui/spinner";
 import {
   Table,
@@ -165,20 +165,15 @@ export default function DeletionRequestsPage() {
           }}
         />
         {isSuperAdmin && (
-          <NativeSelect
+          <SelectField
             aria-label="Filter by role"
+            options={roleOptions}
             value={role}
-            onChange={(event) => {
-              setRole(event.target.value as "" | UserRole);
+            onValueChange={(value) => {
+              setRole(value);
               setPage(1);
             }}
-          >
-            {roleOptions.map((option) => (
-              <option key={option.value || "all"} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </NativeSelect>
+          />
         )}
       </div>
 

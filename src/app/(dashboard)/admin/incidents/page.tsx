@@ -6,7 +6,7 @@ import StatusBadge from "@/components/dashboard/status-badge";
 import { TableSkeleton } from "@/components/skeletons/admin-skeletons";
 import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import NativeSelect from "@/components/ui/native-select";
+import SelectField from "@/components/ui/select-field";
 import {
   Table,
   TableBody,
@@ -77,34 +77,24 @@ export default function AdminIncidentsPage() {
             setPage(1);
           }}
         />
-        <NativeSelect
+        <SelectField
           aria-label="Filter by status"
+          options={statusOptions}
           value={status}
-          onChange={(event) => {
-            setStatus(event.target.value as "" | IncidentStatus);
+          onValueChange={(value) => {
+            setStatus(value);
             setPage(1);
           }}
-        >
-          {statusOptions.map((option) => (
-            <option key={option.value || "all"} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </NativeSelect>
-        <NativeSelect
+        />
+        <SelectField
           aria-label="Filter by category"
+          options={categoryOptions}
           value={category}
-          onChange={(event) => {
-            setCategory(event.target.value as "" | IncidentCategory);
+          onValueChange={(value) => {
+            setCategory(value);
             setPage(1);
           }}
-        >
-          {categoryOptions.map((option) => (
-            <option key={option.value || "all"} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </NativeSelect>
+        />
       </div>
 
       {isPending ? (

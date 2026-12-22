@@ -13,7 +13,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import NativeSelect from "@/components/ui/native-select";
+import SelectField from "@/components/ui/select-field";
 import { Spinner } from "@/components/ui/spinner";
 import {
   Table,
@@ -162,34 +162,24 @@ export default function AdminContactsPage() {
             setPage(1);
           }}
         />
-        <NativeSelect
+        <SelectField
           aria-label="Filter by status"
+          options={statusOptions}
           value={status}
-          onChange={(event) => {
-            setStatus(event.target.value as "" | ContactMessageStatus);
+          onValueChange={(value) => {
+            setStatus(value);
             setPage(1);
           }}
-        >
-          {statusOptions.map((option) => (
-            <option key={option.value || "all"} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </NativeSelect>
-        <NativeSelect
+        />
+        <SelectField
           aria-label="Filter by topic"
+          options={topicOptions}
           value={topic}
-          onChange={(event) => {
-            setTopic(event.target.value as "" | ContactTopic);
+          onValueChange={(value) => {
+            setTopic(value);
             setPage(1);
           }}
-        >
-          {topicOptions.map((option) => (
-            <option key={option.value || "all"} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </NativeSelect>
+        />
       </div>
 
       {isPending ? (

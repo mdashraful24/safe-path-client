@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import NativeSelect from "@/components/ui/native-select";
+import SelectField from "@/components/ui/select-field";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/toast";
@@ -19,13 +19,18 @@ import type {
 } from "@/types";
 import { incidentCreateSchema, incidentUpdateSchema } from "@/validation";
 
-const categories: IncidentCategory[] = [
-  "HARASSMENT",
-  "THEFT",
-  "SUSPICIOUS_ACTIVITY",
-  "UNSAFE_AREA",
-  "OTHER",
-];
+const categoryOptions: Array<{ value: IncidentCategory; label: string }> = (
+  [
+    "HARASSMENT",
+    "THEFT",
+    "SUSPICIOUS_ACTIVITY",
+    "UNSAFE_AREA",
+    "OTHER",
+  ] as IncidentCategory[]
+).map((category) => ({
+  value: category,
+  label: humanize(category),
+}));
 
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
 
@@ -193,19 +198,12 @@ export default function IncidentForm({ incident }: { incident?: MyIncident }) {
             <label className="text-sm font-medium" htmlFor="incident-category">
               Category
             </label>
-            <NativeSelect
+            <SelectField
               id="incident-category"
+              options={categoryOptions}
               value={category}
-              onChange={(event) =>
-                setCategory(event.target.value as IncidentCategory)
-              }
-            >
-              {categories.map((option) => (
-                <option key={option} value={option}>
-                  {humanize(option)}
-                </option>
-              ))}
-            </NativeSelect>
+              onValueChange={(value) => setCategory(value)}
+            />
           </div>
           <div className="flex flex-col gap-1.5">
             <label className="text-sm font-medium" htmlFor="incident-date">

@@ -58,7 +58,7 @@ const colorMap = {
     glow: "group-hover:border-indigo-500/40",
   },
   slate: {
-    bg: "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 ring-slate-200",
+    bg: "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 ring-slate-500/20",
     glow: "group-hover:border-slate-400",
   },
 };
@@ -74,7 +74,7 @@ function StatCard({ label, value, icon: Icon, color = "emerald" }: StatProps) {
       )}
     >
       <div className="flex flex-col gap-1">
-        <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+        <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
           {label}
         </span>
         <span className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
@@ -107,20 +107,20 @@ function SectionCard({
 }) {
   return (
     <div className="flex flex-col rounded-2xl border border-slate-200/80 bg-white dark:border-slate-800 dark:bg-slate-900 shadow-xs overflow-hidden">
-      <div className="flex items-start justify-between gap-4 p-5 sm:p-6 border-b border-slate-100 dark:border-slate-800/80">
+      <div className="flex items-start justify-between gap-4 px-5 py-3.5 border-b border-slate-100 dark:border-slate-800/80">
         <div>
-          <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+          <h2 className="text-xl lg:text-2xl font-bold text-slate-900 dark:text-white">
             {title}
           </h2>
           {description && (
-            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-0.5 text-lg text-slate-600 dark:text-slate-300">
               {description}
             </p>
           )}
         </div>
         {action}
       </div>
-      <div className="p-5 sm:p-6">{children}</div>
+      <div className="p-5 pt-0">{children}</div>
     </div>
   );
 }
@@ -142,38 +142,47 @@ function RecentIncidents({
   }
 
   return (
-    <div className="flex flex-col divide-y divide-slate-100 dark:divide-slate-800/80">
-      {incidents.map((incident) => (
-        <div
-          key={incident.id}
-          className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
-        >
-          <div className="flex flex-col gap-0.5">
-            <p className="text-sm font-semibold text-slate-900 dark:text-white">
-              {hrefPrefix ? (
-                <Link
-                  href={`${hrefPrefix}/${incident.id}`}
-                  className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
-                >
-                  {incident.title}
-                </Link>
-              ) : (
-                incident.title
-              )}
-            </p>
-            <p className="text-xs text-slate-400 dark:text-slate-500">
-              <span className="font-medium text-slate-600 dark:text-slate-400">
-                {incident.area}
-              </span>{" "}
-              · {formatDate(incident.incidentDate)}
-              {incident.reporter ? ` · by ${incident.reporter.name}` : ""}
-            </p>
+    <div className="flex flex-col divide-y divide-slate-100 dark:divide-slate-700/80">
+      {incidents.map((incident) => {
+        const rowContent = (
+          <>
+            <div className="flex flex-col gap-1">
+              <p className="text-[1rem] font-semibold text-slate-900 transition-colors group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-400">
+                {incident.title}
+              </p>
+              <p className="text-[0.9rem] text-slate-600 dark:text-slate-300">
+                <span className="font-medium text-slate-600 dark:text-slate-300">
+                  {incident.area}
+                </span>{" "}
+                · {formatDate(incident.incidentDate)}
+                {incident.reporter ? ` · by ${incident.reporter.name}` : ""}
+              </p>
+            </div>
+            <div className="self-start sm:self-center shrink-0">
+              <StatusBadge value={incident.status} className="text-sm" />
+            </div>
+          </>
+        );
+        const rowClassName =
+          "group flex flex-col sm:flex-row sm:items-center justify-between gap-3 -mx-2 p-3 last:pb-0 transition-colors";
+
+        return hrefPrefix ? (
+          <Link
+            key={incident.id}
+            href={`${hrefPrefix}/${incident.id}`}
+            className={cn(
+              rowClassName,
+              "hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 dark:hover:bg-slate-800/60",
+            )}
+          >
+            {rowContent}
+          </Link>
+        ) : (
+          <div key={incident.id} className={rowClassName}>
+            {rowContent}
           </div>
-          <div className="self-start sm:self-center shrink-0">
-            <StatusBadge value={incident.status} />
-          </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
@@ -283,15 +292,15 @@ export default function DashboardPage() {
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div className="flex flex-col gap-2">
-            <div className="flex items-center gap-2">
+            {/* <div className="flex items-center gap-2">
               <span className="rounded-full bg-emerald-500/20 border border-emerald-500/30 px-3 py-0.5 text-xs font-semibold text-emerald-400">
                 {overview.role.replace("_", " ")} Account
               </span>
-            </div>
+            </div> */}
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
               Welcome back{user ? `, ${user.name}` : ""}
             </h1>
-            <p className="text-xs sm:text-sm text-slate-300 max-w-lg">
+            <p className="text-lg text-slate-300 max-w-xl">
               Here is what is happening across SafePath. Stay informed, review
               reports, and ensure community safety.
             </p>
@@ -300,14 +309,14 @@ export default function DashboardPage() {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/dashboard/incidents/new"
-              className="inline-flex items-center gap-2 rounded-full bg-emerald-500 hover:bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-emerald-500/20 transition-all hover:shadow-md hover:shadow-emerald-500/30"
+              className="inline-flex items-center gap-2.5 rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-emerald-500/25 transition-all hover:-translate-y-0.5 hover:bg-emerald-500 hover:shadow-lg hover:shadow-emerald-500/40"
             >
               <PlusCircle className="size-4" />
               <span>Report incident</span>
             </Link>
             <Link
               href="/dashboard/profile"
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 hover:bg-white/20 px-4 py-2.5 text-sm font-semibold text-white transition-all backdrop-blur-sm"
+              className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/10 hover:bg-white/20 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur-sm transition-all hover:-translate-y-0.5 dark:border-slate-600 hover:border-emerald-600 dark:hover:text-emerald-400 dark:hover:bg-slate-800"
             >
               <span>Manage profile</span>
               <ArrowRight className="size-3.5" />
@@ -318,8 +327,8 @@ export default function DashboardPage() {
 
       {/* USER ROLE DASHBOARD */}
       {overview.role === "USER" && (
-        <div className="flex flex-col gap-6">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="flex flex-col gap-8">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             <StatCard
               label="Total reports"
               value={overview.incidents.total}
@@ -352,7 +361,7 @@ export default function DashboardPage() {
             action={
               <Link
                 href="/dashboard/incidents"
-                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3.5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 transition-colors"
               >
                 <span>View all my reports</span>
                 <ArrowRight className="size-3" />

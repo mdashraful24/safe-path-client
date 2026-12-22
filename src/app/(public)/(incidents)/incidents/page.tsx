@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  ChevronDown,
   Compass,
   MapPin,
   PlusCircle,
@@ -13,7 +12,7 @@ import Link from "next/link";
 import { useState } from "react";
 import IncidentCard from "@/components/modules/incidents/incident-card";
 import { IncidentGridSkeleton } from "@/components/skeletons/incident-skeletons";
-import NativeSelect from "@/components/ui/native-select";
+import SelectField from "@/components/ui/select-field";
 import TablePagination from "@/components/ui/table-pagination";
 import { usePublicIncidents } from "@/hooks";
 import type { IncidentCategory } from "@/types";
@@ -113,24 +112,20 @@ export default function IncidentsPage() {
         </div>
 
         {/* Category Select */}
-        <div className="relative sm:w-52">
-          <Tag className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4.5 text-slate-600 dark:text-slate-300" />
-          <NativeSelect
+        <div className="sm:w-52">
+          <SelectField
             aria-label="Filter by category"
+            options={categoryOptions}
             value={category}
-            onChange={(event) => {
-              setCategory(event.target.value as "" | IncidentCategory);
+            onValueChange={(value) => {
+              setCategory(value);
               setPage(1);
             }}
-            className="h-11 w-full appearance-none rounded-xl border-0 bg-slate-100 py-0 pl-10 pr-10 text-lg text-slate-700 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500/60 focus-visible:border-emerald-500/60 focus-visible:ring-2 focus-visible:ring-emerald-500/60 dark:bg-slate-800/80 dark:text-slate-300"
-          >
-            {categoryOptions.map((option) => (
-              <option key={option.value || "all"} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </NativeSelect>
-          <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 size-5 -translate-y-1/2 text-slate-600 dark:text-slate-300" />
+            leadingIcon={<Tag className="size-4.5" />}
+            className="border-0 bg-slate-100 pr-3.5 text-lg text-slate-700 dark:bg-slate-800/80 dark:text-slate-300"
+            iconClassName="size-5"
+            itemClassName="text-base"
+          />
         </div>
       </div>
 
@@ -139,13 +134,13 @@ export default function IncidentsPage() {
         <IncidentGridSkeleton count={PAGE_SIZE} />
       ) : incidents.length === 0 ? (
         <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-300 dark:border-slate-800 p-16 text-center bg-slate-50/50 dark:bg-slate-900/20">
-          <div className="flex size-14 items-center justify-center rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 mb-4">
+          <div className="flex size-14 items-center justify-center rounded-2xl bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 mb-4">
             <ShieldAlert className="size-7" />
           </div>
-          <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+          <h3 className="text-xl font-bold dark:text-white">
             No incidents found
           </h3>
-          <p className="mt-1 text-sm text-slate-500 max-w-sm">
+          <p className="mt-1 text-lg text-slate-600 dark:text-slate-300 max-w-md">
             We couldn't find any verified incident matching your search filters.
             Try adjusting your search query or area.
           </p>

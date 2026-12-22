@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import IncidentCard from "@/components/modules/incidents/incident-card";
 import { IncidentGridSkeleton } from "@/components/skeletons/incident-skeletons";
-import NativeSelect from "@/components/ui/native-select";
+import SelectField from "@/components/ui/select-field";
 import TablePagination from "@/components/ui/table-pagination";
 import { useMyIncidents } from "@/hooks";
 import type { IncidentStatus } from "@/types";
@@ -77,21 +77,15 @@ export default function MyIncidentsPage() {
         </div>
 
         <div className="sm:w-56">
-          <NativeSelect
+          <SelectField
             aria-label="Filter by status"
+            options={statusOptions}
             value={status}
-            onChange={(event) => {
-              setStatus(event.target.value as "" | IncidentStatus);
+            onValueChange={(value) => {
+              setStatus(value);
               setPage(1);
             }}
-            className="w-full rounded-xl bg-slate-50 dark:bg-slate-800/60 border-0 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all"
-          >
-            {statusOptions.map((option) => (
-              <option key={option.value || "all"} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </NativeSelect>
+          />
         </div>
       </div>
 

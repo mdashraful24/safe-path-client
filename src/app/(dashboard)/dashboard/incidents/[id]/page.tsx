@@ -30,7 +30,7 @@ import { cn, getErrorMessage } from "@/lib/utils";
 
 export default function MyIncidentDetailPage() {
   return (
-    <Suspense fallback={<IncidentDetailSkeleton showComments={false} />}>
+    <Suspense fallback={<IncidentDetailSkeleton variant="dashboard" />}>
       <MyIncidentDetailContent />
     </Suspense>
   );
@@ -45,7 +45,7 @@ function MyIncidentDetailContent() {
   const [deleteOpen, setDeleteOpen] = useState(false);
 
   if (isPending) {
-    return <IncidentDetailSkeleton showComments={false} />;
+    return <IncidentDetailSkeleton variant="dashboard" />;
   }
 
   if (isError || !data?.data) {

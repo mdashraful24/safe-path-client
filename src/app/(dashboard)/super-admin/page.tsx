@@ -20,7 +20,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import NativeSelect from "@/components/ui/native-select";
+import SelectField from "@/components/ui/select-field";
 import { Spinner } from "@/components/ui/spinner";
 import {
   Table,
@@ -53,6 +53,18 @@ import type {
 const PAGE_SIZE = 10;
 
 const roleOptions: UserRole[] = ["USER", "ADMIN", "SUPER_ADMIN"];
+
+const staffRoleOptions: Array<{
+  value: "" | "ADMIN" | "SUPER_ADMIN";
+  label: string;
+}> = [
+  { value: "", label: "All staff roles" },
+  { value: "ADMIN", label: "Admins" },
+  { value: "SUPER_ADMIN", label: "Super admins" },
+];
+
+const newRoleOptions: Array<{ value: UserRole; label: string }> =
+  roleOptions.map((role) => ({ value: role, label: humanize(role) }));
 
 const typeOptions: Array<{
   value: "" | AdminChangeRequestType;
@@ -242,20 +254,15 @@ export default function SuperAdminPage() {
                 setAdminPage(1);
               }}
             />
-            <NativeSelect
+            <SelectField
               aria-label="Filter by role"
+              options={staffRoleOptions}
               value={adminRole}
-              onChange={(event) => {
-                setAdminRole(
-                  event.target.value as "" | "ADMIN" | "SUPER_ADMIN",
-                );
+              onValueChange={(value) => {
+                setAdminRole(value);
                 setAdminPage(1);
               }}
-            >
-              <option value="">All staff roles</option>
-              <option value="ADMIN">Admins</option>
-              <option value="SUPER_ADMIN">Super admins</option>
-            </NativeSelect>
+            />
           </div>
 
           {admins.isPending ? (
@@ -351,38 +358,24 @@ export default function SuperAdminPage() {
                 setRequestPage(1);
               }}
             />
-            <NativeSelect
+            <SelectField
               aria-label="Filter by request type"
+              options={typeOptions}
               value={requestType}
-              onChange={(event) => {
-                setRequestType(
-                  event.target.value as "" | AdminChangeRequestType,
-                );
+              onValueChange={(value) => {
+                setRequestType(value);
                 setRequestPage(1);
               }}
-            >
-              {typeOptions.map((option) => (
-                <option key={option.value || "all"} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </NativeSelect>
-            <NativeSelect
+            />
+            <SelectField
               aria-label="Filter by request status"
+              options={requestStatusOptions}
               value={requestStatus}
-              onChange={(event) => {
-                setRequestStatus(
-                  event.target.value as "" | AdminChangeRequestStatus,
-                );
+              onValueChange={(value) => {
+                setRequestStatus(value);
                 setRequestPage(1);
               }}
-            >
-              {requestStatusOptions.map((option) => (
-                <option key={option.value || "all"} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </NativeSelect>
+            />
           </div>
 
           {requests.isPending ? (
@@ -498,17 +491,12 @@ export default function SuperAdminPage() {
               Update the role for {roleTarget?.name}.
             </DialogDescription>
           </DialogHeader>
-          <NativeSelect
+          <SelectField
             aria-label="New role"
+            options={newRoleOptions}
             value={newRole}
-            onChange={(event) => setNewRole(event.target.value as UserRole)}
-          >
-            {roleOptions.map((option) => (
-              <option key={option} value={option}>
-                {humanize(option)}
-              </option>
-            ))}
-          </NativeSelect>
+            onValueChange={(value) => setNewRole(value)}
+          />
           <DialogFooter>
             <Button
               type="button"

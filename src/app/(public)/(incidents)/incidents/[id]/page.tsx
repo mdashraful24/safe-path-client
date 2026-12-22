@@ -144,13 +144,13 @@ function IncidentDetailContent() {
             )}
           </div>
 
-          <section className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-7">
-            <div className="mb-3 flex items-center justify-between gap-3 border-b border-slate-200/80 pb-2 dark:border-slate-800">
+          <section className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+            <div className="mb-2 flex items-center justify-between gap-3 border-b border-slate-200/80 pb-2 dark:border-slate-800">
               <div>
                 <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
                   What happened
                 </h2>
-                <p className="mt-1 text-[15px] text-slate-500 dark:text-slate-300">
+                <p className="mt-1 text-[1.1rem] text-slate-600 dark:text-slate-300">
                   Community-submitted report details
                 </p>
               </div>

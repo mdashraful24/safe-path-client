@@ -24,7 +24,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import NativeSelect from "@/components/ui/native-select";
+import SelectField from "@/components/ui/select-field";
 import { Spinner } from "@/components/ui/spinner";
 import TablePagination from "@/components/ui/table-pagination";
 import { Textarea } from "@/components/ui/textarea";
@@ -49,13 +49,18 @@ import type {
 } from "@/types";
 import { reviewIncidentSchema, updateIncidentSchema } from "@/validation";
 
-const categories: IncidentCategory[] = [
-  "HARASSMENT",
-  "THEFT",
-  "SUSPICIOUS_ACTIVITY",
-  "UNSAFE_AREA",
-  "OTHER",
-];
+const categoryOptions: Array<{ value: IncidentCategory; label: string }> = (
+  [
+    "HARASSMENT",
+    "THEFT",
+    "SUSPICIOUS_ACTIVITY",
+    "UNSAFE_AREA",
+    "OTHER",
+  ] as IncidentCategory[]
+).map((category) => ({
+  value: category,
+  label: humanize(category),
+}));
 
 export default function AdminIncidentDetailPage() {
   return (
@@ -372,19 +377,12 @@ function EditIncidentCard({ incident }: { incident: AdminIncidentDetail }) {
           onChange={(event) => setDescription(event.target.value)}
         />
         <div className="grid gap-3 sm:grid-cols-2">
-          <NativeSelect
+          <SelectField
             aria-label="Category"
+            options={categoryOptions}
             value={category}
-            onChange={(event) =>
-              setCategory(event.target.value as IncidentCategory)
-            }
-          >
-            {categories.map((option) => (
-              <option key={option} value={option}>
-                {humanize(option)}
-              </option>
-            ))}
-          </NativeSelect>
+            onValueChange={(value) => setCategory(value)}
+          />
           <Input
             value={area}
             placeholder="Area"
