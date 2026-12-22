@@ -17,7 +17,7 @@ export default function IncidentCard({
   return (
     <Link
       href={href}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white dark:border-slate-800 dark:bg-slate-900 shadow-xs hover:shadow-lg hover:shadow-slate-200/50 dark:hover:shadow-none hover:-translate-y-1 transition-all duration-300"
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white dark:border-slate-700/60 dark:bg-slate-900 shadow-xs hover:shadow-lg hover:shadow-slate-200/50 dark:hover:shadow-none hover:-translate-y-1 transition-all duration-300"
     >
       {/* Card Header / Image Media */}
       <div className="relative h-44 w-full overflow-hidden bg-slate-900">
@@ -58,24 +58,24 @@ export default function IncidentCard({
 
       {/* Card Body */}
       <div className="flex flex-1 flex-col justify-between p-5">
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-3">
           <h2 className="text-xl font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
             {incident.title}
           </h2>
-          <p className="text-[1.05rem] line-clamp-2 leading-relaxed text-slate-500 dark:text-slate-400">
+          <p className="text-[1.05rem] line-clamp-2 leading-relaxed text-slate-600 dark:text-slate-300/85">
             {incident.description}
           </p>
         </div>
 
         {/* Card Footer Metadata */}
-        <div className="mt-4 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/80 pt-3 text-slate-500 dark:text-slate-400">
+        <div className="mt-4 flex items-center justify-between border-t border-slate-200 dark:border-slate-800/80 pt-3 text-slate-600 dark:text-slate-300/85">
           <div className="flex items-center gap-1.5 truncate">
-            <MapPin className="size-3.5 text-emerald-500 shrink-0" />
+            <MapPin className="size-4 text-emerald-500 shrink-0" />
             <span className="font-medium truncate">{incident.area}</span>
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0 text-slate-400">
-            <Calendar className="size-3.5" />
+          <div className="flex items-center gap-1.5 shrink-0 text-slate-600 dark:text-slate-300/85">
+            <Calendar className="size-4" />
             <span>{formatDate(incident.incidentDate)}</span>
           </div>
         </div>

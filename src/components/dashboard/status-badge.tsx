@@ -95,7 +95,7 @@ export default function StatusBadge({
         className,
       )}
     >
-      <span className={cn("size-1.5 rounded-full shrink-0", config.dot)} />
+      <span className={cn("size-2 rounded-full shrink-0", config.dot)} />
       <span>{humanize(value)}</span>
     </span>
   );

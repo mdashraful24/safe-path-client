@@ -20,7 +20,7 @@ export default function HeroSection() {
         />
 
         <div className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-4 py-16 text-center sm:px-6 lg:px-8">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-600/20 bg-emerald-500/10 px-4 py-1.5 text-sm font-semibold text-emerald-700 backdrop-blur-md dark:border-emerald-500/30 dark:text-emerald-400">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-600/20 bg-emerald-500/10 px-4 py-1.5 font-semibold text-emerald-700 backdrop-blur-md dark:border-emerald-500/30 dark:text-emerald-400">
             <span className="size-2 animate-pulse rounded-full bg-emerald-500 dark:bg-emerald-400" />
             <span>SafePath Live Community Network</span>
           </div>
@@ -41,14 +41,14 @@ export default function HeroSection() {
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/register"
-              className="inline-flex items-center gap-2.5 rounded-full bg-emerald-600 px-7 py-3 font-semibold text-white shadow-lg shadow-emerald-500/25 transition-all hover:-translate-y-0.5 hover:bg-emerald-500 hover:shadow-xl hover:shadow-emerald-500/40"
+              className="inline-flex items-center gap-2.5 rounded-full bg-emerald-600 px-7 py-3 text-lg font-semibold text-white shadow-lg shadow-emerald-500/25 transition-all hover:-translate-y-0.5 hover:bg-emerald-500 hover:shadow-xl hover:shadow-emerald-500/40"
             >
               <PlusCircle className="size-4" />
               <span>Get started free</span>
             </Link>
             <Link
               href="/incidents"
-              className="inline-flex items-center gap-2.5 rounded-full border border-slate-300 bg-white/80 px-7 py-3 font-semibold text-slate-700 shadow-sm backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:bg-white hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white"
+              className="inline-flex items-center gap-2.5 rounded-full border border-slate-300 bg-white/80 px-7 py-3 text-lg font-semibold text-slate-700 shadow-sm backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:bg-white hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white"
             >
               <Compass className="size-4 text-emerald-600 dark:text-emerald-400" />
               <span>Browse live incidents</span>
