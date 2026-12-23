@@ -75,7 +75,7 @@ export function SelectField<Value extends string = string>({
             {leadingIcon}
           </span>
         )}
-        <SelectValue />
+        <SelectValue className="text-slate-700 dark:text-slate-300" />
         <SelectIcon className="transition-transform data-[popup-open]:rotate-180">
           <ChevronDown
             className={cn(
@@ -104,7 +104,7 @@ export function SelectField<Value extends string = string>({
                 itemClassName,
               )}
             >
-              <SelectItemText>{option.label}</SelectItemText>
+              <SelectItemText className="text-[1rem]">{option.label}</SelectItemText>
               <SelectItemIndicator className="right-2 text-emerald-600 dark:text-emerald-400">
                 <Check className="size-4" />
               </SelectItemIndicator>
