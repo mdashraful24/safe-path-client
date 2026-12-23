@@ -79,7 +79,7 @@ export function SelectField<Value extends string = string>({
         <SelectIcon className="transition-transform data-[popup-open]:rotate-180">
           <ChevronDown
             className={cn(
-              "size-4 text-slate-600 dark:text-slate-300",
+              "size-5 text-slate-600 dark:text-slate-300",
               iconClassName,
             )}
           />

@@ -70,57 +70,48 @@ export function ProfileSkeleton() {
       aria-label="Loading profile"
       className="mx-auto flex w-full max-w-6xl flex-col gap-6 pb-12"
     >
-      <Skeleton className="h-44 w-full rounded-[28px]" />
-
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
-        <div className="flex flex-col gap-6">
-          <div className="overflow-hidden rounded-3xl border border-slate-200/70 dark:border-slate-800">
-            <Skeleton className="h-24 w-full rounded-none" />
-            <div className="px-6 pb-6">
-              <Skeleton className="-mt-10 size-22 rounded-2xl ring-4 ring-white dark:ring-slate-900" />
-              <Skeleton className="mt-4 h-5 w-40" />
-              <Skeleton className="mt-2 h-3 w-52 max-w-full" />
-              <div className="mt-4 flex gap-2">
-                <Skeleton className="h-6 w-20 rounded-full" />
-                <Skeleton className="h-6 w-24 rounded-full" />
-              </div>
-              <div className="mt-5 flex flex-col gap-3 border-t border-slate-100 pt-5 dark:border-slate-800">
-                {SKELETON_KEYS.slice(0, 3).map((key) => (
-                  <div key={key} className="flex items-center justify-between">
-                    <Skeleton className="h-3 w-24" />
-                    <Skeleton className="h-3 w-20" />
-                  </div>
-                ))}
-              </div>
-            </div>
+      <div className="rounded-3xl border border-slate-200/70 dark:border-slate-800">
+        <div className="flex items-center gap-4 p-6">
+          <Skeleton className="size-20 rounded-2xl" />
+          <div className="flex flex-col gap-2">
+            <Skeleton className="h-5 w-20 rounded-full" />
+            <Skeleton className="h-7 w-48" />
+            <Skeleton className="h-3 w-56 max-w-full" />
           </div>
-          <Skeleton className="h-32 w-full rounded-3xl" />
+        </div>
+        <div className="grid gap-3 border-t border-slate-100 p-5 sm:grid-cols-2 lg:grid-cols-4 dark:border-slate-800">
+          {SKELETON_KEYS.slice(0, 4).map((key) => (
+            <Skeleton key={key} className="h-18 w-full rounded-2xl" />
+          ))}
+        </div>
+      </div>
+
+      <div className="grid items-start gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
+        <div className="flex gap-2 rounded-2xl border border-slate-200/70 p-2 dark:border-slate-800 lg:flex-col">
+          {SKELETON_KEYS.slice(0, 3).map((key) => (
+            <Skeleton key={key} className="h-12 w-32 rounded-xl lg:w-full" />
+          ))}
         </div>
 
         <div className="flex flex-col gap-6">
-          {SKELETON_KEYS.slice(0, 3).map((key) => (
-            <div
-              key={key}
-              className="flex flex-col gap-5 rounded-3xl border border-slate-200/70 p-6 dark:border-slate-800"
-            >
-              <div className="flex items-center gap-3">
-                <Skeleton className="size-10 rounded-xl" />
-                <div className="flex flex-col gap-2">
-                  <Skeleton className="h-4 w-36" />
-                  <Skeleton className="h-3 w-56 max-w-full" />
-                </div>
+          <div className="rounded-3xl border border-slate-200/70 p-6 dark:border-slate-800">
+            <div className="flex items-center gap-3">
+              <Skeleton className="size-11 rounded-2xl" />
+              <div className="flex flex-col gap-2">
+                <Skeleton className="h-5 w-36" />
+                <Skeleton className="h-3 w-56 max-w-full" />
               </div>
-              <div className="grid gap-4 sm:grid-cols-2">
-                {SKELETON_KEYS.slice(0, 2).map((fieldKey) => (
-                  <div key={fieldKey} className="flex flex-col gap-2">
-                    <Skeleton className="h-2.5 w-20" />
-                    <Skeleton className="h-11 w-full" />
-                  </div>
-                ))}
-              </div>
-              <Skeleton className="h-10 w-32 rounded-full" />
             </div>
-          ))}
+            <div className="mt-6 grid gap-5 sm:grid-cols-2">
+              <div className="flex flex-col gap-2">
+                <Skeleton className="h-2.5 w-20" />
+                <Skeleton className="h-11 w-full" />
+              </div>
+              <Skeleton className="h-32 w-full rounded-2xl" />
+            </div>
+            <Skeleton className="mt-6 h-10 w-36 rounded-full" />
+          </div>
+          <Skeleton className="h-32 w-full rounded-3xl" />
         </div>
       </div>
       <span className="sr-only">Loading profile...</span>

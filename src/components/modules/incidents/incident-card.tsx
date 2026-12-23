@@ -17,7 +17,7 @@ export default function IncidentCard({
   return (
     <Link
       href={href}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white dark:border-slate-700/60 dark:bg-slate-900 shadow-xs hover:shadow-lg hover:shadow-slate-200/50 dark:hover:shadow-none hover:-translate-y-1 transition-all duration-300"
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white dark:border-slate-700/60 dark:bg-slate-900 shadow hover:shadow-lg hover:shadow-slate-200/50 dark:hover:shadow-none hover:-translate-y-1 transition-all duration-300"
     >
       {/* Card Header / Image Media */}
       <div className="relative h-44 w-full overflow-hidden bg-slate-900">
@@ -36,11 +36,11 @@ export default function IncidentCard({
               className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] bg-size-[16px_16px]"
               aria-hidden="true"
             />
-            <div className="relative flex flex-col items-center gap-2">
+            <div className="relative flex flex-col items-center gap-4">
               <div className="flex size-12 items-center justify-center rounded-2xl bg-emerald-500/20 ring-1 ring-emerald-500/40 text-emerald-400">
                 <ShieldAlert className="size-6" />
               </div>
-              <span className="text-sm font-semibold uppercase tracking-widest text-slate-400">
+              <span className="text-sm font-semibold uppercase tracking-widest text-slate-300">
                 SafePath Verified
               </span>
             </div>
@@ -49,7 +49,7 @@ export default function IncidentCard({
 
         {/* Floating Top Badges */}
         <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2 z-10">
-          <span className="rounded-full bg-slate-900/75 backdrop-blur-md px-3 py-1 text-sm font-semibold tracking-wide text-white ring-1 ring-white/15">
+          <span className="rounded-full bg-slate-900/85 backdrop-blur-md px-3 py-1 text-sm font-semibold tracking-wide text-white ring-1 ring-white/15">
             {humanize(incident.category)}
           </span>
           {showStatus && <StatusBadge value={incident.status} />}
@@ -62,7 +62,7 @@ export default function IncidentCard({
           <h2 className="text-xl font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
             {incident.title}
           </h2>
-          <p className="text-[1.05rem] line-clamp-2 leading-relaxed text-slate-600 dark:text-slate-300/85">
+          <p className="text-[1.05rem] line-clamp-2 leading-relaxed text-slate-600 dark:text-slate-300/90">
             {incident.description}
           </p>
         </div>

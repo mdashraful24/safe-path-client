@@ -26,6 +26,7 @@ export interface IncidentListQuery {
   searchTerm?: string;
   sortBy?: IncidentSortField;
   sortOrder?: "asc" | "desc";
+  pendingFirst?: boolean;
 }
 
 export type AdminIncidentQuery = IncidentListQuery;

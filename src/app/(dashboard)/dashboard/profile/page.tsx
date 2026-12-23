@@ -4,7 +4,6 @@ import { useQueryClient } from "@tanstack/react-query";
 import { REGEXP_ONLY_DIGITS } from "input-otp";
 import {
   AlertTriangle,
-  Camera,
   CheckCircle2,
   KeyRound,
   Mail,
@@ -26,6 +25,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import ImageUploadField from "@/components/ui/image-upload-field";
 import { Input } from "@/components/ui/input";
 import {
   InputOTP,
@@ -51,14 +51,26 @@ import {
   passwordChangeSchema,
 } from "@/validation";
 
-const cardClassName =
-  "rounded-3xl border border-slate-200/70 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_20px_40px_-24px_rgba(15,23,42,0.18)] dark:border-slate-800 dark:bg-slate-900/60";
+const panelClassName =
+  "rounded-3xl border border-slate-200/80 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900";
 
 const labelClassName =
-  "text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400";
+  "text-xs font-semibold uppercase text-slate-600 dark:text-slate-300/80";
 
 const inputClassName =
-  "h-11 rounded-xl border-slate-200 bg-slate-50/70 dark:border-slate-700 dark:bg-slate-950/40";
+  "h-12 w-full rounded-xl bg-slate-100 dark:bg-slate-800/80 border-0 md:text-lg text-slate-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/60 transition-all placeholder:text-lg placeholder:text-slate-600 dark:placeholder:text-slate-300";
+
+type SettingsTab = "profile" | "security" | "danger";
+
+const tabs: Array<{
+  id: SettingsTab;
+  label: string;
+  icon: typeof User;
+}> = [
+    { id: "profile", label: "Profile", icon: User },
+    { id: "security", label: "Security", icon: KeyRound },
+    { id: "danger", label: "Danger zone", icon: Trash2 },
+  ];
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -77,6 +89,8 @@ export default function ProfilePage() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [deleteReason, setDeleteReason] = useState("");
   const [deleteOpen, setDeleteOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<SettingsTab>("profile");
+  const [deleteConfirmed, setDeleteConfirmed] = useState(false);
 
   const updateProfile = useUpdateProfile();
   const removeImage = useRemoveProfileImage();
@@ -285,41 +299,76 @@ export default function ProfilePage() {
     });
   };
 
+  const accountFacts = [
+    {
+      label: "Email status",
+      value: user.emailVerified ? "Verified" : "Not verified",
+      icon: CheckCircle2,
+    },
+    { label: "Member since", value: formatDate(user.createdAt), icon: User },
+    {
+      label: "Last sign-in",
+      value: formatDateTime(user.lastLoginAt),
+      icon: Shield,
+    },
+    {
+      label: "Sign-in method",
+      value: isGoogleAccount ? "Google" : "Email & password",
+      icon: Mail,
+    },
+  ];
+
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 pb-12">
-      <section className="relative overflow-hidden rounded-[28px] border border-slate-800/20 bg-linear-to-br from-slate-950 via-slate-900 to-emerald-950 px-6 py-8 text-white shadow-2xl shadow-slate-950/20 sm:px-10 sm:py-10">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-emerald-500/25 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-28 left-1/3 size-64 rounded-full bg-sky-500/10 blur-3xl"
-        />
-        <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-emerald-300">
-              <Shield className="size-3.5" />
-              Account control center
-            </span>
-            <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
-              Account Settings
-            </h1>
-            <p className="mt-3 max-w-xl text-sm leading-6 text-slate-300">
-              Manage your identity, sign-in security, and account lifecycle from
-              one secure place.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-slate-200">
-              <User className="size-3.5 text-emerald-300" />
-              {humanize(user.role)}
-            </span>
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3.5 py-1.5 text-xs font-semibold text-emerald-200">
+    <div className="mx-auto flex w-full flex-col gap-6 pb-12">
+      <section className={panelClassName}>
+        <div className="relative overflow-hidden rounded-t-3xl bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.18),transparent_40%),linear-gradient(to_right,rgba(248,250,252,1),rgba(255,255,255,1))] px-6 py-6 dark:bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.18),transparent_35%),linear-gradient(to_right,rgba(15,23,42,0.9),rgba(15,23,42,0.7))] sm:px-8">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-4">
+              <UserAvatar
+                name={user.name}
+                imageUrl={user.imageUrl}
+                variant="profile"
+              />
+              <div className="min-w-0">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-sm font-bold text-emerald-700 dark:text-emerald-400">
+                  {humanize(user.role)}
+                </span>
+                <h1 className="mt-1 truncate text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                  {user.name}
+                </h1>
+                <p className="truncate text-[1.1rem] text-slate-600 dark:text-slate-300">
+                  {user.email}
+                </p>
+              </div>
+            </div>
+            <span
+              className={
+                deletionPending
+                  ? "inline-flex w-fit items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-sm font-semibold text-amber-700 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-300"
+                  : "inline-flex w-fit items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-sm font-semibold text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300"
+              }
+            >
               <CheckCircle2 className="size-3.5" />
               {humanize(user.status)}
             </span>
           </div>
+        </div>
+
+        <div className="grid gap-3 border-t border-slate-100 p-5 sm:grid-cols-2 lg:grid-cols-4 dark:border-slate-800">
+          {accountFacts.map(({ label, value, icon: Icon }) => (
+            <div
+              key={label}
+              className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60"
+            >
+              <div className="flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <Icon className="size-4 text-emerald-500" />
+                {label}
+              </div>
+              <p className="mt-2 truncate text-lg font-semibold text-slate-900 dark:text-white">
+                {value}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -336,477 +385,413 @@ export default function ProfilePage() {
         </div>
       )}
 
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
-        <aside className="flex flex-col gap-6 lg:sticky lg:top-24">
-          <div className={`${cardClassName} overflow-hidden`}>
-            <div className="h-24 bg-linear-to-r from-emerald-500 via-teal-500 to-sky-500" />
-            <div className="px-6 pb-6">
-              <div className="-mt-10 flex items-end justify-between gap-3">
-                <div className="relative">
-                  <UserAvatar
-                    name={user.name}
-                    imageUrl={user.imageUrl}
-                    variant="profile"
-                  />
-                  <label
-                    htmlFor="profile-image"
-                    aria-label="Change profile picture"
-                    className="absolute -bottom-1 -right-1 flex size-8 cursor-pointer items-center justify-center rounded-full bg-emerald-600 text-white ring-4 ring-white transition-colors hover:bg-emerald-500 dark:ring-slate-900"
-                  >
-                    <Camera className="size-4" />
-                    <input
-                      id="profile-image"
-                      type="file"
-                      accept="image/*"
-                      autoComplete="off"
-                      onChange={(event) => setImage(event.target.files?.[0])}
-                      className="sr-only"
-                    />
-                  </label>
-                </div>
-                <span className="mb-1 inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300">
-                  {humanize(user.role)}
+      <div className="grid items-start gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
+        <nav
+          aria-label="Account settings sections"
+          className="flex gap-1 overflow-x-auto rounded-2xl border border-slate-200/80 bg-white p-2 dark:border-slate-800 dark:bg-slate-900 lg:sticky lg:top-24 lg:flex-col lg:overflow-visible"
+        >
+          {tabs.map(({ id, label, icon: Icon }) => {
+            const isActive = activeTab === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setActiveTab(id)}
+                aria-current={isActive ? "page" : undefined}
+                className={`flex shrink-0 items-center gap-3 rounded-xl px-3.5 py-2 text-left transition-colors lg:w-full ${isActive
+                  ? id === "danger"
+                    ? "bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 font-semibold"
+                    : "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 font-semibold"
+                  : "text-slate-600 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800/60"
+                  }`}
+              >
+                <Icon className="size-4.5 shrink-0" />
+                <span className="flex flex-col">
+                  <span className="text-lg">{label}</span>
+                  {/* <span className="hidden text-sm opacity-70 lg:block">
+                    {hint}
+                  </span> */}
                 </span>
-              </div>
+              </button>
+            );
+          })}
+        </nav>
 
-              <h2 className="mt-4 text-lg font-bold tracking-tight text-slate-900 dark:text-white">
-                {user.name}
-              </h2>
-              <p className="mt-0.5 break-all text-sm text-slate-500 dark:text-slate-400">
-                {user.email}
-              </p>
-
-              <div className="mt-3 flex flex-wrap items-center gap-3">
-                <label
-                  htmlFor="profile-image"
-                  className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-emerald-600 transition-colors hover:text-emerald-700 dark:text-emerald-400 dark:hover:text-emerald-300"
-                >
-                  <Camera className="size-3.5" />
-                  Change photo
-                </label>
-                {user.imageUrl && (
-                  <button
-                    type="button"
-                    disabled={removeImage.isPending}
-                    onClick={handleRemoveImage}
-                    className="text-xs font-semibold text-rose-600 transition-colors hover:text-rose-700 disabled:opacity-60 dark:text-rose-400 dark:hover:text-rose-300"
-                  >
-                    {removeImage.isPending ? "Removing..." : "Remove photo"}
-                  </button>
-                )}
-              </div>
-              {image && (
-                <p className="mt-1.5 truncate text-[11px] text-slate-500 dark:text-slate-400">
-                  Selected: {image.name}
-                </p>
-              )}
-
-              <div className="mt-4 flex flex-wrap gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-1 text-[11px] font-semibold text-sky-700 dark:border-sky-800/60 dark:bg-sky-950/40 dark:text-sky-300">
-                  <Mail className="size-3" />
-                  {isGoogleAccount ? "Google account" : "Email & password"}
-                </span>
-                <span
-                  className={
-                    deletionPending
-                      ? "inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-700 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-300"
-                      : "inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300"
-                  }
-                >
-                  <CheckCircle2 className="size-3" />
-                  {humanize(user.status)}
-                </span>
-              </div>
-
-              <dl className="mt-5 flex flex-col gap-3 border-t border-slate-100 pt-5 text-sm dark:border-slate-800">
-                <div className="flex items-center justify-between gap-3">
-                  <dt className="text-slate-500 dark:text-slate-400">
-                    Email status
-                  </dt>
-                  <dd className="font-semibold text-slate-900 dark:text-white">
-                    {user.emailVerified ? "Verified" : "Not verified"}
-                  </dd>
-                </div>
-                <div className="flex items-center justify-between gap-3">
-                  <dt className="text-slate-500 dark:text-slate-400">
-                    Member since
-                  </dt>
-                  <dd className="font-semibold text-slate-900 dark:text-white">
-                    {formatDate(user.createdAt)}
-                  </dd>
-                </div>
-                <div className="flex items-center justify-between gap-3">
-                  <dt className="text-slate-500 dark:text-slate-400">
-                    Last sign-in
-                  </dt>
-                  <dd className="font-semibold text-slate-900 dark:text-white">
-                    {formatDateTime(user.lastLoginAt)}
-                  </dd>
-                </div>
-              </dl>
-            </div>
-          </div>
-
-          <div className={`${cardClassName} p-5`}>
-            <div className="flex items-start gap-3">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-emerald-400 dark:bg-emerald-500/15">
-                <Shield className="size-5" />
-              </div>
-              <div>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                  Keep your account secure
-                </h3>
-                <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
-                  Use a unique password and review your sign-in details
-                  regularly. Contact the SafePath team if you notice unusual
-                  activity.
-                </p>
-                <Link
-                  href="/contact"
-                  className="mt-3 inline-flex text-xs font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 dark:hover:text-emerald-300"
-                >
-                  Contact support →
-                </Link>
-              </div>
-            </div>
-          </div>
-        </aside>
-
-        <div className="flex flex-col gap-6">
-          <section className={cardClassName}>
-            <div className="flex items-start gap-4 border-b border-slate-100 p-6 dark:border-slate-800">
-              <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400">
-                <User className="size-5" />
-              </div>
-              <div>
-                <h2 className="text-base font-bold text-slate-900 dark:text-white">
-                  Personal Information
-                </h2>
-                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                  Update the name shown on your reports and comments.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-5 p-6">
-              <div className="flex flex-col gap-2">
-                <label className={labelClassName} htmlFor="profile-name">
-                  Full Name
-                </label>
-                <Input
-                  id="profile-name"
-                  value={name}
-                  placeholder={user.name}
-                  onChange={(event) => setName(event.target.value)}
-                  className={inputClassName}
-                />
-              </div>
-
-              <div className="flex flex-col gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800">
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Name and photo changes are applied together when you save.
-                </p>
-                <Button
-                  type="button"
-                  disabled={updateProfile.isPending}
-                  onClick={handleProfileUpdate}
-                  className="w-full rounded-xl bg-emerald-600 px-5 font-semibold text-white shadow-lg shadow-emerald-600/20 hover:bg-emerald-500 sm:w-auto"
-                >
-                  {updateProfile.isPending ? (
-                    <>
-                      <Spinner />
-                      <span>Saving changes...</span>
-                    </>
-                  ) : (
-                    "Save Profile"
-                  )}
-                </Button>
-              </div>
-            </div>
-          </section>
-
-          <section className={cardClassName}>
-            <div className="flex items-start gap-4 border-b border-slate-100 p-6 dark:border-slate-800">
-              <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-sky-500/10 text-sky-600 dark:bg-sky-500/15 dark:text-sky-400">
-                <KeyRound className="size-5" />
-              </div>
-              <div>
-                <h2 className="text-base font-bold text-slate-900 dark:text-white">
-                  Security & Credentials
-                </h2>
-                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                  {isGoogleAccount
-                    ? "This account is authenticated through Google."
-                    : isAdmin
-                      ? "Admins must request credential updates from a super admin."
-                      : "Update your email address or password."}
-                </p>
-              </div>
-            </div>
-
-            <div className="p-6">
-              {isGoogleAccount ? (
-                <div className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/30">
-                  <Mail className="mt-0.5 size-5 shrink-0 text-slate-500 dark:text-slate-400" />
-                  <p className="text-sm leading-6 text-slate-600 dark:text-slate-400">
-                    Google accounts do not use SafePath passwords. To update
-                    account details, manage your profile in Google Account
-                    settings.
-                  </p>
-                </div>
-              ) : isAdmin ? (
-                <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/30">
-                  <div className="flex items-start gap-3">
-                    <Shield className="mt-0.5 size-5 shrink-0 text-slate-500 dark:text-slate-400" />
-                    <p className="text-sm leading-6 text-slate-600 dark:text-slate-400">
-                      As an Administrator, email and password modifications
-                      require Super Admin verification for security auditing.
+        <div className="flex min-w-0 flex-col gap-6">
+          {activeTab === "profile" && (
+            <>
+              <section className={panelClassName}>
+                <div className="flex items-center gap-4 border-b border-slate-100 p-6 dark:border-slate-800">
+                  <span className="hidden size-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400 sm:flex">
+                    <User className="size-5" />
+                  </span>
+                  <div>
+                    <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+                      Profile details
+                    </h2>
+                    <p className="mt-0.5 text-[1.1rem] text-slate-600 dark:text-slate-300">
+                      Change how your name and photo appear across SafePath.
                     </p>
                   </div>
-                  <Link
-                    href="/admin/change-request"
-                    className="inline-flex w-fit items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800 dark:bg-emerald-500/15 dark:text-emerald-400 dark:hover:bg-emerald-500/25"
-                  >
-                    Submit a change request
-                  </Link>
                 </div>
-              ) : (
-                <div className="flex flex-col gap-8">
-                  <div className="flex flex-col gap-4">
-                    <div>
-                      <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                        Change email address
-                      </h3>
-                      <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                        Current address: {user.email}
-                      </p>
-                    </div>
-                    <div className="grid gap-3 sm:grid-cols-2">
-                      <div className="flex flex-col gap-2">
-                        <label className={labelClassName} htmlFor="new-email">
-                          New email
-                        </label>
-                        <Input
-                          id="new-email"
-                          type="email"
-                          placeholder="you@example.com"
-                          value={email}
-                          onChange={(event) => setEmail(event.target.value)}
-                          className={inputClassName}
-                        />
-                      </div>
-                      <div className="flex flex-col gap-2">
-                        <label
-                          className={labelClassName}
-                          htmlFor="email-password"
-                        >
-                          Current password
-                        </label>
-                        <Input
-                          id="email-password"
-                          type="password"
-                          placeholder="Enter your password"
-                          value={emailPassword}
-                          onChange={(event) =>
-                            setEmailPassword(event.target.value)
-                          }
-                          className={inputClassName}
-                        />
-                      </div>
-                    </div>
-                    <div>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        disabled={updateProfile.isPending}
-                        onClick={handleEmailChange}
-                        className="w-full rounded-xl sm:w-auto"
-                      >
-                        Send Verification Code
-                      </Button>
-                    </div>
+
+                <div className="flex flex-col gap-6 p-6">
+                  <div className="flex flex-col gap-2">
+                    <label className={labelClassName} htmlFor="profile-name">
+                      Full Name
+                    </label>
+                    <Input
+                      id="profile-name"
+                      value={name}
+                      placeholder={user.name}
+                      onChange={(event) => setName(event.target.value)}
+                      className={inputClassName}
+                    />
+                    <p className="text-sm text-slate-600 dark:text-slate-300/80">
+                      Leave blank to keep your current name.
+                    </p>
                   </div>
 
-                  {showEmailVerification && (
-                    <div className="flex flex-col gap-4 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5 dark:border-emerald-900/60 dark:bg-emerald-950/20">
-                      <div className="flex items-start gap-3">
-                        <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
-                          <Mail className="size-4" />
+                  <ImageUploadField
+                    id="profile-image"
+                    label="Profile photo"
+                    hint="JPG, PNG or WebP. Click or drop an image here."
+                    value={image}
+                    onChange={setImage}
+                    existingImageUrl={user.imageUrl}
+                    onRemoveExisting={handleRemoveImage}
+                    disabled={removeImage.isPending}
+                  />
+                </div>
+
+                <div className="flex flex-col items-end justify-end gap-3 border-t border-slate-100 px-6 py-4 dark:border-slate-800">
+                  {/* <p className="text-xs text-slate-600 dark:text-slate-300/80">
+                    Your name and photo are updated together.
+                  </p> */}
+                  <Button
+                    type="button"
+                    disabled={updateProfile.isPending}
+                    onClick={handleProfileUpdate}
+                    className="w-full rounded-full bg-emerald-600 px-6 text-[1.07rem] font-semibold text-white shadow-lg shadow-emerald-600/20 hover:bg-emerald-500 sm:w-auto"
+                  >
+                    {updateProfile.isPending ? (
+                      <>
+                        <Spinner />
+                        <span>Saving changes...</span>
+                      </>
+                    ) : (
+                      "Save Profile"
+                    )}
+                  </Button>
+                </div>
+              </section>
+
+              <section className="flex items-start gap-4 rounded-3xl border border-emerald-200/70 bg-emerald-50/60 p-5 dark:border-emerald-900/50 dark:bg-emerald-950/20">
+                <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                  <Shield className="size-5" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold text-emerald-900 dark:text-emerald-200">
+                    Need help with your account?
+                  </h3>
+                  <p className="mt-0.5 text-[1.1rem] leading-6 text-emerald-800/80 dark:text-emerald-100/70">
+                    Contact the SafePath team if you notice unusual activity or
+                    need assistance securing your account.
+                  </p>
+                  <Link
+                    href="/contact"
+                    className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-500"
+                  >
+                    Contact support
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </section>
+            </>
+          )}
+
+          {activeTab === "security" && (
+            <section className={panelClassName}>
+              <div className="flex items-center gap-4 border-b border-slate-100 p-6 dark:border-slate-800">
+                <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-sky-500/10 text-sky-600 dark:bg-sky-500/15 dark:text-sky-400">
+                  <KeyRound className="size-5" />
+                </div>
+                <div>
+                  <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+                    Security & Credentials
+                  </h2>
+                  <p className="mt-0.5 text-[1.1rem] text-slate-600 dark:text-slate-300">
+                    {isGoogleAccount
+                      ? "This account is authenticated through Google."
+                      : isAdmin
+                        ? "Admins must request credential updates from a super admin."
+                        : "Update your email address or password."}
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-6">
+                {isGoogleAccount ? (
+                  <div className="flex items-start gap-3 rounded-2xl border border-sky-200/80 bg-sky-50/70 p-5 dark:border-sky-900/60 dark:bg-sky-950/20">
+                    <Mail className="mt-0.5 size-5 shrink-0 text-sky-600 dark:text-sky-400" />
+                    <p className="text-sm leading-6 text-slate-700 dark:text-slate-300">
+                      Google accounts do not use SafePath passwords. To update
+                      account details, manage your profile in Google Account
+                      settings.
+                    </p>
+                  </div>
+                ) : isAdmin ? (
+                  <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-5 dark:border-slate-800 dark:bg-slate-800/40">
+                    <div className="flex items-start gap-3">
+                      <Shield className="mt-0.5 size-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                      <p className="text-sm leading-6 text-slate-700 dark:text-slate-300">
+                        As an Administrator, email and password modifications
+                        require Super Admin verification for security auditing.
+                      </p>
+                    </div>
+                    <Link
+                      href="/admin/change-request"
+                      className="inline-flex w-fit items-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 dark:bg-emerald-500/15 dark:text-emerald-400 dark:hover:bg-emerald-500/25"
+                    >
+                      Submit a change request
+                    </Link>
+                  </div>
+                ) : (
+                  <div className="flex flex-col gap-6">
+                    <div className="flex flex-col gap-4 rounded-2xl border border-slate-200/80 bg-slate-50/50 p-5 dark:border-slate-800 dark:bg-slate-800/30">
+                      <div className="grid gap-3 sm:grid-cols-2">
+                        <div className="flex flex-col gap-2">
+                          <label className={labelClassName} htmlFor="new-email">
+                            New email
+                          </label>
+                          <Input
+                            id="new-email"
+                            type="email"
+                            placeholder={user.email}
+                            value={email}
+                            onChange={(event) => setEmail(event.target.value)}
+                            className={inputClassName}
+                          />
                         </div>
-                        <div>
-                          <h4 className="text-sm font-bold text-emerald-900 dark:text-emerald-300">
-                            Verify your new email
-                          </h4>
-                          <p className="mt-0.5 text-xs text-emerald-700 dark:text-emerald-400">
-                            We sent a 6-digit confirmation code to your new
-                            address.
-                          </p>
+                        <div className="flex flex-col gap-2">
+                          <label
+                            className={labelClassName}
+                            htmlFor="email-password"
+                          >
+                            Current password
+                          </label>
+                          <Input
+                            id="email-password"
+                            type="password"
+                            placeholder="Enter your password"
+                            value={emailPassword}
+                            onChange={(event) =>
+                              setEmailPassword(event.target.value)
+                            }
+                            className={inputClassName}
+                          />
                         </div>
                       </div>
-                      <InputOTP
-                        maxLength={6}
-                        value={otp}
-                        onChange={setOtp}
-                        pattern={REGEXP_ONLY_DIGITS}
-                        autoFocus
-                      >
-                        <InputOTPGroup>
-                          <InputOTPSlot index={0} />
-                          <InputOTPSlot index={1} />
-                          <InputOTPSlot index={2} />
-                          <InputOTPSlot index={3} />
-                          <InputOTPSlot index={4} />
-                          <InputOTPSlot index={5} />
-                        </InputOTPGroup>
-                      </InputOTP>
-                      <div>
+                      <div className="flex items-end justify-end">
                         <Button
                           type="button"
-                          disabled={verifyEmail.isPending || otp.length !== 6}
-                          onClick={handleVerifyEmail}
-                          className="w-full rounded-xl bg-emerald-600 font-semibold text-white hover:bg-emerald-500 sm:w-auto"
+                          disabled={updateProfile.isPending}
+                          onClick={handleEmailChange}
+                          className="w-full rounded-full sm:w-auto bg-emerald-600 px-4 text-md font-semibold hover:bg-emerald-500"
                         >
-                          {verifyEmail.isPending ? (
-                            <>
-                              <Spinner />
-                              <span>Verifying...</span>
-                            </>
-                          ) : (
-                            "Confirm & Apply Email"
-                          )}
+                          Send Verification Code
                         </Button>
                       </div>
                     </div>
-                  )}
 
-                  <div className="flex flex-col gap-4 border-t border-slate-100 pt-6 dark:border-slate-800">
-                    <div>
-                      <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                        Change password
-                      </h3>
-                      <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                        Choose a strong password you do not use elsewhere.
-                      </p>
-                    </div>
-                    <div className="grid gap-3 sm:grid-cols-3">
-                      <div className="flex flex-col gap-2">
-                        <label
-                          className={labelClassName}
-                          htmlFor="current-password"
+                    {showEmailVerification && (
+                      <div className="flex flex-col gap-4 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5 dark:border-emerald-900/60 dark:bg-emerald-950/20">
+                        <div className="flex items-start gap-3">
+                          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                            <Mail className="size-5" />
+                          </div>
+                          <div>
+                            <h4 className="text-base font-bold text-emerald-900 dark:text-emerald-300">
+                              Verify your new email
+                            </h4>
+                            <p className="mt-0.5 text-sm text-emerald-700 dark:text-emerald-400">
+                              We sent a 6-digit confirmation code to your new
+                              address.
+                            </p>
+                          </div>
+                        </div>
+                        <InputOTP
+                          maxLength={6}
+                          value={otp}
+                          onChange={setOtp}
+                          pattern={REGEXP_ONLY_DIGITS}
+                          autoFocus
                         >
-                          Current password
-                        </label>
-                        <Input
-                          id="current-password"
-                          type="password"
-                          placeholder="Current password"
-                          value={currentPassword}
-                          onChange={(event) =>
-                            setCurrentPassword(event.target.value)
-                          }
-                          className={inputClassName}
-                        />
+                          <InputOTPGroup>
+                            <InputOTPSlot index={0} />
+                            <InputOTPSlot index={1} />
+                            <InputOTPSlot index={2} />
+                            <InputOTPSlot index={3} />
+                            <InputOTPSlot index={4} />
+                            <InputOTPSlot index={5} />
+                          </InputOTPGroup>
+                        </InputOTP>
+                        <div>
+                          <Button
+                            type="button"
+                            disabled={verifyEmail.isPending || otp.length !== 6}
+                            onClick={handleVerifyEmail}
+                            className="w-full rounded-full bg-emerald-600 font-semibold text-white hover:bg-emerald-500 sm:w-auto"
+                          >
+                            {verifyEmail.isPending ? (
+                              <>
+                                <Spinner />
+                                <span>Verifying...</span>
+                              </>
+                            ) : (
+                              "Confirm & Apply Email"
+                            )}
+                          </Button>
+                        </div>
                       </div>
-                      <div className="flex flex-col gap-2">
-                        <label
-                          className={labelClassName}
-                          htmlFor="new-password"
+                    )}
+
+                    <div className="flex flex-col gap-4 rounded-2xl border border-slate-200/80 bg-slate-50/50 p-5 dark:border-slate-800 dark:bg-slate-800/30">
+                      <div className="grid gap-3 sm:grid-cols-3">
+                        <div className="flex flex-col gap-2">
+                          <label
+                            className={labelClassName}
+                            htmlFor="current-password"
+                          >
+                            Current password
+                          </label>
+                          <Input
+                            id="current-password"
+                            type="password"
+                            placeholder="Current password"
+                            value={currentPassword}
+                            onChange={(event) =>
+                              setCurrentPassword(event.target.value)
+                            }
+                            className={inputClassName}
+                          />
+                        </div>
+                        <div className="flex flex-col gap-2">
+                          <label
+                            className={labelClassName}
+                            htmlFor="new-password"
+                          >
+                            New password
+                          </label>
+                          <Input
+                            id="new-password"
+                            type="password"
+                            placeholder="New password"
+                            value={newPassword}
+                            onChange={(event) =>
+                              setNewPassword(event.target.value)
+                            }
+                            className={inputClassName}
+                          />
+                        </div>
+                        <div className="flex flex-col gap-2">
+                          <label
+                            className={labelClassName}
+                            htmlFor="confirm-password"
+                          >
+                            Confirm password
+                          </label>
+                          <Input
+                            id="confirm-password"
+                            type="password"
+                            placeholder="Confirm password"
+                            value={confirmPassword}
+                            onChange={(event) =>
+                              setConfirmPassword(event.target.value)
+                            }
+                            className={inputClassName}
+                          />
+                        </div>
+                      </div>
+                      <div className="flex items-end justify-end">
+                        <Button
+                          type="button"
+                          disabled={updateProfile.isPending}
+                          onClick={handlePasswordChange}
+                          className="w-full rounded-full sm:w-auto bg-emerald-600 px-4 text-md font-semibold hover:bg-emerald-500"
                         >
-                          New password
-                        </label>
-                        <Input
-                          id="new-password"
-                          type="password"
-                          placeholder="New password"
-                          value={newPassword}
-                          onChange={(event) =>
-                            setNewPassword(event.target.value)
-                          }
-                          className={inputClassName}
-                        />
+                          Update Password
+                        </Button>
                       </div>
-                      <div className="flex flex-col gap-2">
-                        <label
-                          className={labelClassName}
-                          htmlFor="confirm-password"
-                        >
-                          Confirm password
-                        </label>
-                        <Input
-                          id="confirm-password"
-                          type="password"
-                          placeholder="Confirm password"
-                          value={confirmPassword}
-                          onChange={(event) =>
-                            setConfirmPassword(event.target.value)
-                          }
-                          className={inputClassName}
-                        />
-                      </div>
-                    </div>
-                    <div>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        disabled={updateProfile.isPending}
-                        onClick={handlePasswordChange}
-                        className="w-full rounded-xl sm:w-auto"
-                      >
-                        Update Password
-                      </Button>
                     </div>
                   </div>
+                )}
+              </div>
+            </section>
+          )}
+
+          {activeTab === "danger" && (
+            <section className="overflow-hidden rounded-3xl border border-rose-200/80 bg-white shadow-xs dark:border-rose-900/50 dark:bg-slate-900">
+              <div className="flex items-center gap-4 border-b border-rose-100 bg-rose-50/50 p-6 dark:border-rose-900/40 dark:bg-rose-950/15">
+                <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-rose-500/10 text-rose-600 dark:bg-rose-500/15 dark:text-rose-400">
+                  <AlertTriangle className="size-5" />
                 </div>
-              )}
-            </div>
-          </section>
-
-          <section className="overflow-hidden rounded-3xl border border-rose-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_20px_40px_-24px_rgba(244,63,94,0.25)] dark:border-rose-900/50 dark:bg-slate-900/60">
-            <div className="flex items-start gap-4 border-b border-rose-100 bg-rose-50/40 p-6 dark:border-rose-900/40 dark:bg-rose-950/10">
-              <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-rose-500/10 text-rose-600 dark:bg-rose-500/15 dark:text-rose-400">
-                <Trash2 className="size-5" />
+                <div>
+                  <h2 className="text-xl font-bold tracking-tight text-rose-900 dark:text-rose-300">
+                    Delete your account
+                  </h2>
+                  <p className="mt-0.5 text-[1.1rem] text-rose-600 dark:text-rose-400/80">
+                    This action requires administrator approval and cannot be
+                    undone once completed.
+                  </p>
+                </div>
               </div>
-              <div>
-                <h2 className="text-base font-bold text-rose-900 dark:text-rose-300">
-                  Danger Zone
-                </h2>
-                <p className="mt-0.5 text-xs text-rose-600/80 dark:text-rose-400/80">
-                  Irreversible account actions
+
+              <div className="flex flex-col gap-5 p-6">
+                <p className="text-lg leading-relaxed tracking-wide text-slate-600 dark:text-slate-300">
+                  Once approved, your profile will be deactivated and you will
+                  lose access to your reports and comments. <br/> You can restore your
+                  account during the grace window from the login page.
                 </p>
-              </div>
-            </div>
 
-            <div className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex flex-col gap-1">
-                <span className="text-sm font-bold text-slate-900 dark:text-white">
-                  Request account deletion
-                </span>
-                <p className="max-w-lg text-xs leading-5 text-slate-500 dark:text-slate-400">
-                  Once approved by administrators, your profile will be
-                  deactivated. You can restore your account within the grace
-                  window from the login page.
-                </p>
-              </div>
+                <label className="flex cursor-pointer items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50/60 p-4 dark:border-slate-800 dark:bg-slate-800/40">
+                  <input
+                    type="checkbox"
+                    checked={deleteConfirmed}
+                    disabled={deletionPending}
+                    onChange={(event) =>
+                      setDeleteConfirmed(event.target.checked)
+                    }
+                    className="size-4 accent-rose-600"
+                  />
+                  <span className="text-[1.05rem] text-slate-700 dark:text-slate-300">
+                    I understand that my account will be restricted immediately
+                    while administrators review this request.
+                  </span>
+                </label>
 
-              <Button
-                type="button"
-                variant="destructive"
-                disabled={deletionPending}
-                onClick={() => setDeleteOpen(true)}
-                className="w-full shrink-0 rounded-xl font-semibold sm:w-auto"
-              >
-                Request Deletion
-              </Button>
-            </div>
-          </section>
+                <div className="flex items-end justify-end">
+                  <Button
+                    type="button"
+                    variant="destructive"
+                    disabled={!deleteConfirmed || deletionPending}
+                    onClick={() => setDeleteOpen(true)}
+                    className="w-full rounded-full font-semibold sm:w-auto px-4"
+                  >
+                    Request Deletion
+                  </Button>
+                </div>
+              </div>
+            </section>
+          )}
         </div>
       </div>
 
       <Dialog open={deleteOpen} onOpenChange={setDeleteOpen}>
         <DialogContent className="rounded-3xl sm:max-w-lg">
           <DialogHeader>
-            <DialogTitle>Request Account Deletion?</DialogTitle>
-            <DialogDescription>
+            <DialogTitle className="text-xl">Request Account Deletion?</DialogTitle>
+            <DialogDescription className="text-[1.05rem] text-slate-700 dark:text-slate-300/85">
               Your account will be restricted immediately while administrators
               process your request. You may optionally provide a reason below.
             </DialogDescription>
@@ -815,14 +800,14 @@ export default function ProfilePage() {
             placeholder="Tell us why you are requesting account deletion (optional)"
             value={deleteReason}
             onChange={(event) => setDeleteReason(event.target.value)}
-            className="min-h-28 rounded-2xl"
+            className="min-h-24 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-emerald-500 md:text-lg text-slate-900 dark:text-white focus-visible:ring-emerald-500 transition-all placeholder:text-[1rem] placeholder:text-slate-600 dark:placeholder:text-slate-300"
           />
-          <DialogFooter className="gap-2 sm:gap-0">
+          <DialogFooter className="gap-2">
             <Button
               type="button"
               variant="outline"
               onClick={() => setDeleteOpen(false)}
-              className="rounded-xl"
+              className="rounded-full py-4 px-3 text-[1rem]"
             >
               Cancel
             </Button>
@@ -831,7 +816,7 @@ export default function ProfilePage() {
               variant="destructive"
               disabled={requestDeletion.isPending}
               onClick={handleDeleteAccount}
-              className="rounded-xl font-semibold"
+              className="rounded-full py-4 px-3 text-[1rem] font-semibold"
             >
               {requestDeletion.isPending ? (
                 <>

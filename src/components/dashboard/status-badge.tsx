@@ -19,7 +19,7 @@ const statusConfigs: Record<string, StatusConfig> = {
   },
   APPROVED: {
     badge:
-      "bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-950/30 dark:text-emerald-400 dark:border-emerald-800/40",
+      "bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-950/95 dark:text-emerald-400 dark:border-emerald-800/40",
     dot: "bg-emerald-500",
   },
   BLOCKED: {
@@ -29,12 +29,12 @@ const statusConfigs: Record<string, StatusConfig> = {
   },
   REJECTED: {
     badge:
-      "bg-rose-50 text-rose-700 border-rose-200/80 dark:bg-rose-950/30 dark:text-rose-400 dark:border-rose-800/40",
+      "bg-rose-50 text-rose-700 border-rose-200/80 dark:bg-rose-950/90 dark:text-rose-400 dark:border-rose-800/40",
     dot: "bg-rose-500",
   },
   PENDING: {
     badge:
-      "bg-amber-50 text-amber-700 border-amber-200/80 dark:bg-amber-950/30 dark:text-amber-400 dark:border-amber-800/40",
+      "bg-amber-50 text-amber-700 border-amber-200/80 dark:bg-amber-950/80 dark:text-amber-400 dark:border-amber-800/40",
     dot: "bg-amber-500",
   },
   IN_PROGRESS: {
@@ -90,7 +90,7 @@ export default function StatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tracking-wide",
+        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-sm font-semibold tracking-wide",
         config.badge,
         className,
       )}
