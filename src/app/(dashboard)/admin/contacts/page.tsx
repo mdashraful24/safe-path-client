@@ -164,6 +164,7 @@ export default function AdminContactsPage() {
         />
         <SelectField
           aria-label="Filter by status"
+          className="w-full sm:w-72"
           options={statusOptions}
           value={status}
           onValueChange={(value) => {
@@ -173,6 +174,7 @@ export default function AdminContactsPage() {
         />
         <SelectField
           aria-label="Filter by topic"
+          className="w-full sm:w-72"
           options={topicOptions}
           value={topic}
           onValueChange={(value) => {

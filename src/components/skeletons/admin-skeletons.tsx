@@ -139,7 +139,7 @@ export function UserDetailsSkeleton() {
   return (
     <output
       aria-label="Loading user details"
-      className="block max-h-[55vh] overflow-y-auto px-6 py-6"
+      className="block max-h-[55vh] overflow-y-auto scrollbar-none px-6 py-6"
     >
       <div className="flex flex-col gap-3">
         <Skeleton className="h-3 w-28" />

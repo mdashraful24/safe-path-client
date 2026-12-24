@@ -256,6 +256,7 @@ export default function SuperAdminPage() {
             />
             <SelectField
               aria-label="Filter by role"
+              className="w-full sm:w-64"
               options={staffRoleOptions}
               value={adminRole}
               onValueChange={(value) => {
@@ -360,6 +361,7 @@ export default function SuperAdminPage() {
             />
             <SelectField
               aria-label="Filter by request type"
+              className="w-full sm:w-64"
               options={typeOptions}
               value={requestType}
               onValueChange={(value) => {
@@ -369,6 +371,7 @@ export default function SuperAdminPage() {
             />
             <SelectField
               aria-label="Filter by request status"
+              className="w-full sm:w-64"
               options={requestStatusOptions}
               value={requestStatus}
               onValueChange={(value) => {

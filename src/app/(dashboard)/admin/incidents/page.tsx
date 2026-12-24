@@ -79,6 +79,7 @@ export default function AdminIncidentsPage() {
         />
         <SelectField
           aria-label="Filter by status"
+          className="w-full sm:w-72"
           options={statusOptions}
           value={status}
           onValueChange={(value) => {
@@ -88,6 +89,7 @@ export default function AdminIncidentsPage() {
         />
         <SelectField
           aria-label="Filter by category"
+          className="w-full sm:w-72"
           options={categoryOptions}
           value={category}
           onValueChange={(value) => {

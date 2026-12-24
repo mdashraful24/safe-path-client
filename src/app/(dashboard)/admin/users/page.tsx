@@ -1,5 +1,6 @@
 "use client";
 
+import { Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -92,14 +93,14 @@ export default function AdminUsersPage() {
   const detailUser = userDetails.data?.data;
   const hasDeletionInfo = Boolean(
     detailUser?.deletionRequestedAt ||
-      detailUser?.deletionRequestReason ||
-      detailUser?.deletionApprovedAt ||
-      detailUser?.deletedAt ||
-      detailUser?.restoreDeadline ||
-      detailUser?.restoredAt ||
-      detailUser?.purgeAfter ||
-      detailUser?.deletionRejectedAt ||
-      detailUser?.deletionRejectionReason,
+    detailUser?.deletionRequestReason ||
+    detailUser?.deletionApprovedAt ||
+    detailUser?.deletedAt ||
+    detailUser?.restoreDeadline ||
+    detailUser?.restoredAt ||
+    detailUser?.purgeAfter ||
+    detailUser?.deletionRejectedAt ||
+    detailUser?.deletionRejectionReason,
   );
 
   const handleStatusChange = () => {
@@ -171,108 +172,165 @@ export default function AdminUsersPage() {
   };
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-8">
       <div>
-        <h1 className="text-xl font-bold tracking-tight">Users</h1>
-        <p className="text-sm text-muted-foreground">
+        <h1 className="text-2xl font-bold tracking-tight">Users</h1>
+        <p className="pt-1 text-[1.1rem] text-slate-600 dark:text-slate-300">
           Search accounts, review details, and manage access.
         </p>
       </div>
 
-      <div className="flex flex-wrap gap-2">
-        <Input
-          placeholder="Search name or email"
-          value={searchTerm}
-          className="w-full sm:w-64"
-          onChange={(event) => {
-            setSearchTerm(event.target.value);
-            setPage(1);
-          }}
-        />
-        <SelectField
-          aria-label="Filter by status"
-          options={statusOptions}
-          value={status}
-          onValueChange={(value) => {
-            setStatus(value);
-            setPage(1);
-          }}
-        />
-        {isSuperAdmin && (
-          <SelectField
-            aria-label="Filter by role"
-            options={roleOptions}
-            value={role}
-            onValueChange={(value) => {
-              setRole(value);
+      <div className="flex flex-col lg:flex-row items-stretch lg:items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-3 dark:border-slate-800 dark:bg-slate-900 shadow">
+        <div className="relative w-full">
+          <Search
+            aria-hidden="true"
+            className="absolute left-4 top-1/2 size-4.5 -translate-y-1/2 text-slate-600 dark:text-slate-300"
+          />
+          <Input
+            placeholder="Search name or email"
+            value={searchTerm}
+            className="w-full h-11 rounded-xl bg-slate-100 dark:bg-slate-800/80 border-0 pl-11 md:text-lg text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus-visible:ring-emerald-500/60 transition-all placeholder:text-[1.1rem] placeholder:text-slate-600 dark:placeholder:text-slate-300"
+            onChange={(event) => {
+              setSearchTerm(event.target.value);
               setPage(1);
             }}
           />
-        )}
+        </div>
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <SelectField
+            aria-label="Filter by status"
+            className="w-full sm:w-64 text-[1.1rem]"
+            options={statusOptions}
+            value={status}
+            onValueChange={(value) => {
+              setStatus(value);
+              setPage(1);
+            }}
+          />
+          {isSuperAdmin && (
+            <SelectField
+              aria-label="Filter by role"
+              className="w-full sm:w-64 text-[1.1rem]"
+              options={roleOptions}
+              value={role}
+              onValueChange={(value) => {
+                setRole(value);
+                setPage(1);
+              }}
+            />
+          )}
+        </div>
       </div>
 
       {isPending ? (
-        <TableSkeleton columns={6} rows={PAGE_SIZE} label="Loading users" />
+        <TableSkeleton columns={6} rows={6} label="Loading users" />
       ) : (
         <>
-          <div className="rounded-xl border">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Email</TableHead>
-                  <TableHead>Role</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Joined</TableHead>
-                  <TableHead className="text-right">Actions</TableHead>
+          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            {/* <div className="flex items-center justify-between gap-4 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
+              <div>
+                <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+                  User directory
+                </h2>
+                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                  Account profiles and access controls
+                </p>
+              </div>
+              {meta && (
+                <span className="shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                  {meta.total} {meta.total === 1 ? "user" : "users"}
+                </span>
+              )}
+            </div> */}
+            <Table className="min-w-225">
+              <TableHeader className="bg-slate-50/80 dark:bg-slate-950/40">
+                <TableRow className="border-slate-200 hover:bg-transparent dark:border-slate-800">
+                  <TableHead className="h-12 px-5 text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                    Name
+                  </TableHead>
+                  <TableHead className="h-12 px-5 text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                    Email
+                  </TableHead>
+                  <TableHead className="h-12 px-5 text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                    Role
+                  </TableHead>
+                  <TableHead className="h-12 px-5 text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                    Status
+                  </TableHead>
+                  <TableHead className="h-12 px-5 text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                    Joined
+                  </TableHead>
+                  <TableHead className="h-12 px-5 text-right text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                    Actions
+                  </TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {users.length === 0 ? (
-                  <TableRow>
+                  <TableRow className="hover:bg-transparent">
                     <TableCell
                       colSpan={6}
-                      className="py-8 text-center text-muted-foreground"
+                      className="h-32 px-5 text-center text-sm text-muted-foreground"
                     >
                       No users found.
                     </TableCell>
                   </TableRow>
                 ) : (
                   users.map((user) => (
-                    <TableRow key={user.id}>
-                      <TableCell className="font-medium">{user.name}</TableCell>
-                      <TableCell>{user.email}</TableCell>
-                      <TableCell>{user.role.replace("_", " ")}</TableCell>
-                      <TableCell>
+                    <TableRow
+                      key={user.id}
+                      className="border-slate-100 transition-colors hover:bg-slate-50/80 dark:border-slate-800/80 dark:hover:bg-slate-800/40 text-[1.05rem]"
+                    >
+                      <TableCell className="px-5 py-2">
+                        <div className="flex items-center gap-3">
+                          <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-sm font-semibold text-emerald-700 ring-1 ring-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-300 dark:ring-emerald-900">
+                            {user.name.charAt(0).toUpperCase()}
+                          </div>
+                          <span className="font-semibold text-slate-900 dark:text-slate-100">
+                            {user.name}
+                          </span>
+                        </div>
+                      </TableCell>
+                      <TableCell className="px-5 py-2 text-slate-600 dark:text-slate-300">
+                        {user.email}
+                      </TableCell>
+                      <TableCell className="px-5 py-2">
+                        <span className="inline-flex rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                          {humanize(user.role)}
+                        </span>
+                      </TableCell>
+                      <TableCell className="px-5 py-2">
                         <StatusBadge value={user.status} />
                       </TableCell>
-                      <TableCell>{formatDate(user.createdAt)}</TableCell>
-                      <TableCell>
+                      <TableCell className="px-5 py-2 text-slate-700 dark:text-slate-300">
+                        {formatDate(user.createdAt)}
+                      </TableCell>
+                      <TableCell className="px-5 py-2">
                         <div className="flex justify-end gap-2">
                           <Button
                             type="button"
                             variant="outline"
-                            size="sm"
+                            size="lg"
                             onClick={() => setSelectedUserId(user.id)}
                           >
                             Details
                           </Button>
                           {(user.status === "ACTIVE" ||
                             user.status === "BLOCKED") && (
-                            <Button
-                              type="button"
-                              variant="destructive"
-                              size="sm"
-                              onClick={() => setStatusTarget(user)}
-                            >
-                              {user.status === "ACTIVE" ? "Block" : "Unblock"}
-                            </Button>
-                          )}
+                              <Button
+                                type="button"
+                                variant="destructive"
+                                size="lg"
+                                onClick={() => setStatusTarget(user)}
+                              >
+                                {user.status === "ACTIVE" ? "Block" : "Unblock"}
+                              </Button>
+                            )}
                           {user.status === "DELETED" && (
                             <Button
                               type="button"
                               variant="outline"
-                              size="sm"
+                              size="lg"
                               onClick={() => setRestoreTarget(user)}
                             >
                               Restore
@@ -283,7 +341,7 @@ export default function AdminUsersPage() {
                               href="/admin/deletion-requests"
                               className={buttonVariants({
                                 variant: "outline",
-                                size: "sm",
+                                size: "lg",
                               })}
                             >
                               Review request
@@ -299,7 +357,6 @@ export default function AdminUsersPage() {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
-            <span>{meta ? `${meta.total} total users` : ""}</span>
             {meta && (
               <TablePagination
                 page={page}
@@ -317,7 +374,10 @@ export default function AdminUsersPage() {
           if (!open) setSelectedUserId(null);
         }}
       >
-        <DialogContent className="overflow-hidden rounded-3xl p-0 sm:max-w-2xl">
+        <DialogContent
+          className="overflow-hidden rounded-3xl p-0 sm:max-w-2xl"
+          closeButtonClassName="text-white hover:bg-white/15 hover:text-white focus-visible:ring-white/60"
+        >
           <div className="relative overflow-hidden border-b border-slate-800/40 bg-linear-to-br from-slate-950 via-slate-900 to-emerald-950 px-6 py-6 text-white">
             <div
               aria-hidden="true"
@@ -338,24 +398,24 @@ export default function AdminUsersPage() {
                 </div>
               )}
               <div className="min-w-0 flex-1">
-                <DialogTitle className="truncate text-lg font-bold text-white">
+                <DialogTitle className="truncate text-xl font-bold text-white">
                   {detailUser?.name ?? "User details"}
                 </DialogTitle>
-                <DialogDescription className="mt-0.5 break-all text-sm text-slate-300">
+                <DialogDescription className="break-all text-lg text-slate-300">
                   {detailUser?.email ??
                     "Account lifecycle and activity information."}
                 </DialogDescription>
                 {detailUser && (
-                  <div className="mt-3 flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-300">
+                  <div className="mt-2 flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-0.5 text-[0.75rem] font-bold font-serif text-emerald-300">
                       {humanize(detailUser.role)}
                     </span>
-                    <StatusBadge value={detailUser.status} />
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-slate-300">
+                    <StatusBadge value={detailUser.status} className="-py-[0.1rem]"/>
+                    {/* <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[0.75rem] font-semibold text-slate-300">
                       {detailUser.authProvider === "GOOGLE"
                         ? "Google"
                         : "Email & password"}
-                    </span>
+                    </span> */}
                   </div>
                 )}
               </div>
@@ -365,9 +425,9 @@ export default function AdminUsersPage() {
           {userDetails.isPending ? (
             <UserDetailsSkeleton />
           ) : detailUser ? (
-            <div className="max-h-[55vh] overflow-y-auto px-6 py-6">
+            <div className="max-h-[55vh] overflow-y-auto px-6 py-3 scrollbar-none">
               <section className="flex flex-col gap-3">
-                <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
+                <h3 className="text-[0.8rem] font-semibold uppercase tracking-[0.16em] text-slate-600 dark:text-slate-300/80">
                   Account identity
                 </h3>
                 <div className="grid gap-3 sm:grid-cols-2">
@@ -395,7 +455,7 @@ export default function AdminUsersPage() {
               <div className="my-5 h-px bg-slate-100 dark:bg-slate-800" />
 
               <section className="flex flex-col gap-3">
-                <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
+                <h3 className="text-[0.8rem] font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-300/80">
                   Account activity
                 </h3>
                 <div className="grid gap-3 sm:grid-cols-2">
@@ -486,10 +546,11 @@ export default function AdminUsersPage() {
           )}
 
           {detailUser && (
-            <div className="flex flex-col-reverse gap-2 border-t border-slate-100 bg-slate-50/70 px-6 py-4 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:bg-slate-950/40">
+            <div className="flex flex-row items-center justify-between gap-2 border-t border-slate-100 bg-slate-50/70 px-6 py-4 dark:border-slate-800 dark:bg-slate-950/40">
               <Button
                 type="button"
                 variant="outline"
+                size="lg"
                 onClick={() => setSelectedUserId(null)}
               >
                 Close
@@ -497,25 +558,27 @@ export default function AdminUsersPage() {
               <div className="flex flex-col gap-2 sm:flex-row">
                 {(detailUser.status === "ACTIVE" ||
                   detailUser.status === "BLOCKED") && (
-                  <Button
+                    <Button
                     type="button"
-                    variant={
-                      detailUser.status === "ACTIVE" ? "destructive" : "default"
-                    }
-                    onClick={() => {
-                      setSelectedUserId(null);
-                      setStatusTarget(detailUser);
-                    }}
-                  >
-                    {detailUser.status === "ACTIVE"
-                      ? "Block user"
-                      : "Unblock user"}
-                  </Button>
-                )}
+                    size="lg"
+                      variant={
+                        detailUser.status === "ACTIVE" ? "destructive" : "default"
+                      }
+                      onClick={() => {
+                        setSelectedUserId(null);
+                        setStatusTarget(detailUser);
+                      }}
+                    >
+                      {detailUser.status === "ACTIVE"
+                        ? "Block user"
+                        : "Unblock user"}
+                    </Button>
+                  )}
                 {detailUser.status === "DELETED" && (
                   <Button
                     type="button"
                     variant="outline"
+                    size="lg"
                     onClick={() => {
                       setSelectedUserId(null);
                       setRestoreTarget(detailUser);
@@ -648,15 +711,15 @@ function Field({
   mono?: boolean;
 }) {
   return (
-    <div className="flex flex-col gap-1 rounded-2xl border border-slate-100 bg-slate-50/60 px-3.5 py-2.5 dark:border-slate-800 dark:bg-slate-950/30">
-      <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+    <div className="flex flex-col gap-1 rounded-2xl border border-slate-100 bg-slate-100 px-3.5 py-2.5 dark:border-slate-800 dark:bg-slate-950/30">
+      <span className="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-300">
         {label}
       </span>
       <span
         className={
           mono
             ? "break-all font-mono text-xs font-medium text-slate-700 dark:text-slate-300"
-            : "break-words text-sm font-medium text-slate-900 dark:text-white"
+            : "break-words text-[1.07rem] font-medium text-slate-900 dark:text-white"
         }
       >
         {value}

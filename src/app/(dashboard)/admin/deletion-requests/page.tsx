@@ -167,6 +167,7 @@ export default function DeletionRequestsPage() {
         {isSuperAdmin && (
           <SelectField
             aria-label="Filter by role"
+            className="w-full sm:w-64"
             options={roleOptions}
             value={role}
             onValueChange={(value) => {

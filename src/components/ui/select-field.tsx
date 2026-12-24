@@ -24,6 +24,7 @@ type SelectFieldProps<Value extends string = string> = {
   options: ReadonlyArray<SelectOption<Value>>;
   value: Value;
   onValueChange: (value: Value) => void;
+  variant?: "field" | "filter";
   className?: string;
   contentClassName?: string;
   itemClassName?: string;
@@ -40,6 +41,7 @@ export function SelectField<Value extends string = string>({
   options,
   value,
   onValueChange,
+  variant = "field",
   className,
   contentClassName,
   itemClassName,
@@ -65,8 +67,10 @@ export function SelectField<Value extends string = string>({
         disabled={disabled}
         onBlur={onBlur}
         className={cn(
-          "relative h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-0 text-sm text-slate-700 transition-all focus:outline-none focus:ring-0 focus-visible:border-transparent focus-visible:ring-0 data-[popup-open]:border-emerald-500/60 data-[popup-open]:ring-2 data-[popup-open]:ring-emerald-500/60 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300",
-          leadingIcon && "pl-10",
+          variant === "filter"
+            ? "relative h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-[popup-open]:border-ring data-[popup-open]:ring-3 data-[popup-open]:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80"
+            : "relative h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-0 text-sm text-slate-700 transition-all focus:outline-none focus:ring-0 focus-visible:border-transparent focus-visible:ring-0 data-[popup-open]:border-emerald-500/60 data-[popup-open]:ring-2 data-[popup-open]:ring-emerald-500/60 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300",
+          leadingIcon && (variant === "filter" ? "pl-8" : "pl-10"),
           className,
         )}
       >
@@ -75,11 +79,19 @@ export function SelectField<Value extends string = string>({
             {leadingIcon}
           </span>
         )}
-        <SelectValue className="text-slate-700 dark:text-slate-300" />
+        <SelectValue
+          className={
+            variant === "filter"
+              ? "text-foreground"
+              : "text-slate-700 dark:text-slate-300"
+          }
+        />
         <SelectIcon className="transition-transform data-[popup-open]:rotate-180">
           <ChevronDown
             className={cn(
-              "size-5 text-slate-600 dark:text-slate-300",
+              variant === "filter"
+                ? "size-4 text-muted-foreground"
+                : "size-5 text-slate-600 dark:text-slate-300",
               iconClassName,
             )}
           />
@@ -104,7 +116,9 @@ export function SelectField<Value extends string = string>({
                 itemClassName,
               )}
             >
-              <SelectItemText className="text-[1rem]">{option.label}</SelectItemText>
+              <SelectItemText className="text-[1rem]">
+                {option.label}
+              </SelectItemText>
               <SelectItemIndicator className="right-2 text-emerald-600 dark:text-emerald-400">
                 <Check className="size-4" />
               </SelectItemIndicator>

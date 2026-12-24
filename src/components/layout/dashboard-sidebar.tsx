@@ -106,7 +106,7 @@ export default function DashboardSidebar({
   };
 
   const content = (
-    <div className="flex h-full flex-col justify-between p-3">
+    <div className="min-h-screen flex flex-col justify-between p-3">
       <div className="flex flex-col gap-6">
         {/* Top Header & Logo */}
         <div className="flex items-center justify-between px-2 pt-2">
@@ -136,9 +136,9 @@ export default function DashboardSidebar({
         </div> */}
 
         {/* Navigation Sections */}
-        <nav className="flex flex-col gap-5 px-1 overflow-y-auto max-h-[calc(100vh-240px)] scrollbar-none [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+        <nav className="flex flex-col gap-5 px-1 overflow-y-auto max-h-[calc(100vh-170px)] scrollbar-none [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
           {/* Main menu */}
-          <div className="flex flex-col gap-0.5 pt-1">
+          <div className="flex flex-col gap-0.5">
             <span className="px-3 text-sm font-bold uppercase tracking-wider dark:text-slate-300 pb-1">
               Menu
             </span>
