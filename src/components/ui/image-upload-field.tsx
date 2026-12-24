@@ -14,6 +14,7 @@ type ImageUploadFieldProps = {
   id?: string;
   disabled?: boolean;
   className?: string;
+  dropzoneClassName?: string;
 };
 
 function formatFileSize(size: number) {
@@ -32,6 +33,7 @@ export default function ImageUploadField({
   id,
   disabled = false,
   className,
+  dropzoneClassName,
 }: ImageUploadFieldProps) {
   const generatedId = useId();
   const inputId = id ?? generatedId;
@@ -89,6 +91,7 @@ export default function ImageUploadField({
           isDragging
             ? "border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/20"
             : "border-slate-200 bg-slate-50/60 hover:border-emerald-400/70 dark:border-slate-700 dark:bg-slate-800/30 dark:hover:border-emerald-700",
+          dropzoneClassName,
           disabled && "pointer-events-none opacity-60",
         )}
       >

@@ -292,7 +292,7 @@ export default function ContactForm() {
           By submitting this form, you agree to our{" "}
           <Link
             href="/privacy-policy"
-            className="font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 underline"
+            className="font-semibold text-emerald-600 hover:text-emerald-500 dark:text-emerald-400 dark:hover:text-emerald-300 underline"
           >
             Privacy Policy
           </Link>
