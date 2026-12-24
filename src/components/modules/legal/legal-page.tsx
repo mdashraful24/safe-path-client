@@ -58,8 +58,8 @@ export default function LegalPage({
   return (
     <div className="flex flex-col">
       <section className="relative overflow-hidden bg-slate-900 text-white">
-        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+        <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
               <div
                 className={cn(
@@ -78,7 +78,7 @@ export default function LegalPage({
               </p>
             </div>
 
-            <div className="flex flex-col shrink-0 gap-1 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur">
+            <div className="flex w-fit flex-col gap-1 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur">
               <p className="text-[0.7rem] font-semibold uppercase tracking-widest text-slate-300">
                 Last updated
               </p>
@@ -90,7 +90,7 @@ export default function LegalPage({
 
       <section className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
         <div className="grid items-start gap-8 lg:grid-cols-[275px_minmax(0,1fr)] lg:gap-10">
-          <aside className="lg:sticky lg:top-24">
+          <aside className="hidden lg:block lg:sticky lg:top-24">
             <LegalToc
               sections={sections.map(({ id, title: sectionTitle }) => ({
                 id,

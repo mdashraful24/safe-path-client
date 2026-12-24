@@ -39,7 +39,7 @@ export default function ContactPage() {
     <>
       <section className="relative overflow-hidden border-b border-slate-200/80 bg-slate-50 dark:border-slate-800 dark:bg-slate-950">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(16,185,129,0.14),transparent_55%)]" />
-        <div className="relative flex flex-col items-center justify-center mx-auto max-w-196 px-4 py-14 sm:px-6 lg:px-8">
+        <div className="relative flex flex-col items-center justify-center mx-auto max-w-196 px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
           <div className="mx-auto text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-sm tracking-wide font-semibold text-emerald-700 dark:text-emerald-400">
               <MessageSquare className="size-3.5" aria-hidden="true" />
