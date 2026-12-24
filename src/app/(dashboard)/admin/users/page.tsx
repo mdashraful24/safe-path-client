@@ -719,7 +719,7 @@ function Field({
         className={
           mono
             ? "break-all font-mono text-xs font-medium text-slate-700 dark:text-slate-300"
-            : "break-words text-[1.07rem] font-medium text-slate-900 dark:text-white"
+            : "wrap-break-word text-[1.07rem] font-medium text-slate-900 dark:text-white"
         }
       >
         {value}
