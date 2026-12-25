@@ -272,7 +272,7 @@ export default function ContactForm() {
                   placeholder="Tell us what happened, what you need help with, or what you would like to report."
                   aria-invalid={isInvalid}
                   className={`${fieldClassName} min-h-36 resize-none`}
-                />
+                /> 
                 {isInvalid && field.state.meta.errors.length > 0 && (
                   <p className="text-xs text-destructive" role="alert">
                     {field.state.meta.errors
