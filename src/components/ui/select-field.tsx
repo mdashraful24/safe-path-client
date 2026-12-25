@@ -82,8 +82,8 @@ export function SelectField<Value extends string = string>({
         <SelectValue
           className={
             variant === "filter"
-              ? "text-foreground"
-              : "text-slate-700 dark:text-slate-300"
+              ? "text-foreground text-[1.05rem]"
+              : "text-slate-700 dark:text-slate-300 text-[1.05rem]"
           }
         />
         <SelectIcon className="transition-transform data-[popup-open]:rotate-180">

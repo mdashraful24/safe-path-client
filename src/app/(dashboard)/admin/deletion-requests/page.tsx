@@ -180,7 +180,7 @@ export default function DeletionRequestsPage() {
 
       {isPending ? (
         <TableSkeleton
-          columns={6}
+          columns={8}
           rows={PAGE_SIZE}
           label="Loading deletion requests"
         />
@@ -195,14 +195,16 @@ export default function DeletionRequestsPage() {
                   <TableHead>Role</TableHead>
                   <TableHead>Requested</TableHead>
                   <TableHead>Reason</TableHead>
-                  <TableHead className="text-right">Actions</TableHead>
+                  <TableHead className="text-right">Details</TableHead>
+                  <TableHead className="text-right">Approve</TableHead>
+                  <TableHead className="text-right">Reject</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {requests.length === 0 ? (
                   <TableRow>
                     <TableCell
-                      colSpan={6}
+                      colSpan={8}
                       className="py-8 text-center text-muted-foreground"
                     >
                       No pending deletion requests.
@@ -225,32 +227,34 @@ export default function DeletionRequestsPage() {
                       >
                         {request.deletionRequestReason || "—"}
                       </TableCell>
-                      <TableCell>
-                        <div className="flex justify-end gap-1">
-                          <Button
-                            type="button"
-                            variant="outline"
-                            size="sm"
-                            onClick={() => setDetailTarget(request)}
-                          >
-                            Details
-                          </Button>
-                          <Button
-                            type="button"
-                            size="sm"
-                            onClick={() => setApproveTarget(request)}
-                          >
-                            Approve
-                          </Button>
-                          <Button
-                            type="button"
-                            variant="destructive"
-                            size="sm"
-                            onClick={() => setRejectTarget(request)}
-                          >
-                            Reject
-                          </Button>
-                        </div>
+                      <TableCell className="text-right">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() => setDetailTarget(request)}
+                        >
+                          Details
+                        </Button>
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <Button
+                          type="button"
+                          size="sm"
+                          onClick={() => setApproveTarget(request)}
+                        >
+                          Approve
+                        </Button>
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <Button
+                          type="button"
+                          variant="destructive"
+                          size="sm"
+                          onClick={() => setRejectTarget(request)}
+                        >
+                          Reject
+                        </Button>
                       </TableCell>
                     </TableRow>
                   ))

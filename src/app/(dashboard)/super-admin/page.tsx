@@ -383,7 +383,7 @@ export default function SuperAdminPage() {
 
           {requests.isPending ? (
             <TableSkeleton
-              columns={7}
+              columns={8}
               rows={PAGE_SIZE}
               label="Loading change requests"
             />
@@ -399,14 +399,15 @@ export default function SuperAdminPage() {
                       <TableHead>Reason</TableHead>
                       <TableHead>Status</TableHead>
                       <TableHead>Created</TableHead>
-                      <TableHead className="text-right">Actions</TableHead>
+                      <TableHead className="text-right">Approve</TableHead>
+                      <TableHead className="text-right">Reject</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {requestList.length === 0 ? (
                       <TableRow>
                         <TableCell
-                          colSpan={7}
+                          colSpan={8}
                           className="py-8 text-center text-muted-foreground"
                         >
                           No change requests found.
@@ -433,9 +434,9 @@ export default function SuperAdminPage() {
                           <TableCell>
                             {formatDateTime(request.createdAt)}
                           </TableCell>
-                          <TableCell>
-                            {request.status === "PENDING" ? (
-                              <div className="flex justify-end gap-1">
+                          {request.status === "PENDING" ? (
+                            <>
+                              <TableCell className="text-right">
                                 <Button
                                   type="button"
                                   size="sm"
@@ -443,6 +444,8 @@ export default function SuperAdminPage() {
                                 >
                                   Approve
                                 </Button>
+                              </TableCell>
+                              <TableCell className="text-right">
                                 <Button
                                   type="button"
                                   variant="destructive"
@@ -451,13 +454,16 @@ export default function SuperAdminPage() {
                                 >
                                   Reject
                                 </Button>
-                              </div>
-                            ) : (
-                              <span className="block text-right text-xs text-muted-foreground">
-                                Resolved
-                              </span>
-                            )}
-                          </TableCell>
+                              </TableCell>
+                            </>
+                          ) : (
+                            <TableCell
+                              colSpan={2}
+                              className="text-right text-xs text-muted-foreground"
+                            >
+                              Resolved
+                            </TableCell>
+                          )}
                         </TableRow>
                       ))
                     )}

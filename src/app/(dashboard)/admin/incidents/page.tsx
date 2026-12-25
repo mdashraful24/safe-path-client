@@ -180,34 +180,34 @@ export default function AdminIncidentsPage() {
                       }}
                       className="cursor-pointer border-slate-100 text-[1.05rem] transition-colors hover:bg-slate-50/80 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-500 dark:border-slate-800/80 dark:hover:bg-slate-800/40"
                     >
-                      <TableCell className="max-w-72 px-5 py-3.5">
+                      <TableCell className="max-w-72 px-5 py-2.5">
                         <div className="max-w-64">
                           <p className="truncate font-semibold text-slate-700 dark:text-slate-300">
                             {incident.title}
                           </p>
                         </div>
                       </TableCell>
-                      <TableCell className="max-w-72 px-5 py-3.5">
+                      <TableCell className="max-w-72 px-5 py-2.5">
                         <div className="max-w-64">
                           <p className="mt-0.5 truncate font-normal text-slate-700 dark:text-slate-300">
                             {incident.description}
                           </p>
                         </div>
                       </TableCell>
-                      <TableCell className="px-5 py-3.5">
+                      <TableCell className="px-5 py-2.5">
                         <span
                           className={`inline-flex rounded-md border px-2.5 py-1 text-sm ${categoryBadgeColors[incident.category]}`}
                         >
                           {humanize(incident.category)}
                         </span>
                       </TableCell>
-                      <TableCell className="max-w-56 truncate px-5 py-3.5 text-slate-700 dark:text-slate-300">
+                      <TableCell className="max-w-56 truncate px-5 py-2.5 text-slate-700 dark:text-slate-300">
                         {incident.area}
                       </TableCell>
-                      <TableCell className="px-5 py-3.5 text-slate-700 dark:text-slate-300">
+                      <TableCell className="px-5 py-2.5 text-slate-700 dark:text-slate-300">
                         {formatDate(incident.incidentDate)}
                       </TableCell>
-                      <TableCell className="px-5 py-3.5">
+                      <TableCell className="px-5 py-2.5">
                         <div className="flex items-center gap-2.5">
                           <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-300 dark:ring-emerald-900">
                             {incident.reporter.name.charAt(0).toUpperCase()}
@@ -217,7 +217,7 @@ export default function AdminIncidentsPage() {
                           </span>
                         </div>
                       </TableCell>
-                      <TableCell className="px-5 py-3.5">
+                      <TableCell className="px-5 py-2.5">
                         <StatusBadge value={incident.status} />
                       </TableCell>
                     </TableRow>

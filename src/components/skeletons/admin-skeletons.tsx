@@ -84,50 +84,50 @@ export function TableSkeleton({
 
 export function AdminIncidentDetailSkeleton() {
   return (
-    <output aria-label="Loading incident" className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex flex-col gap-2">
-          <Skeleton className="h-4 w-36" />
-          <Skeleton className="mt-1 h-7 w-64 max-w-full" />
+    <output
+      aria-label="Loading incident"
+      className="block border-x border-slate-200 bg-white dark:border-slate-800 dark:bg-background"
+    >
+      <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3 dark:border-slate-800 sm:px-8">
+        <Skeleton className="h-3 w-28" />
+        <Skeleton className="h-5 w-32" />
+      </div>
+      <div className="border-b border-slate-200 bg-stone-50/80 px-5 py-10 dark:border-slate-800 dark:bg-slate-900/40 sm:px-8">
+        <div className="flex flex-col gap-3 border-l-[3px] border-emerald-500/40 pl-6">
+          <Skeleton className="h-3 w-40" />
+          <Skeleton className="h-9 w-80 max-w-full" />
           <Skeleton className="h-4 w-56 max-w-full" />
         </div>
-        <Skeleton className="h-6 w-20 rounded-full" />
       </div>
-
-      <div className="grid gap-4 lg:grid-cols-[2fr_1fr]">
-        <div className="flex flex-col gap-4">
-          <div className="flex flex-col gap-4 rounded-xl border border-slate-200/80 p-6 dark:border-slate-800">
-            <div className="flex flex-col gap-2">
-              <Skeleton className="h-5 w-36" />
-              <Skeleton className="h-3 w-24" />
-            </div>
+      <div className="grid lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="min-w-0">
+          <div className="flex flex-col gap-4 border-b border-slate-200 px-5 py-7 dark:border-slate-800 sm:px-8">
+            <Skeleton className="h-7 w-56" />
             <Skeleton className="h-3 w-full" />
             <Skeleton className="h-3 w-5/6" />
-            <Skeleton className="h-48 w-full rounded-lg" />
-            <div className="grid gap-4 sm:grid-cols-2">
-              {FIELD_KEYS.map((key) => (
-                <div key={key} className="flex flex-col gap-2">
-                  <Skeleton className="h-2.5 w-16" />
-                  <Skeleton className="h-4 w-28" />
-                </div>
+            <Skeleton className="h-52 w-full" />
+          </div>
+          <div className="border-b border-slate-200 px-5 py-4 dark:border-slate-800 sm:px-8">
+            <Skeleton className="h-5 w-64" />
+          </div>
+          <div className="flex flex-col gap-3 px-5 py-7 dark:border-slate-800 sm:px-8">
+            <Skeleton className="h-9 w-full" />
+            <Skeleton className="h-24 w-full" />
+            <Skeleton className="h-9 w-36" />
+          </div>
+        </div>
+        <div className="flex flex-col border-t border-slate-200 bg-stone-50/60 dark:border-slate-800 dark:bg-slate-950/50 lg:border-t-0 lg:border-l">
+          {["A", "B", "C", "D"].map((key) => (
+            <div
+              key={key}
+              className="flex flex-col gap-3 border-b border-slate-200 px-5 py-6 last:border-0 dark:border-slate-800"
+            >
+              <Skeleton className="h-7 w-36" />
+              {FIELD_KEYS.slice(0, 3).map((fieldKey) => (
+                <Skeleton key={fieldKey} className="h-4 w-40 max-w-full" />
               ))}
             </div>
-          </div>
-          <Skeleton className="h-36 w-full rounded-xl" />
-          <Skeleton className="h-56 w-full rounded-xl" />
-        </div>
-
-        <div className="flex flex-col gap-4">
-          <div className="flex flex-col gap-4 rounded-xl border border-slate-200/80 p-6 dark:border-slate-800">
-            <Skeleton className="h-5 w-24" />
-            {FIELD_KEYS.slice(0, 3).map((key) => (
-              <div key={key} className="flex flex-col gap-2">
-                <Skeleton className="h-2.5 w-16" />
-                <Skeleton className="h-4 w-24" />
-              </div>
-            ))}
-          </div>
-          <Skeleton className="h-56 w-full rounded-xl" />
+          ))}
         </div>
       </div>
       <span className="sr-only">Loading incident...</span>

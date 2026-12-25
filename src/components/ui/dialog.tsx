@@ -6,8 +6,28 @@ import { XIcon } from "lucide-react";
 import * as React from "react";
 import { Button } from "@/components/ui/button";
 
-function Dialog({ ...props }: DialogPrimitive.Root.Props) {
-  return <DialogPrimitive.Root data-slot="dialog" {...props} />;
+const ALLOWED_CLOSE_REASONS = new Set([
+  "close-press",
+  "imperative-action",
+  "trigger-press",
+  "none",
+]);
+
+function Dialog({ onOpenChange, ...props }: DialogPrimitive.Root.Props) {
+  return (
+    <DialogPrimitive.Root
+      data-slot="dialog"
+      {...props}
+      disablePointerDismissal
+      onOpenChange={(open, eventDetails) => {
+        if (!open && !ALLOWED_CLOSE_REASONS.has(eventDetails.reason)) {
+          eventDetails.cancel();
+          return;
+        }
+        onOpenChange?.(open, eventDetails);
+      }}
+    />
+  );
 }
 
 function DialogTrigger({ ...props }: DialogPrimitive.Trigger.Props) {

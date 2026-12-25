@@ -223,7 +223,7 @@ export default function AdminUsersPage() {
       </div>
 
       {isPending ? (
-        <TableSkeleton columns={6} rows={6} label="Loading users" />
+        <TableSkeleton columns={7} rows={6} label="Loading users" />
       ) : (
         <>
           <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
@@ -261,6 +261,9 @@ export default function AdminUsersPage() {
                     Joined
                   </TableHead>
                   <TableHead className="h-12 px-5 text-right text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                    Details
+                  </TableHead>
+                  <TableHead className="h-12 px-5 text-right text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                     Actions
                   </TableHead>
                 </TableRow>
@@ -269,7 +272,7 @@ export default function AdminUsersPage() {
                 {users.length === 0 ? (
                   <TableRow className="hover:bg-transparent">
                     <TableCell
-                      colSpan={6}
+                      colSpan={7}
                       className="h-32 px-5 text-center text-sm text-muted-foreground"
                     >
                       No users found.
@@ -305,49 +308,52 @@ export default function AdminUsersPage() {
                       <TableCell className="px-5 py-2 text-slate-700 dark:text-slate-300">
                         {formatDate(user.createdAt)}
                       </TableCell>
-                      <TableCell className="px-5 py-2">
-                        <div className="flex justify-end gap-2">
+                      <TableCell className="px-5 py-2 text-right">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="lg"
+                          onClick={() => setSelectedUserId(user.id)}
+                          className="font-semibold"
+                        >
+                          Details
+                        </Button>
+                      </TableCell>
+                      <TableCell className="px-5 py-2 text-right">
+                        {(user.status === "ACTIVE" ||
+                          user.status === "BLOCKED") && (
+                          <Button
+                            type="button"
+                            variant="destructive"
+                            size="lg"
+                            onClick={() => setStatusTarget(user)}
+                            className="font-semibold"
+                          >
+                            {user.status === "ACTIVE" ? "Block" : "Unblock"}
+                          </Button>
+                        )}
+                        {user.status === "DELETED" && (
                           <Button
                             type="button"
                             variant="outline"
                             size="lg"
-                            onClick={() => setSelectedUserId(user.id)}
+                            onClick={() => setRestoreTarget(user)}
+                            className="font-semibold"
                           >
-                            Details
+                            Restore
                           </Button>
-                          {(user.status === "ACTIVE" ||
-                            user.status === "BLOCKED") && (
-                              <Button
-                                type="button"
-                                variant="destructive"
-                                size="lg"
-                                onClick={() => setStatusTarget(user)}
-                              >
-                                {user.status === "ACTIVE" ? "Block" : "Unblock"}
-                              </Button>
-                            )}
-                          {user.status === "DELETED" && (
-                            <Button
-                              type="button"
-                              variant="outline"
-                              size="lg"
-                              onClick={() => setRestoreTarget(user)}
-                            >
-                              Restore
-                            </Button>
-                          )}
-                          {user.status === "PENDING_DELETION" && (
-                            <Link
-                              href="/admin/deletion-requests"
-                              className={buttonVariants({
-                                variant: "outline",
-                                size: "lg",
-                              })}
-                            >
-                              Review request
-                            </Link>
-                          )}
-                        </div>
+                        )}
+                        {user.status === "PENDING_DELETION" && (
+                          <Link
+                            href="/admin/deletion-requests"
+                            className={buttonVariants({
+                              variant: "outline",
+                              size: "lg",
+                            })}
+                          >
+                            Review request
+                          </Link>
+                        )}
                       </TableCell>
                     </TableRow>
                   ))
@@ -410,7 +416,7 @@ export default function AdminUsersPage() {
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-0.5 text-[0.75rem] font-bold font-serif text-emerald-300">
                       {humanize(detailUser.role)}
                     </span>
-                    <StatusBadge value={detailUser.status} className="-py-[0.1rem]"/>
+                    <StatusBadge value={detailUser.status} className="-py-[0.1rem]" />
                     {/* <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[0.75rem] font-semibold text-slate-300">
                       {detailUser.authProvider === "GOOGLE"
                         ? "Google"
@@ -559,8 +565,8 @@ export default function AdminUsersPage() {
                 {(detailUser.status === "ACTIVE" ||
                   detailUser.status === "BLOCKED") && (
                     <Button
-                    type="button"
-                    size="lg"
+                      type="button"
+                      size="lg"
                       variant={
                         detailUser.status === "ACTIVE" ? "destructive" : "default"
                       }

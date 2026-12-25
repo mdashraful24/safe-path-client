@@ -87,6 +87,7 @@ export default function TablePagination({
               <PaginationLink
                 onClick={() => handlePageChange(item)}
                 isActive={item === page}
+                className="font-semibold"
               >
                 {item}
               </PaginationLink>
