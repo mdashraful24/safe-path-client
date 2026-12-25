@@ -87,7 +87,7 @@ export default function ImageUploadField({
           if (!disabled) handleFiles(event.dataTransfer.files);
         }}
         className={cn(
-          "flex items-center gap-4 rounded-2xl border-2 border-dashed p-4 transition-colors",
+          "flex items-center gap-4 rounded-2xl border-2 border-dashed p-4 transition-all focus-within:border-emerald-500/60 focus-within:ring-2 focus-within:ring-emerald-500/60",
           isDragging
             ? "border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/20"
             : "border-slate-200 bg-slate-50/60 hover:border-emerald-400/70 dark:border-slate-700 dark:bg-slate-800/30 dark:hover:border-emerald-700",

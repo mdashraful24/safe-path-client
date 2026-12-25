@@ -29,6 +29,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import ImageUploadField from "@/components/ui/image-upload-field";
 import { Input } from "@/components/ui/input";
 import SelectField from "@/components/ui/select-field";
 import { Spinner } from "@/components/ui/spinner";
@@ -98,6 +99,8 @@ const textareaClassName =
 
 const labelClassName =
   "text-xs font-semibold uppercase tracking-[0.14em] text-slate-600 dark:text-slate-300";
+
+const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
 
 type TabId = "review" | "edit" | "comments";
 
@@ -556,6 +559,33 @@ function EditPanel({ incident }: { incident: AdminIncidentDetail }) {
 
   const updateIncident = useUpdateAdminIncident();
 
+  const handleImageChange = (file: File | undefined) => {
+    if (!file) {
+      setImage(undefined);
+      return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+      toast.add({
+        title: "Invalid file",
+        description: "Please choose an image file.",
+        type: "error",
+      });
+      return;
+    }
+
+    if (file.size > MAX_IMAGE_SIZE) {
+      toast.add({
+        title: "Image too large",
+        description: "The image must be 5 MB or smaller.",
+        type: "error",
+      });
+      return;
+    }
+
+    setImage(file);
+  };
+
   const handleUpdate = () => {
     const payload: UpdateIncidentPayload = {
       title,
@@ -668,18 +698,15 @@ function EditPanel({ incident }: { incident: AdminIncidentDetail }) {
             />
           </div>
         </div>
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="incident-image" className={labelClassName}>
-            Replace evidence image
-          </label>
-          <Input
-            id="incident-image"
-            type="file"
-            accept="image/*"
-            onChange={(event) => setImage(event.target.files?.[0])}
-            className={cn(inputClassName, "file:text-xs text-[1.05rem]")}
-          />
-        </div>
+        <ImageUploadField
+          id="incident-image"
+          label="Replace evidence image"
+          value={image}
+          onChange={handleImageChange}
+          existingImageUrl={incident.imageUrl}
+          dropzoneClassName="rounded-xl border-slate-200 bg-slate-50 hover:border-emerald-400/70 dark:border-slate-700 dark:bg-slate-800/60 dark:hover:border-emerald-700"
+          hint="Click or drop a new image here to replace the current evidence (up to 5 MB)"
+        />
         <div className="flex flex-col gap-1.5">
           <label htmlFor="edit-description" className={labelClassName}>
             Description
