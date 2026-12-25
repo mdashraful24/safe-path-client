@@ -25,7 +25,7 @@ const topics: Array<{ value: ContactTopic; label: string }> = [
   { value: "OTHER", label: "Something else" },
 ];
 
-const fieldClassName = "h-11 pl-4 rounded-xl border border-slate-200 bg-slate-100 text-sm focus:border-none focus:ring-0 focus-visible:ring-emerald-500/60 dark:border-slate-700 dark:bg-slate-950 placeholder:text-slate-600 dark:placeholder:text-slate-400 dark:text-slate-300 placeholder:text-[1rem]";
+const fieldClassName = "h-11 pl-4 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-[1.07rem] text-slate-700 transition-all placeholder:text-[1.05rem] placeholder:text-slate-500 focus:outline-none focus:ring-0 focus-visible:border-emerald-500/60 focus-visible:ring-2 focus-visible:ring-emerald-500/60 dark:border-slate-700 dark:bg-slate-800/40 dark:text-slate-300 dark:placeholder:text-slate-300/90";
 
 export default function ContactForm() {
   const { mutate: submitMessage, isPending } = useSubmitContactMessage();
@@ -272,7 +272,7 @@ export default function ContactForm() {
                   placeholder="Tell us what happened, what you need help with, or what you would like to report."
                   aria-invalid={isInvalid}
                   className={`${fieldClassName} min-h-36 resize-none`}
-                /> 
+                />
                 {isInvalid && field.state.meta.errors.length > 0 && (
                   <p className="text-xs text-destructive" role="alert">
                     {field.state.meta.errors
