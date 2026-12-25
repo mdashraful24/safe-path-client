@@ -93,14 +93,14 @@ export default function AdminUsersPage() {
   const detailUser = userDetails.data?.data;
   const hasDeletionInfo = Boolean(
     detailUser?.deletionRequestedAt ||
-    detailUser?.deletionRequestReason ||
-    detailUser?.deletionApprovedAt ||
-    detailUser?.deletedAt ||
-    detailUser?.restoreDeadline ||
-    detailUser?.restoredAt ||
-    detailUser?.purgeAfter ||
-    detailUser?.deletionRejectedAt ||
-    detailUser?.deletionRejectionReason,
+      detailUser?.deletionRequestReason ||
+      detailUser?.deletionApprovedAt ||
+      detailUser?.deletedAt ||
+      detailUser?.restoreDeadline ||
+      detailUser?.restoredAt ||
+      detailUser?.purgeAfter ||
+      detailUser?.deletionRejectedAt ||
+      detailUser?.deletionRejectionReason,
   );
 
   const handleStatusChange = () => {
@@ -189,7 +189,7 @@ export default function AdminUsersPage() {
           <Input
             placeholder="Search name or email"
             value={searchTerm}
-            className="w-full h-11 rounded-xl bg-slate-100 dark:bg-slate-800/80 border-0 pl-11 md:text-lg text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus-visible:ring-emerald-500/60 transition-all placeholder:text-[1.1rem] placeholder:text-slate-600 dark:placeholder:text-slate-300"
+            className="pl-11"
             onChange={(event) => {
               setSearchTerm(event.target.value);
               setPage(1);
@@ -416,7 +416,10 @@ export default function AdminUsersPage() {
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-0.5 text-[0.75rem] font-bold font-serif text-emerald-300">
                       {humanize(detailUser.role)}
                     </span>
-                    <StatusBadge value={detailUser.status} className="-py-[0.1rem]" />
+                    <StatusBadge
+                      value={detailUser.status}
+                      className="-py-[0.1rem]"
+                    />
                     {/* <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[0.75rem] font-semibold text-slate-300">
                       {detailUser.authProvider === "GOOGLE"
                         ? "Google"
@@ -564,22 +567,22 @@ export default function AdminUsersPage() {
               <div className="flex flex-col gap-2 sm:flex-row">
                 {(detailUser.status === "ACTIVE" ||
                   detailUser.status === "BLOCKED") && (
-                    <Button
-                      type="button"
-                      size="lg"
-                      variant={
-                        detailUser.status === "ACTIVE" ? "destructive" : "default"
-                      }
-                      onClick={() => {
-                        setSelectedUserId(null);
-                        setStatusTarget(detailUser);
-                      }}
-                    >
-                      {detailUser.status === "ACTIVE"
-                        ? "Block user"
-                        : "Unblock user"}
-                    </Button>
-                  )}
+                  <Button
+                    type="button"
+                    size="lg"
+                    variant={
+                      detailUser.status === "ACTIVE" ? "destructive" : "default"
+                    }
+                    onClick={() => {
+                      setSelectedUserId(null);
+                      setStatusTarget(detailUser);
+                    }}
+                  >
+                    {detailUser.status === "ACTIVE"
+                      ? "Block user"
+                      : "Unblock user"}
+                  </Button>
+                )}
                 {detailUser.status === "DELETED" && (
                   <Button
                     type="button"
@@ -625,7 +628,9 @@ export default function AdminUsersPage() {
             </DialogDescription>
           </DialogHeader>
           <div className="flex flex-col gap-1 rounded-2xl border border-slate-100 bg-slate-100 px-3.5 py-2.5 dark:border-slate-800 dark:bg-slate-950/30">
-            <p className="text-[1rem] text-slate-600 dark:text-slate-300">Name: </p>
+            <p className="text-[1rem] text-slate-600 dark:text-slate-300">
+              Name:{" "}
+            </p>
             <p className="text-[1.1rem]">{statusTarget?.name}</p>
           </div>
           <DialogFooter>
@@ -721,14 +726,14 @@ function Field({
 }) {
   return (
     <div className="flex flex-col gap-1 rounded-2xl border border-slate-100 bg-slate-100 px-3.5 py-2.5 dark:border-slate-800 dark:bg-slate-950/30">
-      <span className="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-300">
+      <span className="text-[0.71rem] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-300">
         {label}
       </span>
       <span
         className={
           mono
             ? "break-all font-mono text-xs font-medium text-slate-700 dark:text-slate-300"
-            : "wrap-break-word text-[1.07rem] font-medium text-slate-900 dark:text-white"
+            : "wrap-break-word text-[1.09rem] font-medium text-slate-900 dark:text-white"
         }
       >
         {value}

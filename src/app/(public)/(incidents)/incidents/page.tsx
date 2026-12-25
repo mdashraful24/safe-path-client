@@ -12,6 +12,7 @@ import Link from "next/link";
 import { useState } from "react";
 import IncidentCard from "@/components/modules/incidents/incident-card";
 import { IncidentGridSkeleton } from "@/components/skeletons/incident-skeletons";
+import { Input } from "@/components/ui/input";
 import SelectField from "@/components/ui/select-field";
 import TablePagination from "@/components/ui/table-pagination";
 import { usePublicIncidents } from "@/hooks";
@@ -82,32 +83,30 @@ export default function IncidentsPage() {
         {/* Search Input */}
         <div className="relative flex-1">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4.5 text-slate-600 dark:text-slate-300" />
-          <input
+          <Input
             type="text"
-            autoComplete="off"
             placeholder="Search keywords, details..."
             value={search}
             onChange={(event) => {
               setSearch(event.target.value);
               setPage(1);
             }}
-            className="w-full rounded-xl bg-slate-100 dark:bg-slate-800/80 border-0 pl-10 pr-4 py-2 text-lg text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/60 transition-all placeholder:text-slate-600 dark:placeholder:text-slate-300"
+            className="pl-10"
           />
         </div>
 
         {/* Area Filter */}
         <div className="relative sm:w-60">
           <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4.5 text-slate-600 dark:text-slate-300" />
-          <input
+          <Input
             type="text"
-            autoComplete="off"
             placeholder="Filter area / street..."
             value={area}
             onChange={(event) => {
               setArea(event.target.value);
               setPage(1);
             }}
-            className="w-full rounded-xl bg-slate-100 dark:bg-slate-800/80 border-0 pl-10 pr-4 py-2 text-lg text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/60 transition-all placeholder:text-slate-600 dark:placeholder:text-slate-300"
+            className="pl-10"
           />
         </div>
 
@@ -122,7 +121,7 @@ export default function IncidentsPage() {
               setPage(1);
             }}
             leadingIcon={<Tag className="size-4.5" />}
-            className="border-0 bg-slate-100 pr-3.5 text-lg text-slate-700 dark:bg-slate-800/80 dark:text-slate-300"
+            // className="border-0 bg-slate-100 pr-3.5 text-lg text-slate-700 dark:bg-slate-800/80 dark:text-slate-300"
             iconClassName="size-5"
             itemClassName="text-base"
           />

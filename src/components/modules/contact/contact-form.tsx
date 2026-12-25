@@ -25,8 +25,6 @@ const topics: Array<{ value: ContactTopic; label: string }> = [
   { value: "OTHER", label: "Something else" },
 ];
 
-const fieldClassName = "h-11 pl-4 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-[1.07rem] text-slate-700 transition-all placeholder:text-[1.05rem] placeholder:text-slate-500 focus:outline-none focus:ring-0 focus-visible:border-emerald-500/60 focus-visible:ring-2 focus-visible:ring-emerald-500/60 dark:border-slate-700 dark:bg-slate-800/40 dark:text-slate-300 dark:placeholder:text-slate-300/90";
-
 export default function ContactForm() {
   const { mutate: submitMessage, isPending } = useSubmitContactMessage();
   const [receipt, setReceipt] = useState<{ id: string; email: string } | null>(
@@ -123,7 +121,10 @@ export default function ContactForm() {
 
               return (
                 <div className="flex flex-col gap-2">
-                  <Label htmlFor={field.name} className="text-[1.05rem] text-slate-700 dark:text-slate-300">
+                  <Label
+                    htmlFor={field.name}
+                    className="text-[1.05rem] text-slate-700 dark:text-slate-300"
+                  >
                     Full name <span className="text-destructive">*</span>
                   </Label>
                   <Input
@@ -136,7 +137,6 @@ export default function ContactForm() {
                     placeholder="Enter your full name"
                     autoComplete="off"
                     aria-invalid={isInvalid}
-                    className={fieldClassName}
                   />
                   {isInvalid && field.state.meta.errors.length > 0 && (
                     <p className="text-xs text-destructive" role="alert">
@@ -160,7 +160,10 @@ export default function ContactForm() {
 
               return (
                 <div className="flex flex-col gap-2">
-                  <Label htmlFor={field.name} className="text-[1.05rem] text-slate-700 dark:text-slate-300">
+                  <Label
+                    htmlFor={field.name}
+                    className="text-[1.05rem] text-slate-700 dark:text-slate-300"
+                  >
                     Email address <span className="text-destructive">*</span>
                   </Label>
                   <Input
@@ -173,7 +176,6 @@ export default function ContactForm() {
                     placeholder="you@example.com"
                     autoComplete="off"
                     aria-invalid={isInvalid}
-                    className={fieldClassName}
                   />
                   {isInvalid && field.state.meta.errors.length > 0 && (
                     <p className="text-xs text-destructive" role="alert">
@@ -194,7 +196,10 @@ export default function ContactForm() {
         <form.Field name="topic">
           {(field) => (
             <div className="flex flex-col gap-2">
-              <Label htmlFor={field.name} className="text-[1.05rem] text-slate-700 dark:text-slate-300">
+              <Label
+                htmlFor={field.name}
+                className="text-[1.05rem] text-slate-700 dark:text-slate-300"
+              >
                 What can we help with?{" "}
                 <span className="text-destructive">*</span>
               </Label>
@@ -218,7 +223,10 @@ export default function ContactForm() {
 
             return (
               <div className="flex flex-col gap-2">
-                <Label htmlFor={field.name} className="text-[1.05rem] text-slate-700 dark:text-slate-300">
+                <Label
+                  htmlFor={field.name}
+                  className="text-[1.05rem] text-slate-700 dark:text-slate-300"
+                >
                   Subject <span className="text-destructive">*</span>
                 </Label>
                 <Input
@@ -231,7 +239,6 @@ export default function ContactForm() {
                   placeholder="A short summary of your message"
                   aria-invalid={isInvalid}
                   autoComplete="off"
-                  className={fieldClassName}
                 />
                 {isInvalid && field.state.meta.errors.length > 0 && (
                   <p className="text-xs text-destructive" role="alert">
@@ -256,7 +263,10 @@ export default function ContactForm() {
             return (
               <div className="flex flex-col gap-2">
                 <div className="flex items-center justify-between gap-3">
-                  <Label htmlFor={field.name} className="text-[1.05rem] text-slate-700 dark:text-slate-300">
+                  <Label
+                    htmlFor={field.name}
+                    className="text-[1.05rem] text-slate-700 dark:text-slate-300"
+                  >
                     Message <span className="text-destructive">*</span>
                   </Label>
                   <span className="text-xs text-slate-500 dark:text-slate-400">
@@ -271,7 +281,7 @@ export default function ContactForm() {
                   onBlur={field.handleBlur}
                   placeholder="Tell us what happened, what you need help with, or what you would like to report."
                   aria-invalid={isInvalid}
-                  className={`${fieldClassName} min-h-36 resize-none`}
+                  className="min-h-36 resize-none"
                 />
                 {isInvalid && field.state.meta.errors.length > 0 && (
                   <p className="text-xs text-destructive" role="alert">

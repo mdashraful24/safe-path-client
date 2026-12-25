@@ -162,7 +162,7 @@ export default function AdminContactsPage() {
           <Input
             placeholder="Search name, email, subject or message"
             value={searchTerm}
-            className="w-full h-11 rounded-xl bg-slate-100 dark:bg-slate-800/80 border-0 pl-11 md:text-lg text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus-visible:ring-emerald-500/60 transition-all placeholder:text-[1.1rem] placeholder:text-slate-600 dark:placeholder:text-slate-300"
+            className="pl-11"
             onChange={(event) => {
               setSearchTerm(event.target.value);
               setPage(1);
@@ -474,7 +474,7 @@ export default function AdminContactsPage() {
               id="contact-reply-message"
               placeholder="Write your reply"
               value={replyMessage}
-              className="min-h-36 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-[1.07rem] text-slate-700 transition-all placeholder:text-[1.05rem] placeholder:text-slate-500 focus:outline-none focus:ring-0 focus-visible:border-emerald-500/60 focus-visible:ring-2 focus-visible:ring-emerald-500/60 dark:border-slate-700 dark:bg-slate-800/40 dark:text-slate-300 dark:placeholder:text-slate-300/90"
+              className="min-h-36"
               onChange={(event) => setReplyMessage(event.target.value)}
             />
           </div>

@@ -44,6 +44,7 @@ import {
   useReviewIncident,
   useUpdateAdminIncident,
 } from "@/hooks";
+import { inputClassName, textareaClassName } from "@/lib/form-styles";
 import { formatDate, formatDateTime, humanize } from "@/lib/format";
 import { cn, getErrorMessage } from "@/lib/utils";
 import type {
@@ -90,12 +91,6 @@ const statusStyles = {
     Icon: XCircle,
   },
 } as const;
-
-const inputClassName =
-  "h-11 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm text-slate-700 transition-all placeholder:text-slate-500 focus:outline-none focus:ring-0 focus-visible:border-emerald-500/60 focus-visible:ring-2 focus-visible:ring-emerald-500/60 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300 dark:placeholder:text-slate-400";
-
-const textareaClassName =
-  "min-h-36 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm leading-6 text-slate-700 transition-all placeholder:text-[1.05rem] placeholder:text-slate-500 focus:outline-none focus:ring-0 focus-visible:border-emerald-500/60 focus-visible:ring-2 focus-visible:ring-emerald-500/60 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300 dark:placeholder:text-slate-400";
 
 const labelClassName =
   "text-xs font-semibold uppercase tracking-[0.14em] text-slate-600 dark:text-slate-300";
@@ -515,7 +510,10 @@ function ReviewPanel({ incident }: { incident: AdminIncidentDetail }) {
         placeholder="Explain your decision (required to reject)"
         value={note}
         onChange={(event) => setNote(event.target.value)}
-        className={cn(textareaClassName, "mt-2 min-h-28 text-[1.05rem] resize-y")}
+        className={cn(
+          textareaClassName,
+          "mt-2 min-h-28 text-[1.05rem] resize-y",
+        )}
       />
       <div className="mt-5 flex flex-wrap items-center justify-end gap-3">
         <Button

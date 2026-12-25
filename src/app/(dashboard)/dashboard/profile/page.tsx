@@ -43,6 +43,7 @@ import {
   useUpdateProfile,
   useVerifyEmailChange,
 } from "@/hooks";
+import { inputClassName } from "@/lib/form-styles";
 import { formatDate, formatDateTime, humanize } from "@/lib/format";
 import { getErrorMessage } from "@/lib/utils";
 import {
@@ -57,9 +58,6 @@ const panelClassName =
 const labelClassName =
   "text-xs font-semibold uppercase text-slate-600 dark:text-slate-300/80";
 
-const inputClassName =
-  "h-12 w-full rounded-xl bg-slate-100 dark:bg-slate-800/80 border-0 md:text-lg text-slate-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/60 transition-all placeholder:text-lg placeholder:text-slate-600 dark:placeholder:text-slate-300";
-
 type SettingsTab = "profile" | "security" | "danger";
 
 const tabs: Array<{
@@ -67,10 +65,10 @@ const tabs: Array<{
   label: string;
   icon: typeof User;
 }> = [
-    { id: "profile", label: "Profile", icon: User },
-    { id: "security", label: "Security", icon: KeyRound },
-    { id: "danger", label: "Danger zone", icon: Trash2 },
-  ];
+  { id: "profile", label: "Profile", icon: User },
+  { id: "security", label: "Security", icon: KeyRound },
+  { id: "danger", label: "Danger zone", icon: Trash2 },
+];
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -398,12 +396,13 @@ export default function ProfilePage() {
                 type="button"
                 onClick={() => setActiveTab(id)}
                 aria-current={isActive ? "page" : undefined}
-                className={`flex shrink-0 items-center gap-3 rounded-xl px-3.5 py-2 text-left transition-colors lg:w-full ${isActive
-                  ? id === "danger"
-                    ? "bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 font-semibold"
-                    : "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 font-semibold"
-                  : "text-slate-600 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800/60"
-                  }`}
+                className={`flex shrink-0 items-center gap-3 rounded-xl px-3.5 py-2 text-left transition-colors lg:w-full ${
+                  isActive
+                    ? id === "danger"
+                      ? "bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 font-semibold"
+                      : "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 font-semibold"
+                    : "text-slate-600 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800/60"
+                }`}
               >
                 <Icon className="size-4.5 shrink-0" />
                 <span className="flex flex-col">
@@ -558,7 +557,7 @@ export default function ProfilePage() {
                   </div>
                 ) : (
                   <div className="flex flex-col gap-6">
-                    <div className="flex flex-col gap-4 rounded-2xl border border-slate-200/80 bg-slate-50/50 p-5 dark:border-slate-800 dark:bg-slate-800/30">
+                    <div className="flex flex-col gap-4 rounded-2xl border border-slate-200/80 bg-slate-50/30 p-5 dark:border-slate-800 dark:bg-slate-800/30">
                       <div className="grid gap-3 sm:grid-cols-2">
                         <div className="flex flex-col gap-2">
                           <label className={labelClassName} htmlFor="new-email">
@@ -750,8 +749,9 @@ export default function ProfilePage() {
               <div className="flex flex-col gap-5 p-6">
                 <p className="text-lg leading-relaxed tracking-wide text-slate-600 dark:text-slate-300">
                   Once approved, your profile will be deactivated and you will
-                  lose access to your reports and comments. <br/> You can restore your
-                  account during the grace window from the login page.
+                  lose access to your reports and comments. <br /> You can
+                  restore your account during the grace window from the login
+                  page.
                 </p>
 
                 <label className="flex cursor-pointer items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50/60 p-4 dark:border-slate-800 dark:bg-slate-800/40">
@@ -790,7 +790,9 @@ export default function ProfilePage() {
       <Dialog open={deleteOpen} onOpenChange={setDeleteOpen}>
         <DialogContent className="rounded-3xl sm:max-w-lg">
           <DialogHeader>
-            <DialogTitle className="text-xl">Request Account Deletion?</DialogTitle>
+            <DialogTitle className="text-xl">
+              Request Account Deletion?
+            </DialogTitle>
             <DialogDescription className="text-[1.05rem] text-slate-700 dark:text-slate-300/85">
               Your account will be restricted immediately while administrators
               process your request. You may optionally provide a reason below.

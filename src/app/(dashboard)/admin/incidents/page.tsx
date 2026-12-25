@@ -91,7 +91,7 @@ export default function AdminIncidentsPage() {
           <Input
             placeholder="Search title, description, or area"
             value={search}
-            className="w-full h-11 rounded-xl bg-slate-100 dark:bg-slate-800/80 border-0 pl-11 md:text-lg text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus-visible:ring-emerald-500/60 transition-all placeholder:text-[1.1rem] placeholder:text-slate-600 dark:placeholder:text-slate-300"
+            className="pl-11"
             onChange={(event) => {
               setSearch(event.target.value);
               setPage(1);

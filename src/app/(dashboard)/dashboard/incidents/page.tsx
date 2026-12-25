@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import IncidentCard from "@/components/modules/incidents/incident-card";
 import { IncidentGridSkeleton } from "@/components/skeletons/incident-skeletons";
+import { Input } from "@/components/ui/input";
 import SelectField from "@/components/ui/select-field";
 import TablePagination from "@/components/ui/table-pagination";
 import { useMyIncidents } from "@/hooks";
@@ -64,16 +65,15 @@ export default function MyIncidentsPage() {
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-3 dark:border-slate-800 dark:bg-slate-900 shadow-xs">
         <div className="relative flex-1">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-slate-600 dark:text-slate-300" />
-          <input
+          <Input
             type="text"
-            autoComplete="off"
             placeholder="Search within your reports..."
             value={search}
             onChange={(event) => {
               setSearch(event.target.value);
               setPage(1);
             }}
-            className="w-full rounded-xl bg-slate-50 dark:bg-slate-800/60 border pl-10 pr-4 py-2 text-[1.1rem] text-slate-600 dark:text-slate-300 placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/60 transition-all placeholder:text-[1rem] dark:placeholder:text-slate-300"
+            className="pl-10"
           />
         </div>
 

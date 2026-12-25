@@ -164,7 +164,7 @@ export default function DeletionRequestsPage() {
           <Input
             placeholder="Search name or email"
             value={searchTerm}
-            className="w-full h-11 rounded-xl bg-slate-100 dark:bg-slate-800/80 border-0 pl-11 md:text-lg text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus-visible:ring-emerald-500/60 transition-all placeholder:text-[1.1rem] placeholder:text-slate-600 dark:placeholder:text-slate-300"
+            className="pl-11"
             onChange={(event) => {
               setSearchTerm(event.target.value);
               setPage(1);
@@ -188,11 +188,7 @@ export default function DeletionRequestsPage() {
       </div>
 
       {isPending ? (
-        <TableSkeleton
-          columns={8}
-          rows={8}
-          label="Loading deletion requests"
-        />
+        <TableSkeleton columns={8} rows={8} label="Loading deletion requests" />
       ) : (
         <>
           <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">

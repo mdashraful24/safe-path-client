@@ -12,6 +12,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/toast";
 import { useCreateIncident, useUpdateMyIncident } from "@/hooks";
+import { inputClassName, textareaClassName } from "@/lib/form-styles";
 import { humanize } from "@/lib/format";
 import { getErrorMessage } from "@/lib/utils";
 import type {
@@ -35,12 +36,6 @@ const categoryOptions: Array<{ value: IncidentCategory; label: string }> = (
 }));
 
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
-
-const inputClassName =
-  "h-11 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm text-slate-700 transition-all placeholder:text-slate-500 focus:outline-none focus:ring-0 focus-visible:border-emerald-500/60 focus-visible:ring-2 focus-visible:ring-emerald-500/60 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300 dark:placeholder:text-slate-400";
-
-const textareaClassName =
-  "min-h-36 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm leading-6 text-slate-700 transition-all placeholder:text-slate-500 focus:outline-none focus:ring-0 focus-visible:border-emerald-500/60 focus-visible:ring-2 focus-visible:ring-emerald-500/60 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300 dark:placeholder:text-slate-400";
 
 const labelClassName =
   "text-xs font-semibold uppercase tracking-[0.14em] text-slate-600 dark:text-slate-300";
