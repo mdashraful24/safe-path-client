@@ -80,7 +80,7 @@ export default function Header() {
   const isLoginActive = pathname === "/login";
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-slate-200/70 bg-white/85 backdrop-blur-md dark:border-slate-800/70 dark:bg-slate-950/85 transition-all">
+    <header className="sticky top-0 z-[65] w-full border-b border-slate-200/70 bg-white/85 backdrop-blur-md dark:border-slate-800/70 dark:bg-slate-950/85 transition-all">
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
         {/* Brand */}
         <Logo className="shrink-0" />

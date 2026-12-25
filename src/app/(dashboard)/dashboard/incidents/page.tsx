@@ -99,7 +99,7 @@ export default function MyIncidentsPage() {
           <div className="flex size-14 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 mb-5">
             <FileText className="size-7" />
           </div>
-          <h3 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
+          <h3 className="text-xl font-semibold text-slate-900 dark:text-slate-100">
             You haven&apos;t reported any incidents yet
           </h3>
           <p className="mt-1.5 text-lg text-slate-600 dark:text-slate-300 max-w-lg">
@@ -127,20 +127,15 @@ export default function MyIncidentsPage() {
       )}
 
       {/* Pagination */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200/80 dark:border-slate-800 pt-6 text-xs font-medium">
-        {/* <span>
-          {meta
-            ? `Showing page ${meta.page} of ${meta.totalPages} (${meta.total} reports)`
-            : ""}
-        </span> */}
-        {meta && (
+      {meta && (
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-dashed border-slate-200/80 dark:border-slate-800 pt-6 text-xs font-medium">
           <TablePagination
             page={page}
             totalPages={meta.totalPages}
             handlePageChange={setPage}
           />
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }

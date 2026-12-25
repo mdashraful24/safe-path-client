@@ -73,7 +73,7 @@ function SelectContent({
         alignItemWithTrigger={alignItemWithTrigger}
         collisionAvoidance={collisionAvoidance}
         collisionPadding={collisionPadding}
-        className="isolate z-10"
+        className="isolate z-[60]"
       >
         <SelectPrimitive.Popup
           data-slot="select-content"
@@ -124,7 +124,7 @@ function SelectItemIndicator({
     <SelectPrimitive.ItemIndicator
       data-slot="select-item-indicator"
       className={cn(
-        "absolute right-2 flex size-3.5 items-center justify-center",
+        "absolute right-2 flex size-4 items-center justify-center",
         className,
       )}
       {...props}

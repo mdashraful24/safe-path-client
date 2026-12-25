@@ -47,10 +47,10 @@ export default function DashboardTopbar({
         </button>
 
         <div className="flex items-center gap-2.5">
-          <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="text-lg md:text-xl font-bold tracking-tight text-slate-900 dark:text-white">
             {getPageTitle()}
           </h1>
-          <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-sm font-semibold text-emerald-700 dark:text-emerald-400 ring-1 ring-emerald-500/20">
+          <span className="hidden lg:inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-sm font-semibold text-emerald-700 dark:text-emerald-400 ring-1 ring-emerald-500/20">
             <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
             Live Network
           </span>

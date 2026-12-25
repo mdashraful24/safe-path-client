@@ -18,7 +18,7 @@ import TablePagination from "@/components/ui/table-pagination";
 import { usePublicIncidents } from "@/hooks";
 import type { IncidentCategory } from "@/types";
 
-const PAGE_SIZE = 7;
+const PAGE_SIZE = 15;
 
 const categoryOptions: Array<{ value: "" | IncidentCategory; label: string }> =
   [
@@ -130,7 +130,7 @@ export default function IncidentsPage() {
 
       {/* Incidents Grid */}
       {isPending ? (
-        <IncidentGridSkeleton count={PAGE_SIZE} />
+        <IncidentGridSkeleton count={6} />
       ) : incidents.length === 0 ? (
         <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-300 dark:border-slate-800 p-16 text-center bg-slate-50/50 dark:bg-slate-900/20">
           <div className="flex size-14 items-center justify-center rounded-2xl bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 mb-4">

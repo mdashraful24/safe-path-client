@@ -116,11 +116,11 @@ export function SelectField<Value extends string = string>({
                 itemClassName,
               )}
             >
-              <SelectItemText className="text-[1rem]">
+              <SelectItemText className="text-[1.05rem]">
                 {option.label}
               </SelectItemText>
               <SelectItemIndicator className="right-2 text-emerald-600 dark:text-emerald-400">
-                <Check className="size-4" />
+                <Check />
               </SelectItemIndicator>
             </SelectItem>
           ))}
